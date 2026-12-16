@@ -50,11 +50,21 @@
   },
 
   "hero": {
-    "badge": "Non-profit association",
-    "title": "Digital lab environment at a fixed membership price",
-    "subtitle": "We are run on a non-profit basis, delivering secure and sustainable solutions for non-profit associations and individuals.",
-    "btn_join": "Join us!",
-    "btn_discord": "Join our server"
+    "title": "An association for IT enthusiasts",
+    "subtitle": "Non-profit, with no profit motive. Membership is 100 SEK per month.",
+    "points": {
+      "community": "A community for individuals and other non-profit associations",
+      "infra": "Our own infrastructure, operated and monitored by us",
+      "oss": "Open source and free software"
+    },
+    "btn_join": "Become a member",
+    "btn_community": "Join the community",
+    "bridge": "Bridged",
+    "community": {
+      "discord": "Discord",
+      "fluxer": "Fluxer"
+    },
+    "image_alt": "Servers operated by Zyner"
   },
 
   "nav": {

@@ -16,8 +16,10 @@
           v-for="(social, i) in socials"
           :key="i"
           color="text"
+          :aria-label="social.label"
           :href="social.link"
           :icon="social.icon"
+          :title="social.label"
           size="x-small"
           variant="text"
         />
@@ -32,12 +34,14 @@ import {
   mdiEmail,
   mdiGithub,
   mdiInstagram,
+  mdiMessageText,
   mdiPhone,
 } from "@mdi/js";
 
 const socials = [
-  { icon: mdiInstagram, link: "https://instagram.com/zynerofficial" },
-  { icon: "fa:fab fa-discord", link: "https://go.zyner.org/discord" },
+  { icon: mdiInstagram, link: "https://instagram.com/zynerofficial", label: "Instagram" },
+  { icon: "fa:fab fa-discord", link: "https://go.zyner.org/discord", label: "Discord" },
+  { icon: mdiMessageText, link: "https://go.zyner.org/fluxer", label: "Fluxer" },
   { icon: mdiDocker, link: "https://hub.docker.com/u/zyner" },
   { icon: mdiGithub, link: "https://github.com/zynerorg" },
   { icon: mdiPhone, link: "tel:+46108086353" },
