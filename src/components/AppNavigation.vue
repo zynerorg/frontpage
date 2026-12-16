@@ -21,13 +21,15 @@
       @click="drawer = !drawer"
     />
 
-    <v-img
-      alt="Zyner logo"
-      class="me-sm-8"
-      max-width="40"
-      rounded="lg"
-      src="https://s3.zyner.org/brand/logo.svg"
-    />
+    <router-link class="d-flex align-center flex-shrink-0 me-sm-8 text-decoration-none" to="/">
+      <v-img
+        alt="Zyner logo"
+        height="40"
+        rounded="lg"
+        src="https://s3.zyner.org/brand/logo.svg"
+        width="40"
+      />
+    </router-link>
 
     <template v-if="$vuetify.display.mdAndUp">
       <v-btn
