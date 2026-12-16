@@ -40,6 +40,21 @@
       "subtitle": "Open source and free software should be used and promoted."
     }
   },
+  "vm": {
+    "caption": "Membership",
+    "title": "Your own VM",
+    "threads": { "value": "4", "label": "Threads" },
+    "memory": { "value": "16 GB", "label": "RAM" },
+    "boot": { "value": "32 GB", "label": "Boot disk" },
+    "data": { "value": "128 GB", "label": "Data disk" },
+    "ipv4": { "value": "/32", "label": "Dedicated IPv4" },
+    "ipv6": { "value": "/56", "label": "IPv6" },
+    "bgp": { "value": "BGP", "label": "Transit" },
+    "intro": "A virtual machine is your own computer running on our servers. You log in and run what you want, such as a website, storage, or another service.",
+    "use": "Example projects",
+    "show_all": "Show all ({count})",
+    "show_less": "Show fewer"
+  },
   "footer": {
     "rights": "All rights reserved.",
     "org": "Org. no. {number}"

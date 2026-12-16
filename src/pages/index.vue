@@ -3,6 +3,8 @@
 
   <AppFeatures />
 
+  <AppVm />
+
   <AppPartners :partners="conf.partners" />
 
   <!-- <AppSection
