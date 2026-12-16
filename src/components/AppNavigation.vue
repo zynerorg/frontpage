@@ -7,6 +7,8 @@
         :href="item.href"
         link
         :prepend-icon="item.icon"
+        :rel="item.external ? 'noopener noreferrer' : undefined"
+        :target="item.external ? '_blank' : undefined"
         :title="item.title"
         :to="item.to"
       />
@@ -34,6 +36,8 @@
         class="me-2 text-none"
         :href="item.href"
         :prepend-icon="item.icon"
+        :rel="item.external ? 'noopener noreferrer' : undefined"
+        :target="item.external ? '_blank' : undefined"
         :text="item.title"
         :to="item.to"
       />
@@ -74,6 +78,7 @@ const items = computed(() => [
     href: "https://go.zyner.org/stadgar",
     title: t("nav.about"),
     icon: mdiFileDocument,
+    external: true,
   },
   // { to: "/about", title: "Om oss", icon: mdiInformation },
 ]);
