@@ -9,6 +9,10 @@
         <p class="text-headline-medium font-weight-bold mt-2">
           {{ t("vm.title") }}
         </p>
+
+        <p class="vm-intro text-body-medium mt-4">
+          {{ t("vm.intro") }}
+        </p>
       </v-col>
 
       <v-col cols="12" md="8">
@@ -29,11 +33,7 @@
           </v-col>
         </v-row>
 
-        <p class="text-body-medium mt-10">
-          {{ t("vm.intro") }}
-        </p>
-
-        <p class="text-title-medium font-weight-bold mt-6">
+        <p class="text-title-medium font-weight-bold mt-10">
           {{ t("vm.use") }}
         </p>
 
@@ -172,6 +172,10 @@ const examples = [
 </script>
 
 <style scoped>
+.vm-intro {
+  max-width: 24rem;
+}
+
 .project:hover span,
 .project:focus-visible span {
   text-decoration: underline;
