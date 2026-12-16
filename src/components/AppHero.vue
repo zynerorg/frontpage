@@ -65,6 +65,7 @@
           <v-img
             :alt="$t('hero.image_alt')"
             cover
+            gradient="to right, rgb(var(--v-theme-surface)) 0%, rgba(var(--v-theme-surface), 0) 34%"
             height="640"
             src="https://s3.zyner.org/frontpage/assets/hero.png"
           />
