@@ -4,8 +4,8 @@
     "title": "Thank you to our partners"
   },
   "goals": {
-    "caption": "Our goal",
-    "title": "Important goals for us"
+    "caption": "Goals",
+    "title": "Promote interest in IT"
   },
   "team": {
     "caption": "Our team",
@@ -20,30 +20,21 @@
   
   "features": {
     "f1": {
-      "title": "Our own operations",
-      "subtitle": "We run our own infrastructure on a best-effort basis, without a guarantee."
+      "title": "Competence",
+      "subtitle": "Members should be able to draw on each other's knowledge."
     },
     "f2": {
-      "title": "Non-profit",
-      "subtitle": "Enthusiasts run the association, with no profit motive."
+      "title": "Resources",
+      "subtitle": "Access to your own VM to learn on."
     },
     "f3": {
-      "title": "Open source",
-      "subtitle": "We use and promote open source and free software."
+      "title": "Together",
+      "subtitle": "Members should be able to do things in IT together."
     },
     "f4": {
-      "title": "Monitoring",
-      "subtitle": "We watch the systems. Uptime is not guaranteed."
-    },
-    "f5": {
-      "title": "Room for an IT hobby",
-      "subtitle": "Members get access to resources at a low cost."
-    },
-    "f6": {
-      "title": "Run from the terminal",
-      "subtitle": "The environment is managed mainly from the terminal."
+      "title": "Free software",
+      "subtitle": "Open source and free software should be used and promoted."
     }
-    
   },
   "footer": {
     "rights": "All rights reserved."
@@ -51,7 +42,7 @@
 
   "hero": {
     "title": "An association for IT enthusiasts",
-    "subtitle": "Non-profit, with no profit motive. Membership is 100 SEK per month.",
+    "subtitle": "A non-profit association. Membership is 100 SEK per month.",
     "points": {
       "community": "A community for individuals and other non-profit associations",
       "infra": "Our own infrastructure, operated and monitored by us",

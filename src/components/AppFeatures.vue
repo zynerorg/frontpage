@@ -41,11 +41,9 @@
 
 <script setup lang="ts">
 import {
-  mdiConsole,
-  mdiDomain,
+  mdiAccountGroup,
   mdiFileCode,
-  mdiHeartPulse,
-  mdiLaptop,
+  mdiSchool,
   mdiServer,
 } from "@mdi/js";
 import { computed } from "vue";
@@ -57,32 +55,22 @@ const features = computed(() => [
   {
     title: t("features.f1.title"),
     subtitle: t("features.f1.subtitle"),
-    icon: mdiServer,
+    icon: mdiSchool,
   },
   {
     title: t("features.f2.title"),
     subtitle: t("features.f2.subtitle"),
-    icon: mdiDomain,
+    icon: mdiServer,
   },
   {
     title: t("features.f3.title"),
     subtitle: t("features.f3.subtitle"),
-    icon: mdiFileCode,
+    icon: mdiAccountGroup,
   },
   {
     title: t("features.f4.title"),
     subtitle: t("features.f4.subtitle"),
-    icon: mdiHeartPulse,
-  },
-  {
-    title: t("features.f5.title"),
-    subtitle: t("features.f5.subtitle"),
-    icon: mdiLaptop,
-  },
-  {
-    title: t("features.f6.title"),
-    subtitle: t("features.f6.subtitle"),
-    icon: mdiConsole,
+    icon: mdiFileCode,
   },
 ]);
 </script>

@@ -4,8 +4,8 @@
     "title": "Tack till våra partners"
   },
   "goals": {
-    "caption": "Vårt mål",
-    "title": "Viktiga mål för oss"
+    "caption": "Mål",
+    "title": "Främja intresse för IT"
   },
   "team": {
     "caption": "Vårt team",
@@ -20,28 +20,20 @@
 
   "features": {
     "f1": {
-      "title": "Egen drift",
-      "subtitle": "Vi driver vår egen infrastruktur efter bästa förmåga, utan garanti."
+      "title": "Kompetens",
+      "subtitle": "Medlemmar ska kunna ta del av varandras kunskap."
     },
     "f2": {
-      "title": "Ideell förening",
-      "subtitle": "Entusiaster driver föreningen, utan vinstintresse."
+      "title": "Resurser",
+      "subtitle": "Tillgång till en egen VM att lära sig på."
     },
     "f3": {
-      "title": "Öppen källkod",
-      "subtitle": "Vi använder och främjar öppen källkod och fri mjukvara."
+      "title": "Tillsammans",
+      "subtitle": "Medlemmar ska kunna göra saker inom IT tillsammans."
     },
     "f4": {
-      "title": "Övervakning",
-      "subtitle": "Vi övervakar systemen. Tillgänglighet ingår inte som en garanti."
-    },
-    "f5": {
-      "title": "Plats för IT-hobbyn",
-      "subtitle": "Som medlem får du tillgång till resurser till låg kostnad."
-    },
-    "f6": {
-      "title": "Sköts via terminal",
-      "subtitle": "Miljön hanteras i första hand från terminalen."
+      "title": "Fri mjukvara",
+      "subtitle": "Öppen källkod och fri mjukvara ska användas och främjas."
     }
   },
   "footer": {
@@ -50,7 +42,7 @@
 
   "hero": {
     "title": "En förening för IT-entusiaster",
-    "subtitle": "Ideell och utan vinstintresse. Medlemskapet kostar 100 kr i månaden.",
+    "subtitle": "Ideell förening. Medlemskapet kostar 100 kr i månaden.",
     "points": {
       "community": "Gemenskap för privatpersoner och andra ideella föreningar",
       "infra": "Egen infrastruktur som vi driver och övervakar",
