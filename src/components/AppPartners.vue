@@ -16,7 +16,9 @@
           <v-col
             v-for="partner in visiblePartners"
             :key="partner.id"
-            cols="4"
+            cols="12"
+            md="4"
+            sm="6"
           >
             <component
               :is="partner.link ? 'a' : 'div'"
@@ -62,20 +64,24 @@
 import type { Partner } from "@/config";
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
+import { useDisplay } from "vuetify";
 
 const props = defineProps<{
   partners: Partner[];
 }>();
 
 const { t } = useI18n();
+const { xs } = useDisplay();
 const expanded = ref(false);
-const limit = 9;
+const limit = computed(() => (xs.value ? 4 : 9));
 
 const visiblePartners = computed(() =>
-  expanded.value ? props.partners : props.partners.slice(0, limit),
+  expanded.value ? props.partners : props.partners.slice(0, limit.value),
 );
 
-const hiddenCount = computed(() => Math.max(props.partners.length - limit, 0));
+const hiddenCount = computed(() =>
+  Math.max(props.partners.length - limit.value, 0),
+);
 </script>
 
 <style scoped>
