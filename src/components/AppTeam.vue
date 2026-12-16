@@ -14,7 +14,7 @@
       <v-col cols="12" md="8">
         <v-row>
           <v-col
-            v-for="member in visibleMembers"
+            v-for="member in members"
             :key="member.id"
             cols="12"
             md="4"
@@ -63,19 +63,6 @@
             </div>
           </v-col>
         </v-row>
-
-        <v-btn
-          v-if="hiddenCount"
-          class="text-none px-0 mt-4"
-          variant="text"
-          @click="expanded = !expanded"
-        >
-          {{
-            expanded
-              ? t("team.show_less")
-              : t("team.show_all", { count: hiddenCount })
-          }}
-        </v-btn>
       </v-col>
     </v-row>
   </v-container>
@@ -84,9 +71,7 @@
 <script setup lang="ts">
 import type { Role, User } from "@/config";
 import { mdiEmail, mdiKey, mdiLink, mdiLinkedin } from "@mdi/js";
-import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import { useDisplay } from "vuetify";
 
 const linkIcons: Record<string, string> = {
   email: mdiEmail,
@@ -100,17 +85,6 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const { xs } = useDisplay();
-const expanded = ref(false);
-const limit = computed(() => (xs.value ? 4 : 9));
-
-const visibleMembers = computed(() =>
-  expanded.value ? props.members : props.members.slice(0, limit.value),
-);
-
-const hiddenCount = computed(() =>
-  Math.max(props.members.length - limit.value, 0),
-);
 
 function getAvatarSrc(avatarLink: string | null): string {
   if (!avatarLink) {

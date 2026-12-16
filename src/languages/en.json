@@ -9,9 +9,7 @@
   },
   "team": {
     "caption": "Our team",
-    "title": "Meet the Zyner team",
-    "show_all": "Show all ({count})",
-    "show_less": "Show fewer"
+    "title": "Meet the Zyner team"
   },
   "timeline": {
     "event1": "We establish the Zyner association",
