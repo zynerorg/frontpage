@@ -20,7 +20,7 @@
         devShells.default = (pkgs.buildFHSEnv {
           name = "website";
           targetPkgs = pkgs : (with pkgs; [
-            nodejs_24
+            nodejs_26
           ]);
         }).env;
       }
