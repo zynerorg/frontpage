@@ -1,5 +1,5 @@
 <template>
-  <v-container v-if="members.length" class="py-12">
+  <v-container v-if="members.length" class="py-6 py-md-12">
     <v-row>
       <v-col cols="12" md="4">
         <p class="text-label-medium text-uppercase text-medium-emphasis">

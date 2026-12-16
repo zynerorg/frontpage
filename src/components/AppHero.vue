@@ -10,7 +10,7 @@
       />
     </div>
 
-    <v-container class="position-relative py-12 py-md-16">
+    <v-container class="position-relative pt-12 pb-6 py-md-16">
       <v-row>
         <v-col cols="12" md="6">
           <div class="hero__text">
