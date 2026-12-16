@@ -41,7 +41,8 @@
     }
   },
   "footer": {
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "org": "Org. no. {number}"
   },
 
   "hero": {

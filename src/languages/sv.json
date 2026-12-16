@@ -41,7 +41,8 @@
     }
   },
   "footer": {
-    "rights": "Med ensamrätt."
+    "rights": "Med ensamrätt.",
+    "org": "Org.nr {number}"
   },
 
   "hero": {

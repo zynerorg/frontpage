@@ -1,32 +1,61 @@
 <template>
-  <v-footer app>
-    <v-row align="center" justify="space-between" no-gutters>
-      <v-col
-        class="d-flex justify-center justify-md-start align-center"
-        cols="12"
-        sm="6"
-      >
-        <p class="text-body-small">
-          © {{ new Date().getFullYear() }} Zyner. {{ $t("footer.rights") }}
-        </p>
-      </v-col>
+  <v-footer class="flex-grow-0 px-0">
+    <v-container class="py-4">
+      <v-row align="center" justify="space-between">
+        <v-col
+          class="d-flex flex-column align-center align-md-start ga-1"
+          cols="12"
+          md="auto"
+        >
+          <p class="text-body-small">
+            © {{ new Date().getFullYear() }} Zyner. {{ $t("footer.rights") }}
+          </p>
+          <p class="text-body-small text-medium-emphasis">
+            {{ $t("footer.org", { number: "802551-0390" }) }}
+            ·
+            <a
+              class="text-medium-emphasis"
+              href="https://go.zyner.org/stadgar"
+              rel="noopener noreferrer"
+              target="_blank"
+            >{{ $t("nav.about") }}</a>
+          </p>
+        </v-col>
 
-      <v-col class="d-flex justify-center justify-md-end" cols="12" sm="6">
-        <v-btn
-          v-for="social in socials"
-          :key="social.link"
-          :aria-label="social.label"
-          color="text"
-          :href="social.link"
-          :icon="social.icon"
-          :rel="social.link.startsWith('http') ? 'noopener noreferrer' : undefined"
-          size="x-small"
-          :target="social.link.startsWith('http') ? '_blank' : undefined"
-          :title="social.label"
-          variant="text"
-        />
-      </v-col>
-    </v-row>
+        <v-col
+          class="d-flex flex-wrap justify-center justify-md-end align-center ga-1 mt-2 mt-md-0"
+          cols="12"
+          md="auto"
+        >
+          <v-btn
+            v-for="social in socials"
+            :key="social.link"
+            :aria-label="social.label"
+            color="text"
+            :href="social.link"
+            :icon="social.icon"
+            rel="noopener noreferrer"
+            size="small"
+            target="_blank"
+            :title="social.label"
+            variant="text"
+          />
+
+          <v-btn
+            v-for="contact in contacts"
+            :key="contact.link"
+            class="text-none"
+            color="text"
+            :href="contact.link"
+            :prepend-icon="contact.icon"
+            size="small"
+            slim
+            :text="contact.label"
+            variant="text"
+          />
+        </v-col>
+      </v-row>
+    </v-container>
   </v-footer>
 </template>
 
@@ -45,6 +74,9 @@ const socials = [
   { icon: "fa:fas fa-comments", link: "https://go.zyner.org/fluxer", label: "Fluxer" },
   { icon: mdiDocker, link: "https://hub.docker.com/u/zyner", label: "Docker" },
   { icon: mdiGithub, link: "https://github.com/zynerorg", label: "GitHub" },
+];
+
+const contacts = [
   { icon: mdiPhone, link: "tel:+46108086353", label: "+46 10 808 63 53" },
   { icon: mdiEmail, link: "mailto:support@zyner.org", label: "support@zyner.org" },
 ];
