@@ -65,7 +65,8 @@
   "nav": {
     "home": "Hem",
     "timeline": "Tidslinje",
-    "about": "Stadgar"
+    "about": "Stadgar",
+    "language": "Byt språk"
   },
 
   "systembar": {

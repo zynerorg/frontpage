@@ -65,7 +65,8 @@
   "nav": {
     "home": "Home",
     "timeline": "Timeline",
-    "about": "Statutes"
+    "about": "Statutes",
+    "language": "Change language"
   },
 
   "systembar": {
