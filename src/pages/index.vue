@@ -1,11 +1,9 @@
 <template>
   <AppHero />
 
-  <AppSection :caption="$t('partners.caption')" :title="$t('partners.title')" />
-  <AppPartners :partners="conf.partners" />
-
-  <AppSection :caption="$t('goals.caption')" :title="$t('goals.title')" />
   <AppFeatures />
+
+  <AppPartners :partners="conf.partners" />
 
   <!-- <AppSection
     title="Bli medlem"
@@ -13,7 +11,6 @@
   />
   <AppPricing /> -->
 
-  <AppSection :caption="$t('team.caption')" :title="$t('team.title')" />
   <AppTeam :members="conf.users" :roles="conf.roles" />
 
   <!-- <div v-for="team in conf.teams" :key="team.id">

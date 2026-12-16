@@ -1,15 +1,19 @@
 {
   "partners": {
     "caption": "Our partners",
-    "title": "Thank you to our partners"
+    "title": "Thank you to our partners",
+    "show_all": "Show all ({count})",
+    "show_less": "Show fewer"
   },
   "goals": {
-    "caption": "Our goal",
-    "title": "Important goals for us"
+    "caption": "Goals",
+    "title": "Promote interest in IT"
   },
   "team": {
     "caption": "Our team",
-    "title": "Meet the Zyner team"
+    "title": "Meet the Zyner team",
+    "show_all": "Show all ({count})",
+    "show_less": "Show fewer"
   },
   "timeline": {
     "event1": "We establish the Zyner association",
@@ -20,47 +24,53 @@
   
   "features": {
     "f1": {
-      "title": "Operating our own environment",
-      "subtitle": "We operate our own infrastructure, but without guarantee - everything happens on a best effort basis."
+      "title": "Competence",
+      "subtitle": "Members should be able to draw on each other's knowledge."
     },
     "f2": {
-      "title": "Non-profit association",
-      "subtitle": "We are a non-profit association, run by enthusiasts and without profit interest."
+      "title": "Resources",
+      "subtitle": "Access to your own VM to learn on."
     },
     "f3": {
-      "title": "Open source",
-      "subtitle": "We promote open source and free software usage."
+      "title": "Together",
+      "subtitle": "Members should be able to do things in IT together."
     },
     "f4": {
-      "title": "System monitoring",
-      "subtitle": "We monitor our systems, but offer no uptime guarantees."
-    },
-    "f5": {
-      "title": "Realize your IT hobby",
-      "subtitle": "Get access to resources at a low cost."
-    },
-    "f6": {
-      "title": "Management via terminal",
-      "subtitle": "We manage our environment primarily through the terminal."
+      "title": "Free software",
+      "subtitle": "Open source and free software should be used and promoted."
     }
-    
   },
   "footer": {
     "rights": "All rights reserved."
   },
 
   "hero": {
-    "badge": "Non-profit association",
-    "title": "Digital lab environment at a fixed membership price",
-    "subtitle": "We are run on a non-profit basis, delivering secure and sustainable solutions for non-profit associations and individuals.",
-    "btn_join": "Join us!",
-    "btn_discord": "Join our server"
+    "title": "An association for IT enthusiasts",
+    "subtitle": "A non-profit association. Membership is 100 SEK per month.",
+    "points": {
+      "community": "A community for individuals and other non-profit associations",
+      "infra": "Our own infrastructure, operated and monitored by us",
+      "oss": "Open source and free software"
+    },
+    "btn_join": "Become a member",
+    "btn_community": "Join the community",
+    "bridge": "Bridged",
+    "community": {
+      "discord": "Discord",
+      "fluxer": "Fluxer"
+    },
+    "image_alt": "Servers operated by Zyner"
   },
 
   "nav": {
     "home": "Home",
     "timeline": "Timeline",
-    "about": "About Us"
+    "about": "Statutes",
+    "language": "Change language",
+    "theme": "Theme",
+    "theme_dark": "Dark",
+    "theme_system": "System",
+    "theme_light": "Light"
   },
 
   "systembar": {
