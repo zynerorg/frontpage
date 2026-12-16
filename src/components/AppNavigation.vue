@@ -15,7 +15,7 @@
     </v-list>
   </v-navigation-drawer>
 
-  <v-app-bar absolute class="px-md-4">
+  <v-app-bar absolute class="pe-4 px-md-4">
     <v-app-bar-nav-icon
       v-if="$vuetify.display.smAndDown"
       @click="drawer = !drawer"
