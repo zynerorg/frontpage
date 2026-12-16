@@ -24,7 +24,7 @@
         @click="locale = language.code"
       >
         <template #append>
-          <span class="text-body-small text-medium-emphasis">
+          <span class="text-body-small text-medium-emphasis ms-4">
             {{ language.code.split("-")[0].toUpperCase() }}
           </span>
         </template>
