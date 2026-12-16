@@ -1,6 +1,6 @@
 <template>
   <v-container v-if="partners.length" class="py-6 py-md-12">
-    <v-row>
+    <v-row align="center">
       <v-col cols="12" md="4">
         <p class="text-label-medium text-uppercase text-medium-emphasis">
           {{ t("partners.caption") }}
@@ -12,49 +12,42 @@
       </v-col>
 
       <v-col cols="12" md="8">
-        <v-row>
-          <v-col
-            v-for="partner in visiblePartners"
-            :key="partner.id"
-            cols="12"
-            md="4"
-            sm="6"
-          >
-            <component
-              :is="partner.link ? 'a' : 'div'"
-              class="partner d-flex align-center ga-3 text-high-emphasis text-decoration-none"
-              :href="partner.link || undefined"
-              :rel="partner.link ? 'noopener noreferrer' : undefined"
-              :target="partner.link ? '_blank' : undefined"
-            >
-              <v-img
-                v-if="partner.icon"
-                alt=""
-                class="flex-grow-0 flex-shrink-0"
-                height="40"
-                :src="partner.icon"
-                width="40"
-              />
+        <div class="partner-banner">
+          <div class="partner-track">
+            <div v-for="copy in copies" :key="copy" class="partner-group">
+              <v-tooltip
+                v-for="partner in partners"
+                :key="`${copy}-${partner.id}`"
+                :disabled="!mdAndUp"
+                location="bottom"
+              >
+                <template #activator="{ props: tip }">
+                  <component
+                    :is="partner.link ? 'a' : 'div'"
+                    v-bind="tip"
+                    class="partner d-flex align-center text-decoration-none"
+                    :href="partner.link || undefined"
+                    :rel="partner.link ? 'noopener noreferrer' : undefined"
+                    :target="partner.link ? '_blank' : undefined"
+                  >
+                    <img
+                      v-if="partner.icon"
+                      :alt="partner.title"
+                      class="partner-logo"
+                      :src="partner.icon"
+                    />
 
-              <span class="text-title-small font-weight-bold">
+                    <span v-else class="text-title-small font-weight-bold">
+                      {{ partner.title }}
+                    </span>
+                  </component>
+                </template>
+
                 {{ partner.title }}
-              </span>
-            </component>
-          </v-col>
-        </v-row>
-
-        <v-btn
-          v-if="hiddenCount"
-          class="text-none px-0 mt-4"
-          variant="text"
-          @click="expanded = !expanded"
-        >
-          {{
-            expanded
-              ? t("partners.show_less")
-              : t("partners.show_all", { count: hiddenCount })
-          }}
-        </v-btn>
+              </v-tooltip>
+            </div>
+          </div>
+        </div>
       </v-col>
     </v-row>
   </v-container>
@@ -62,31 +55,76 @@
 
 <script setup lang="ts">
 import type { Partner } from "@/config";
-import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { useDisplay } from "vuetify";
 
-const props = defineProps<{
+defineProps<{
   partners: Partner[];
 }>();
 
 const { t } = useI18n();
-const { xs } = useDisplay();
-const expanded = ref(false);
-const limit = computed(() => (xs.value ? 4 : 9));
-
-const visiblePartners = computed(() =>
-  expanded.value ? props.partners : props.partners.slice(0, limit.value),
-);
-
-const hiddenCount = computed(() =>
-  Math.max(props.partners.length - limit.value, 0),
-);
+const { mdAndUp } = useDisplay();
+const copies = [0, 1];
 </script>
 
 <style scoped>
-.partner:hover span,
-.partner:focus-visible span {
-  text-decoration: underline;
+.partner-banner {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.partner-track {
+  display: flex;
+  width: max-content;
+  animation: partner-scroll 36s linear infinite;
+}
+
+.partner-group {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  padding-inline-end: 3rem;
+}
+
+.partner-logo {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 9rem;
+  object-fit: contain;
+}
+
+.partner-banner:hover .partner-track,
+.partner-banner:focus-within .partner-track {
+  animation-play-state: paused;
+}
+
+@keyframes partner-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-banner {
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .partner-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    gap: 1.5rem 3rem;
+  }
+
+  .partner-group + .partner-group {
+    display: none;
+  }
+
+  .partner-group {
+    flex-wrap: wrap;
+    padding-inline-end: 0;
+  }
 }
 </style>
