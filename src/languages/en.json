@@ -1,7 +1,9 @@
 {
   "partners": {
     "caption": "Our partners",
-    "title": "Thank you to our partners"
+    "title": "Thank you to our partners",
+    "show_all": "Show all ({count})",
+    "show_less": "Show fewer"
   },
   "goals": {
     "caption": "Goals",

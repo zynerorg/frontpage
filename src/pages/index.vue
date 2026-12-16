@@ -3,7 +3,6 @@
 
   <AppFeatures />
 
-  <AppSection :caption="$t('partners.caption')" :title="$t('partners.title')" />
   <AppPartners :partners="conf.partners" />
 
   <!-- <AppSection

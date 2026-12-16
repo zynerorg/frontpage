@@ -1,7 +1,9 @@
 {
   "partners": {
     "caption": "Våra partners",
-    "title": "Tack till våra partners"
+    "title": "Tack till våra partners",
+    "show_all": "Visa alla ({count})",
+    "show_less": "Visa färre"
   },
   "goals": {
     "caption": "Mål",
