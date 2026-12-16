@@ -9,7 +9,7 @@
         size="small"
         slim
         style="min-width: 0"
-        :text="currentCode"
+        :text="currentLanguage"
         variant="tonal"
       />
     </template>
@@ -22,13 +22,7 @@
         color="primary"
         :title="language.name"
         @click="locale = language.code"
-      >
-        <template #append>
-          <span class="text-body-small text-medium-emphasis ms-4">
-            {{ language.code.split("-")[0].toUpperCase() }}
-          </span>
-        </template>
-      </v-list-item>
+      />
     </v-list>
   </v-menu>
 </template>
@@ -51,8 +45,6 @@ const currentLanguage = computed(
   () => languages.value.find(language => language.code === locale.value)?.name
     ?? locale.value.toUpperCase(),
 );
-
-const currentCode = computed(() => locale.value.split("-")[0].toUpperCase());
 
 onMounted(() => {
   const saved = localStorage.getItem(STORAGE_KEY);
