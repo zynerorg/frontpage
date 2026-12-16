@@ -11,7 +11,6 @@
   />
   <AppPricing /> -->
 
-  <AppSection :caption="$t('team.caption')" :title="$t('team.title')" />
   <AppTeam :members="conf.users" :roles="conf.roles" />
 
   <!-- <div v-for="team in conf.teams" :key="team.id">
