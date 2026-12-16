@@ -45,12 +45,10 @@
 
     <v-spacer />
 
-    <LanguageSelector />
-
-    <v-btn
-      :icon="theme.current.value.dark ? mdiWeatherSunny : mdiWeatherNight"
-      @click="theme.change(theme.current.value.dark ? 'light' : 'dark')"
-    />
+    <div class="d-flex align-center ga-3">
+      <LanguageSelector />
+      <ThemeSelector />
+    </div>
   </v-app-bar>
 </template>
 
@@ -59,16 +57,12 @@ import {
   mdiFileDocument,
   mdiFormatListText,
   mdiHome,
-  mdiWeatherNight,
-  mdiWeatherSunny,
 } from "@mdi/js";
 import { computed, shallowRef } from "vue";
 import { useI18n } from "vue-i18n";
-import { useTheme } from "vuetify";
 
 const { t } = useI18n();
 
-const theme = useTheme();
 const drawer = shallowRef(false);
 
 const items = computed(() => [

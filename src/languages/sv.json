@@ -66,7 +66,11 @@
     "home": "Hem",
     "timeline": "Tidslinje",
     "about": "Stadgar",
-    "language": "Byt språk"
+    "language": "Byt språk",
+    "theme": "Tema",
+    "theme_dark": "Mörkt",
+    "theme_system": "System",
+    "theme_light": "Ljust"
   },
 
   "systembar": {

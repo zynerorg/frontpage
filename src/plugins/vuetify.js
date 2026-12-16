@@ -10,9 +10,23 @@ import "@mdi/font/css/materialdesignicons.css";
 // Translations
 import { sv, en } from "vuetify/locale";
 
+function savedTheme() {
+  if (typeof localStorage === "undefined") {
+    return "system";
+  }
+
+  const saved = localStorage.getItem("zyner.org.theme");
+
+  if (saved === "light" || saved === "dark" || saved === "system") {
+    return saved;
+  }
+
+  return "system";
+}
+
 export default createVuetify({
   theme: {
-    defaultTheme: "system",
+    defaultTheme: savedTheme(),
   },
   icons: {
     defaultSet: "mdi",
