@@ -20,28 +20,28 @@
   
   "features": {
     "f1": {
-      "title": "Operating our own environment",
-      "subtitle": "We operate our own infrastructure, but without guarantee - everything happens on a best effort basis."
+      "title": "Our own operations",
+      "subtitle": "We run our own infrastructure on a best-effort basis, without a guarantee."
     },
     "f2": {
-      "title": "Non-profit association",
-      "subtitle": "We are a non-profit association, run by enthusiasts and without profit interest."
+      "title": "Non-profit",
+      "subtitle": "Enthusiasts run the association, with no profit motive."
     },
     "f3": {
       "title": "Open source",
-      "subtitle": "We promote open source and free software usage."
+      "subtitle": "We use and promote open source and free software."
     },
     "f4": {
-      "title": "System monitoring",
-      "subtitle": "We monitor our systems, but offer no uptime guarantees."
+      "title": "Monitoring",
+      "subtitle": "We watch the systems. Uptime is not guaranteed."
     },
     "f5": {
-      "title": "Realize your IT hobby",
-      "subtitle": "Get access to resources at a low cost."
+      "title": "Room for an IT hobby",
+      "subtitle": "Members get access to resources at a low cost."
     },
     "f6": {
-      "title": "Management via terminal",
-      "subtitle": "We manage our environment primarily through the terminal."
+      "title": "Run from the terminal",
+      "subtitle": "The environment is managed mainly from the terminal."
     }
     
   },

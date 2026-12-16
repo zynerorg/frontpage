@@ -1,7 +1,6 @@
 <template>
   <AppHero />
 
-  <AppSection :caption="$t('goals.caption')" :title="$t('goals.title')" />
   <AppFeatures />
 
   <AppSection :caption="$t('partners.caption')" :title="$t('partners.title')" />

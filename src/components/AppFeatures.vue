@@ -1,34 +1,39 @@
 <template>
-  <v-container>
-    <v-row justify="center">
-      <v-col
-        v-for="(item, i) in features"
-        :key="i"
-        class="text-center"
-        cols="12"
-        md="4"
-      >
-        <v-list-item variant="text">
-          <v-list-item-title>
-            <v-avatar class="mb-2 bg-primary" :icon="item.icon" />
+  <v-container class="py-12">
+    <v-row>
+      <v-col cols="12" md="4">
+        <p class="text-label-medium text-uppercase text-medium-emphasis">
+          {{ t("goals.caption") }}
+        </p>
 
-            <p class="text-body-medium font-weight-bold text-truncate pb-1">
-              {{ item.title }}
-            </p>
-          </v-list-item-title>
+        <p class="text-headline-medium font-weight-bold mt-2">
+          {{ t("goals.title") }}
+        </p>
+      </v-col>
 
-          <v-divider
-            class="mx-auto mt-1 mb-4"
-            inset
-            length="24"
-            opacity="1"
-            thickness="4"
-          ></v-divider>
+      <v-col cols="12" md="8">
+        <v-row>
+          <v-col
+            v-for="item in features"
+            :key="item.title"
+            cols="12"
+            sm="6"
+          >
+            <div class="d-flex ga-4">
+              <v-icon class="mt-1" color="primary" :icon="item.icon" />
 
-          <v-list-item-subtitle>
-            {{ item.subtitle }}
-          </v-list-item-subtitle>
-        </v-list-item>
+              <div>
+                <p class="text-title-medium font-weight-bold mb-1">
+                  {{ item.title }}
+                </p>
+
+                <p class="text-body-medium text-medium-emphasis">
+                  {{ item.subtitle }}
+                </p>
+              </div>
+            </div>
+          </v-col>
+        </v-row>
       </v-col>
     </v-row>
   </v-container>
