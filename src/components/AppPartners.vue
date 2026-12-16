@@ -94,9 +94,11 @@ const copies = [0, 1];
   object-fit: contain;
 }
 
-.partner-banner:hover .partner-track,
-.partner-banner:focus-within .partner-track {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .partner-banner:hover .partner-track,
+  .partner-banner:focus-within .partner-track {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes partner-scroll {
