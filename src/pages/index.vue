@@ -5,6 +5,8 @@
 
   <AppVm />
 
+  <AppServices />
+
   <AppPartners :partners="conf.partners" />
 
   <!-- <AppSection

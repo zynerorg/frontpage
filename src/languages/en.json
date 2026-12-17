@@ -51,6 +51,15 @@
     "show_all": "Show all ({count})",
     "show_less": "Show fewer"
   },
+  "services": {
+    "caption": "Services",
+    "title": "Services for members",
+    "intro": "Besides your own VM, these services are included in the membership.",
+    "zipline": "Upload files and share them with a link.",
+    "forgejo": "Store and share Git repositories.",
+    "mailcow": "Send and receive email.",
+    "vaultwarden": "Store your passwords."
+  },
   "footer": {
     "rights": "All rights reserved.",
     "org": "Org. no. {number}"

@@ -51,6 +51,15 @@
     "show_all": "Visa alla ({count})",
     "show_less": "Visa färre"
   },
+  "services": {
+    "caption": "Tjänster",
+    "title": "Tjänster för medlemmar",
+    "intro": "Utöver den egna VM:en ingår de här tjänsterna i medlemskapet.",
+    "zipline": "Ladda upp filer och dela dem med en länk.",
+    "forgejo": "Lagra och dela Git-repositorier.",
+    "mailcow": "Skicka och ta emot e-post.",
+    "vaultwarden": "Lagra dina lösenord."
+  },
   "footer": {
     "rights": "Med ensamrätt.",
     "org": "Org.nr {number}"
