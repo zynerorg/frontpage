@@ -68,6 +68,10 @@
                 </v-list>
               </v-menu>
             </div>
+
+            <div class="text-body-small text-medium-emphasis mt-2">
+              {{ $t("hero.payment") }}
+            </div>
           </div>
         </v-col>
       </v-row>
