@@ -33,6 +33,17 @@
           </v-col>
         </v-row>
 
+        <v-btn
+          class="text-none mt-6"
+          color="primary"
+          href="https://go.zyner.org/blimedlem"
+          :prepend-icon="mdiAccountPlus"
+          rel="noopener noreferrer"
+          target="_blank"
+          :text="t('hero.btn_join')"
+          variant="flat"
+        />
+
         <p class="text-title-medium font-weight-bold mt-10">
           {{ t("vm.use") }}
         </p>
@@ -84,6 +95,7 @@
 </template>
 
 <script setup lang="ts">
+import { mdiAccountPlus } from "@mdi/js";
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { useDisplay } from "vuetify";
