@@ -47,6 +47,8 @@
     "ipv6": { "value": "/56", "label": "IPv6" },
     "bgp": { "value": "BGP", "label": "Transit" },
     "intro": "A virtual machine is your own computer running on our servers. You log in and run what you want, such as a website, storage, or another service.",
+    "btn_request": "Request the VM",
+    "request": "You need to be a member to request the VM from",
     "use": "Example projects",
     "show_all": "Show all ({count})",
     "show_less": "Show fewer"

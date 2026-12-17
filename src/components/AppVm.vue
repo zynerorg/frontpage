@@ -36,13 +36,16 @@
         <v-btn
           class="text-none mt-6"
           color="primary"
-          href="https://go.zyner.org/blimedlem"
-          :prepend-icon="mdiAccountPlus"
-          rel="noopener noreferrer"
-          target="_blank"
-          :text="t('hero.btn_join')"
+          href="mailto:ops@zyner.org"
+          :prepend-icon="mdiEmail"
+          :text="t('vm.btn_request')"
           variant="flat"
         />
+
+        <div class="text-body-small text-medium-emphasis mt-2">
+          {{ t("vm.request") }}
+          <a class="text-primary" href="mailto:ops@zyner.org">ops@zyner.org</a>.
+        </div>
 
         <p class="text-title-medium font-weight-bold mt-10">
           {{ t("vm.use") }}
@@ -95,7 +98,7 @@
 </template>
 
 <script setup lang="ts">
-import { mdiAccountPlus } from "@mdi/js";
+import { mdiEmail } from "@mdi/js";
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { useDisplay } from "vuetify";

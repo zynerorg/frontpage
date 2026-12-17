@@ -47,6 +47,8 @@
     "ipv6": { "value": "/56", "label": "IPv6" },
     "bgp": { "value": "BGP", "label": "Transit" },
     "intro": "En virtuell maskin är en egen dator som körs hos oss. Du loggar in på den och kör det du vill, till exempel en webbplats, lagring eller en annan tjänst.",
+    "btn_request": "Begär VM:en",
+    "request": "Du behöver vara medlem för att begära VM:en från",
     "use": "Exempel på projekt",
     "show_all": "Visa alla ({count})",
     "show_less": "Visa färre"
