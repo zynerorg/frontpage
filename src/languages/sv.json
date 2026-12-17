@@ -57,6 +57,7 @@
     "caption": "Tjänster",
     "title": "Tjänster för medlemmar",
     "intro": "Utöver den egna VM:en ingår de här tjänsterna i medlemskapet.",
+    "idp": "IdP-konto för tjänsterna begär du från",
     "zipline": "Ladda upp filer och dela dem med en länk.",
     "forgejo": "Lagra och dela Git-repositorier.",
     "mailcow": "Skicka och ta emot e-post.",

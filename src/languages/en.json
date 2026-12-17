@@ -57,6 +57,7 @@
     "caption": "Services",
     "title": "Services for members",
     "intro": "Besides your own VM, these services are included in the membership.",
+    "idp": "You request an IdP account for the services from",
     "zipline": "Upload files and share them with a link.",
     "forgejo": "Store and share Git repositories.",
     "mailcow": "Send and receive email.",

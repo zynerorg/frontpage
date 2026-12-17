@@ -53,6 +53,11 @@
             </a>
           </v-col>
         </v-row>
+
+        <div class="text-body-small text-medium-emphasis mt-6">
+          {{ t("services.idp") }}
+          <a class="text-primary" href="mailto:ops@zyner.org">ops@zyner.org</a>.
+        </div>
       </v-col>
     </v-row>
   </v-container>
