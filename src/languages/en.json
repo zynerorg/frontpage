@@ -58,7 +58,7 @@
 
   "hero": {
     "title": "An association for IT enthusiasts",
-    "subtitle": "A non-profit association. Membership is 100 SEK per month.",
+    "subtitle": "A non-profit association. Membership is 100 SEK per month and includes your own VM.",
     "points": {
       "community": "A community for individuals and other non-profit associations",
       "infra": "Our own infrastructure, operated and monitored by us",
