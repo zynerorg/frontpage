@@ -1,0 +1,540 @@
+<template>
+  <v-container class="pt-20 pt-md-24 pb-12 pb-md-16">
+    <v-sheet class="mx-auto" color="background" max-width="72rem">
+      <v-sheet
+        class="text-display-small font-weight-bold text-center text-lg-start mx-auto mx-lg-0"
+        color="background"
+        max-width="100%"
+        tag="p"
+        width="576"
+      >
+        {{ t("join.title") }}
+      </v-sheet>
+
+      <div class="d-lg-flex align-lg-start ga-lg-12 mt-10">
+        <v-sheet
+          class="mx-auto mx-lg-0 flex-lg-0-0"
+          color="background"
+          max-width="100%"
+          width="576"
+        >
+          <p v-if="done" class="text-body-medium text-center">
+            {{ t("join.success") }}
+          </p>
+
+          <v-form v-else ref="formRef" @submit.prevent="submit">
+            <div
+              v-if="steps.length > 1"
+              class="d-flex justify-center ga-6 mb-8"
+            >
+              <v-btn
+                v-for="(name, index) in steps"
+                :key="name"
+                class="px-0 text-body-medium text-none opacity-100"
+                :class="
+                  index === step
+                    ? 'text-primary font-weight-bold text-decoration-underline'
+                    : 'text-medium-emphasis'
+                "
+                height="auto"
+                min-width="0"
+                :ripple="false"
+                type="button"
+                variant="plain"
+                @click="go(index)"
+              >
+                {{ t(`join.${name}`) }}
+              </v-btn>
+            </div>
+
+            <template v-if="step === 0">
+              <p class="text-label-medium text-uppercase text-medium-emphasis">
+                {{ t("join.form_caption") }}
+              </p>
+
+              <p class="text-headline-medium font-weight-bold mt-2 mb-6">
+                {{ t("join.form_title") }}
+              </p>
+
+              <v-text-field
+                v-model="values.email"
+                autocomplete="email"
+                class="mb-5"
+                hide-details="auto"
+                :label="t('join.email')"
+                :placeholder="t('join.email_placeholder')"
+                :rules="[required, emailRule]"
+                type="email"
+                variant="outlined"
+              />
+
+              <v-text-field
+                v-model="values.name"
+                autocomplete="name"
+                class="mb-5"
+                hide-details="auto"
+                :label="t('join.name')"
+                :placeholder="t('join.name_placeholder')"
+                :rules="[required]"
+                variant="outlined"
+              />
+
+              <v-text-field
+                v-model="values.phone"
+                autocomplete="tel"
+                class="mb-5"
+                hide-details="auto"
+                :label="t('join.phone')"
+                :rules="[required]"
+                type="tel"
+                variant="outlined"
+              />
+
+              <v-text-field
+                v-model="values.address"
+                autocomplete="street-address"
+                class="mb-5"
+                hide-details="auto"
+                :label="t('join.address')"
+                :placeholder="t('join.address_placeholder')"
+                :rules="[required]"
+                variant="outlined"
+              />
+
+              <v-row>
+                <v-col cols="12" sm="5">
+                  <v-text-field
+                    v-model="values.postalCode"
+                    autocomplete="postal-code"
+                    class="mb-5"
+                    hide-details="auto"
+                    :label="t('join.postal')"
+                    :rules="[required]"
+                    variant="outlined"
+                  />
+                </v-col>
+
+                <v-col cols="12" sm="7">
+                  <v-text-field
+                    v-model="values.city"
+                    autocomplete="address-level2"
+                    class="mb-5"
+                    hide-details="auto"
+                    :label="t('join.city')"
+                    :rules="[required]"
+                    variant="outlined"
+                  />
+                </v-col>
+              </v-row>
+
+              <v-text-field
+                v-model="values.country"
+                autocomplete="country-name"
+                class="mb-5"
+                hide-details="auto"
+                :label="t('join.country')"
+                :rules="[required]"
+                variant="outlined"
+              />
+
+              <div class="mt-n2 mb-6 text-body-small text-medium-emphasis">
+                {{ t("join.invoice") }}
+              </div>
+
+              <div class="mt-2">
+                <div class="text-body-medium mb-3">
+                  {{ t("join.more") }}
+                </div>
+
+                <v-btn
+                  v-for="option in options"
+                  :key="option.key"
+                  :append-icon="values[option.key] ? mdiCheck : undefined"
+                  :aria-pressed="values[option.key] ? 'true' : 'false'"
+                  block
+                  class="mb-3 py-3 text-none"
+                  :color="values[option.key] ? 'primary' : undefined"
+                  height="auto"
+                  spaced="end"
+                  type="button"
+                  :variant="values[option.key] ? 'tonal' : 'outlined'"
+                  @click="toggle(option.key)"
+                >
+                  <span class="flex-grow-1 text-start text-wrap">
+                    <span class="d-block text-body-medium font-weight-bold">
+                      {{ option.title }}
+                    </span>
+
+                    <span
+                      class="d-block text-body-medium text-medium-emphasis mt-1"
+                    >
+                      {{ option.help }}
+                    </span>
+                  </span>
+                </v-btn>
+              </div>
+            </template>
+
+            <template v-else>
+              <p class="text-body-medium text-medium-emphasis mb-6">
+                {{ t("join.vm_step") }}
+              </p>
+
+              <v-text-field
+                v-model="values.username"
+                autocomplete="off"
+                class="mb-5"
+                hide-details="auto"
+                :hint="t('join.username_hint')"
+                :label="t('join.username')"
+                persistent-hint
+                :rules="[usernameRule]"
+                variant="outlined"
+              />
+
+              <v-select
+                v-model="values.distro"
+                class="mb-5"
+                hide-details="auto"
+                item-title="title"
+                item-value="value"
+                :items="distros"
+                :label="t('join.distro')"
+                :rules="[distroRule]"
+                variant="outlined"
+              />
+
+              <v-text-field
+                v-if="values.distro === 'custom'"
+                v-model="values.distroCustom"
+                class="mb-5"
+                hide-details="auto"
+                :label="t('join.distro_custom')"
+                :rules="[required]"
+                variant="outlined"
+              />
+
+              <v-textarea
+                v-model="values.sshKey"
+                auto-grow
+                class="mb-5"
+                hide-details="auto"
+                :hint="t('join.ssh_hint')"
+                :label="t('join.ssh')"
+                persistent-hint
+                rows="3"
+                :rules="[sshRule]"
+                variant="outlined"
+              />
+            </template>
+
+            <div
+              v-if="step === steps.length - 1"
+              class="text-body-small text-medium-emphasis mt-2"
+            >
+              {{ t("join.statutes_before") }}
+              <a
+                href="https://go.zyner.org/stadgar"
+                rel="noopener noreferrer"
+                target="_blank"
+                >{{ t("join.statutes") }}</a>.
+            </div>
+
+            <div class="d-flex align-center mt-6">
+              <v-btn
+                v-if="step > 0"
+                class="text-none"
+                :text="t('join.back')"
+                variant="text"
+                @click="back"
+              />
+
+              <v-spacer />
+
+              <v-btn
+                v-if="step < steps.length - 1"
+                class="text-none"
+                color="primary"
+                :text="t('join.next')"
+                variant="flat"
+                @click="next"
+              />
+
+              <v-btn
+                v-else
+                class="text-none"
+                color="primary"
+                :loading="sending"
+                :text="t('join.submit')"
+                type="submit"
+                variant="flat"
+              />
+            </div>
+
+            <p
+              v-if="failed"
+              class="text-body-small text-error text-center mt-2"
+            >
+              {{ t("join.error") }}
+            </p>
+          </v-form>
+        </v-sheet>
+
+        <v-sheet
+          class="mt-12 text-center mt-lg-0 text-lg-start flex-lg-fill"
+          color="background"
+          min-width="0"
+          tag="aside"
+        >
+          <p class="text-label-medium text-uppercase text-medium-emphasis">
+            {{ t("join.faq_caption") }}
+          </p>
+
+          <p class="text-headline-medium font-weight-bold mt-2">
+            {{ t("join.faq_title") }}
+          </p>
+
+          <div v-for="item in faq" :key="item" class="mt-6">
+            <p class="text-title-medium font-weight-bold">
+              {{ t(`join.faq.${item}_q`) }}
+            </p>
+
+            <v-sheet
+              class="text-body-medium text-medium-emphasis mt-1"
+              color="background"
+              max-width="576"
+              tag="p"
+            >
+              <template v-if="item === 'contact' || item === 'member'">
+                {{ t(`join.faq.${item}_a`) }}
+                <a href="mailto:support@zyner.org">support@zyner.org</a>.
+              </template>
+
+              <template v-else>
+                {{ t(`join.faq.${item}_a`) }}
+              </template>
+            </v-sheet>
+          </div>
+        </v-sheet>
+      </div>
+    </v-sheet>
+  </v-container>
+</template>
+
+<script setup lang="ts">
+import { mdiCheck } from "@mdi/js";
+import { computed, nextTick, reactive, ref, watch } from "vue";
+import { useI18n } from "vue-i18n";
+import { useRoute } from "vue-router";
+
+const { t } = useI18n();
+const route = useRoute();
+const formRef = ref();
+const sending = ref(false);
+const done = ref(false);
+const failed = ref(false);
+const step = ref(0);
+
+const faq = [
+  "cost",
+  "who",
+  "included",
+  "address",
+  "member",
+  "contact",
+] as const;
+
+const distroIds = ["debian13", "custom"] as const;
+
+const distros = computed(() =>
+  distroIds.map((id) => ({
+    value: id,
+    title: t(`join.distros.${id}`),
+  })),
+);
+
+const values = reactive({
+  email: "",
+  name: "",
+  phone: "",
+  address: "",
+  postalCode: "",
+  city: "",
+  country: "",
+  vm: route.query.vm === "1",
+  username: "",
+  sshKey: "",
+  distro: "",
+  distroCustom: "",
+  mailcow: false,
+  idp: false,
+});
+
+const steps = computed(() => (values.vm ? ["details", "vm"] : ["details"]));
+
+const options = computed(() => [
+  { key: "vm" as const, title: t("join.vm"), help: t("join.vm_help") },
+  { key: "mailcow" as const, title: "Mailcow", help: t("join.mailcow_help") },
+  { key: "idp" as const, title: t("join.idp"), help: t("join.idp_help") },
+]);
+
+function toggle(key: "vm" | "mailcow" | "idp") {
+  values[key] = !values[key];
+}
+
+watch(
+  () => values.vm,
+  (on) => {
+    if (!on) {
+      step.value = 0;
+    }
+  },
+);
+
+function required(value: string) {
+  return String(value ?? "").trim().length > 0 || t("join.required");
+}
+
+function emailRule(value: string) {
+  return (
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value ?? "").trim()) ||
+    t("join.email_invalid")
+  );
+}
+
+function usernameRule(value: string) {
+  const name = String(value ?? "").trim();
+
+  if (!name) {
+    return t("join.required");
+  }
+
+  return /^[a-z][a-z0-9-]{0,31}$/.test(name) || t("join.username_invalid");
+}
+
+function sshRule(value: string) {
+  const key = String(value ?? "").trim();
+
+  if (!key) {
+    return t("join.required");
+  }
+
+  if (/private key/i.test(key) || !/^(ssh-|ecdsa-sha2-|sk-)/.test(key)) {
+    return t("join.ssh_invalid");
+  }
+
+  return true;
+}
+
+function distroRule(value: string) {
+  return (
+    distroIds.includes(value as (typeof distroIds)[number]) ||
+    t("join.required")
+  );
+}
+
+function formElement() {
+  const el = formRef.value?.$el;
+  return el instanceof Element ? el : null;
+}
+
+async function focusInvalid() {
+  await nextTick();
+  const field = formElement()?.querySelector<HTMLElement>(
+    ".v-input--error input, .v-input--error textarea",
+  );
+
+  field?.scrollIntoView({ block: "center", behavior: "smooth" });
+  field?.focus({ preventScroll: true });
+}
+
+async function go(index: number) {
+  if (index === step.value) {
+    return;
+  }
+
+  failed.value = false;
+
+  if (index < step.value) {
+    step.value = index;
+    return;
+  }
+
+  const result = await formRef.value?.validate();
+
+  if (!result?.valid) {
+    await focusInvalid();
+    return;
+  }
+
+  step.value = Math.min(index, step.value + 1);
+  await nextTick();
+  formElement()?.querySelector<HTMLElement>("input, textarea")?.focus();
+}
+
+function back() {
+  failed.value = false;
+  step.value -= 1;
+}
+
+async function next() {
+  await go(step.value + 1);
+}
+
+async function submit() {
+  failed.value = false;
+
+  if (step.value < steps.value.length - 1) {
+    await next();
+    return;
+  }
+
+  const result = await formRef.value?.validate();
+
+  if (!result?.valid) {
+    await focusInvalid();
+    return;
+  }
+
+  sending.value = true;
+
+  try {
+    const response = await fetch("/api/v1/membership", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: values.email.trim(),
+        name: values.name.trim(),
+        phone: values.phone.trim(),
+        address: values.address.trim(),
+        postalCode: values.postalCode.trim(),
+        city: values.city.trim(),
+        country: values.country.trim(),
+        vm: values.vm
+          ? {
+              username: values.username.trim(),
+              sshKey: values.sshKey.trim(),
+              distro: values.distro,
+              ...(values.distro === "custom"
+                ? { distroCustom: values.distroCustom.trim() }
+                : {}),
+            }
+          : null,
+        mailcow: values.mailcow,
+        idp: values.idp,
+        statutes: true,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error(String(response.status));
+    }
+
+    done.value = true;
+  } catch {
+    failed.value = true;
+  } finally {
+    sending.value = false;
+  }
+}
+</script>
