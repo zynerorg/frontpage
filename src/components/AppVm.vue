@@ -85,6 +85,16 @@
           </v-col>
         </v-row>
 
+        <div v-if="expanded" class="text-body-small text-medium-emphasis mt-4">
+          {{ t("vm.more_examples") }}
+          <a
+            class="text-primary"
+            href="https://selfh.st/apps/"
+            rel="noopener noreferrer"
+            target="_blank"
+          >selfh.st</a>.
+        </div>
+
         <v-btn
           v-if="hiddenCount"
           class="text-none px-0 mt-4"

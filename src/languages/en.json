@@ -68,7 +68,8 @@
       "uptimekuma": "Monitor services."
     },
     "show_all": "Show all ({count})",
-    "show_less": "Show fewer"
+    "show_less": "Show fewer",
+    "more_examples": "More examples are on"
   },
   "services": {
     "caption": "Services",

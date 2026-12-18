@@ -68,7 +68,8 @@
       "uptimekuma": "Övervaka tjänster."
     },
     "show_all": "Visa alla ({count})",
-    "show_less": "Visa färre"
+    "show_less": "Visa färre",
+    "more_examples": "Fler exempel finns på"
   },
   "services": {
     "caption": "Tjänster",
