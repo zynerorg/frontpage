@@ -307,7 +307,7 @@
             >
               <template v-if="item === 'contact' || item === 'member'">
                 {{ t(`join.faq.${item}_a`) }}
-                <a href="mailto:support@zyner.org">support@zyner.org</a>.
+                <a href="mailto:ops@zyner.org">ops@zyner.org</a>.
               </template>
 
               <template v-else>
