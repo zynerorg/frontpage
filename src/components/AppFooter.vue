@@ -3,23 +3,35 @@
     <v-container class="py-4">
       <v-row align="center" justify="space-between">
         <v-col
-          class="d-flex flex-column align-center align-md-start ga-1"
+          class="d-flex align-center justify-center justify-md-start ga-4"
           cols="12"
           md="auto"
         >
-          <p class="text-body-small">
-            © {{ new Date().getFullYear() }} Zyner. {{ $t("footer.rights") }}
-          </p>
-          <p class="text-body-small text-medium-emphasis">
-            {{ $t("footer.org", { number: "802551-0390" }) }}
-            ·
-            <a
-              class="text-medium-emphasis"
-              href="https://go.zyner.org/stadgar"
-              rel="noopener noreferrer"
-              target="_blank"
-            >{{ $t("nav.about") }}</a>
-          </p>
+          <router-link class="d-flex align-center flex-shrink-0 text-decoration-none" to="/">
+            <v-img
+              alt="Zyner logo"
+              height="40"
+              rounded="lg"
+              src="https://s3.zyner.org/brand/logo.svg"
+              width="40"
+            />
+          </router-link>
+
+          <div class="d-flex flex-column align-center align-md-start ga-1">
+            <div class="text-body-small">
+              © {{ new Date().getFullYear() }} Zyner. {{ $t("footer.rights") }}
+            </div>
+            <div class="text-body-small text-medium-emphasis">
+              {{ $t("footer.org", { number: "802551-0390" }) }}
+              ·
+              <a
+                class="text-medium-emphasis"
+                href="https://go.zyner.org/stadgar"
+                rel="noopener noreferrer"
+                target="_blank"
+              >{{ $t("nav.about") }}</a>
+            </div>
+          </div>
         </v-col>
 
         <v-col
