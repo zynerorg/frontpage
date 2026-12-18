@@ -40,7 +40,7 @@
     }
   },
   "vm": {
-    "caption": "Medlemskap",
+    "caption": "VM",
     "title": "En egen VM",
     "threads": { "value": "4", "label": "Trådar" },
     "memory": { "value": "16 GB", "label": "RAM" },

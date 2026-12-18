@@ -40,7 +40,7 @@
     }
   },
   "vm": {
-    "caption": "Membership",
+    "caption": "VM",
     "title": "Your own VM",
     "threads": { "value": "4", "label": "Threads" },
     "memory": { "value": "16 GB", "label": "RAM" },
