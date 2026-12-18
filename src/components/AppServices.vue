@@ -54,7 +54,16 @@
           </v-col>
         </v-row>
 
-        <div class="text-body-small text-medium-emphasis mt-6">
+        <v-btn
+          class="text-none mt-6"
+          color="primary"
+          href="mailto:ops@zyner.org"
+          :prepend-icon="mdiAccountKey"
+          :text="t('services.btn_request')"
+          variant="flat"
+        />
+
+        <div class="text-body-small text-medium-emphasis mt-2">
           {{ t("services.idp") }}
           <a class="text-primary" href="mailto:ops@zyner.org">ops@zyner.org</a>.
         </div>
@@ -64,6 +73,7 @@
 </template>
 
 <script setup lang="ts">
+import { mdiAccountKey } from "@mdi/js";
 import { useI18n } from "vue-i18n";
 
 const { t } = useI18n();
