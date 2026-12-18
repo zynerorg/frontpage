@@ -9,6 +9,10 @@
         <p class="text-headline-medium font-weight-bold mt-2">
           {{ t("goals.title") }}
         </p>
+
+        <p class="section-intro text-body-medium mt-4">
+          {{ t("goals.intro") }}
+        </p>
       </v-col>
 
       <v-col cols="12" md="8">
@@ -74,3 +78,9 @@ const features = computed(() => [
   },
 ]);
 </script>
+
+<style scoped>
+.section-intro {
+  max-width: 24rem;
+}
+</style>

@@ -1,15 +1,18 @@
 {
   "partners": {
     "caption": "Våra partners",
-    "title": "Tack till våra partners"
+    "title": "Tack till våra partners",
+    "intro": "Vi är tacksamma för varje partner som står med här."
   },
   "goals": {
     "caption": "Mål",
-    "title": "Främja intresse för IT"
+    "title": "Främja intresse för IT",
+    "intro": "Föreningen ska göra det lättare att lära sig IT, att göra det tillsammans och att använda fri mjukvara."
   },
   "team": {
     "caption": "Vårt team",
-    "title": "Möt Zyner-teamet"
+    "title": "Möt Zyner-teamet",
+    "intro": "Här är personerna i Zyners team."
   },
   "timeline": {
     "event1": "Vi grundar föreningen Zyner",

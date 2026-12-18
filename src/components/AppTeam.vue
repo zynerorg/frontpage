@@ -9,6 +9,10 @@
         <p class="text-headline-medium font-weight-bold mt-2">
           {{ t("team.title") }}
         </p>
+
+        <p class="section-intro text-body-medium mt-4">
+          {{ t("team.intro") }}
+        </p>
       </v-col>
 
       <v-col cols="12" md="8">
@@ -106,3 +110,9 @@ function getLinkIcon(linkType: string): string {
   return linkIcons[linkType] || mdiLink;
 }
 </script>
+
+<style scoped>
+.section-intro {
+  max-width: 24rem;
+}
+</style>

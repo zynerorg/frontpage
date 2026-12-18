@@ -1,15 +1,18 @@
 {
   "partners": {
     "caption": "Our partners",
-    "title": "Thank you to our partners"
+    "title": "Thank you to our partners",
+    "intro": "We are grateful for every partner listed here."
   },
   "goals": {
     "caption": "Goals",
-    "title": "Promote interest in IT"
+    "title": "Promote interest in IT",
+    "intro": "The association should make it easier to learn IT, to do it together, and to use free software."
   },
   "team": {
     "caption": "Our team",
-    "title": "Meet the Zyner team"
+    "title": "Meet the Zyner team",
+    "intro": "Here are the people on the Zyner team."
   },
   "timeline": {
     "event1": "We establish the Zyner association",

@@ -9,6 +9,10 @@
         <p class="text-headline-medium font-weight-bold mt-2">
           {{ t("partners.title") }}
         </p>
+
+        <p class="section-intro text-body-medium mt-4">
+          {{ t("partners.intro") }}
+        </p>
       </v-col>
 
       <v-col cols="12" md="8">
@@ -73,6 +77,10 @@ const { t } = useI18n();
 </script>
 
 <style scoped>
+.section-intro {
+  max-width: 24rem;
+}
+
 .partner-banner {
   display: flex;
   overflow-x: clip;
