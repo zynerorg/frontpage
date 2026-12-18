@@ -53,6 +53,20 @@
     "btn_request": "Request the VM",
     "request": "You need to be a member to request the VM from",
     "use": "Example projects",
+    "examples": {
+      "immich": "Save photos and videos.",
+      "nextcloud": "Files, calendar, and contacts.",
+      "vaultwarden": "Store passwords.",
+      "forgejo": "Store Git repositories.",
+      "ghost": "Publish a blog.",
+      "bookstack": "Write documentation.",
+      "vikunja": "Keep track of tasks.",
+      "paperless": "Archive documents.",
+      "ntfy": "Send notifications.",
+      "mealie": "Save recipes.",
+      "miniflux": "Read RSS feeds.",
+      "uptimekuma": "Monitor services."
+    },
     "show_all": "Show all ({count})",
     "show_less": "Show fewer"
   },

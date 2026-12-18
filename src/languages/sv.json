@@ -53,6 +53,20 @@
     "btn_request": "Begär VM:en",
     "request": "Du behöver vara medlem för att begära VM:en från",
     "use": "Exempel på projekt",
+    "examples": {
+      "immich": "Spara bilder och video.",
+      "nextcloud": "Filer, kalender och kontakter.",
+      "vaultwarden": "Lagra lösenord.",
+      "forgejo": "Lagra Git-repositorier.",
+      "ghost": "Publicera en blogg.",
+      "bookstack": "Skriv dokumentation.",
+      "vikunja": "Håll koll på uppgifter.",
+      "paperless": "Arkivera dokument.",
+      "ntfy": "Skicka aviseringar.",
+      "mealie": "Spara recept.",
+      "miniflux": "Läs RSS-flöden.",
+      "uptimekuma": "Övervaka tjänster."
+    },
     "show_all": "Visa alla ({count})",
     "show_less": "Visa färre"
   },

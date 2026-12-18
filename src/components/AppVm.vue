@@ -73,8 +73,13 @@
                 width="40"
               />
 
-              <span class="text-title-small font-weight-bold">
-                {{ project.name }}
+              <span class="d-flex flex-column">
+                <span class="project-name text-title-small font-weight-bold">
+                  {{ project.name }}
+                </span>
+                <span class="text-body-small text-medium-emphasis">
+                  {{ t(`vm.examples.${project.key}`) }}
+                </span>
               </span>
             </a>
           </v-col>
@@ -124,61 +129,73 @@ const specs = computed(() => [
 
 const examples = [
   {
+    key: "immich",
     name: "Immich",
     href: "https://immich.app",
     icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/immich.png",
   },
   {
+    key: "nextcloud",
     name: "Nextcloud",
     href: "https://nextcloud.com",
     icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/nextcloud.png",
   },
   {
+    key: "vaultwarden",
     name: "Vaultwarden",
     href: "https://github.com/dani-garcia/vaultwarden",
     icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/vaultwarden.png",
   },
   {
+    key: "forgejo",
     name: "Forgejo",
     href: "https://forgejo.org",
     icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/forgejo.png",
   },
   {
+    key: "ghost",
     name: "Ghost",
     href: "https://ghost.org",
     icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/ghost.png",
   },
   {
+    key: "bookstack",
     name: "BookStack",
     href: "https://www.bookstackapp.com",
     icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/bookstack.png",
   },
   {
+    key: "vikunja",
     name: "Vikunja",
     href: "https://vikunja.io",
     icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/vikunja.png",
   },
   {
+    key: "paperless",
     name: "Paperless-ngx",
     href: "https://docs.paperless-ngx.com",
     icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/paperless-ngx.png",
   },
   {
+    key: "ntfy",
     name: "ntfy",
     href: "https://ntfy.sh",
     icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/ntfy.png",
   },
   {
+    key: "mealie",
     name: "Mealie",
     href: "https://mealie.io",
     icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/mealie.png",
   },
   {
+    key: "miniflux",
     name: "Miniflux",
     href: "https://miniflux.app",
     icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/miniflux.png",
   },
   {
+    key: "uptimekuma",
     name: "Uptime Kuma",
     href: "https://github.com/louislam/uptime-kuma",
     icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/uptime-kuma.png",
@@ -191,8 +208,8 @@ const examples = [
   max-width: 24rem;
 }
 
-.project:hover span,
-.project:focus-visible span {
+.project:hover .project-name,
+.project:focus-visible .project-name {
   text-decoration: underline;
 }
 </style>
