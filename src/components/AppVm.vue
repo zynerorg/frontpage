@@ -36,15 +36,14 @@
         <v-btn
           class="text-none mt-6"
           color="primary"
-          href="mailto:ops@zyner.org"
           :prepend-icon="mdiEmail"
           :text="t('vm.btn_request')"
+          to="/join?vm=1"
           variant="flat"
         />
 
         <div class="text-body-small text-medium-emphasis mt-2">
           {{ t("vm.request") }}
-          <a class="text-primary" href="mailto:ops@zyner.org">ops@zyner.org</a>.
           {{ t("vm.price") }}
         </div>
 

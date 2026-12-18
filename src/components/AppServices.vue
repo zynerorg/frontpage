@@ -57,15 +57,14 @@
         <v-btn
           class="text-none mt-6"
           color="primary"
-          href="mailto:ops@zyner.org"
           :prepend-icon="mdiAccountKey"
           :text="t('services.btn_request')"
+          to="/join"
           variant="flat"
         />
 
         <div class="text-body-small text-medium-emphasis mt-2">
           {{ t("services.idp") }}
-          <a class="text-primary" href="mailto:ops@zyner.org">ops@zyner.org</a>.
           {{ t("services.price") }}
         </div>
       </v-col>

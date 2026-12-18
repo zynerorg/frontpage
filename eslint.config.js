@@ -5,6 +5,10 @@ import pluginPrettier from "eslint-plugin-prettier";
 import pluginVuetify from "eslint-plugin-vuetify";
 
 export default [
+  {
+    ignores: ["api/**"],
+  },
+
   ...(await vuetify()),
 
   {

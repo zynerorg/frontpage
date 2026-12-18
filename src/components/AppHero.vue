@@ -37,10 +37,9 @@
               <v-btn
                 class="text-none"
                 color="primary"
-                href="https://go.zyner.org/blimedlem"
                 :prepend-icon="mdiAccountPlus"
-                target="_blank"
                 :text="$t('hero.btn_join')"
+                to="/join"
                 variant="flat"
               />
 
