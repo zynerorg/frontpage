@@ -84,6 +84,7 @@ const { t } = useI18n();
 .partner-banner {
   display: flex;
   overflow-x: clip;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
 
 .partner-group {
@@ -147,6 +148,7 @@ const { t } = useI18n();
   .partner-banner {
     overflow: visible;
     flex-wrap: wrap;
+    mask-image: none;
   }
 
   .partner-group {
