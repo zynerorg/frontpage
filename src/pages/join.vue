@@ -158,6 +158,7 @@
                   spaced="end"
                   type="button"
                   :variant="values[option.key] ? 'flat' : 'tonal '"
+		  :ripple="false"
                   @click="toggle(option.key)"
                 >
                   <span class="flex-grow-1 text-start text-wrap">
