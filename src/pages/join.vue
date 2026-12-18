@@ -142,7 +142,7 @@
               </div>
 
               <div class="mt-2">
-                <div class="text-body-medium mb-3">
+                <div class="text-body-medium font-weight-semibold mb-3">
                   {{ t("join.more") }}
                 </div>
 
@@ -157,7 +157,7 @@
                   height="auto"
                   spaced="end"
                   type="button"
-                  :variant="values[option.key] ? 'tonal' : 'outlined'"
+                  :variant="values[option.key] ? 'flat' : 'tonal '"
                   @click="toggle(option.key)"
                 >
                   <span class="flex-grow-1 text-start text-wrap">
