@@ -45,6 +45,7 @@
         <div class="text-body-small text-medium-emphasis mt-2">
           {{ t("vm.request") }}
           <a class="text-primary" href="mailto:ops@zyner.org">ops@zyner.org</a>.
+          {{ t("vm.price") }}
         </div>
 
         <p class="text-title-medium font-weight-bold mt-10">

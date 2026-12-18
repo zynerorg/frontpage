@@ -66,6 +66,7 @@
         <div class="text-body-small text-medium-emphasis mt-2">
           {{ t("services.idp") }}
           <a class="text-primary" href="mailto:ops@zyner.org">ops@zyner.org</a>.
+          {{ t("services.price") }}
         </div>
       </v-col>
     </v-row>
