@@ -96,10 +96,5 @@
     "theme_dark": "Mörkt",
     "theme_system": "System",
     "theme_light": "Ljust"
-  },
-
-  "systembar": {
-    "reconstruction": "- vi är under rekonstruktion!",
-    "not_opened": "Vi har inte öppnat officiellt ännu!"
   }
 }

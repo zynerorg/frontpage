@@ -96,10 +96,5 @@
     "theme_dark": "Dark",
     "theme_system": "System",
     "theme_light": "Light"
-  },
-
-  "systembar": {
-    "reconstruction": "- we are under reconstruction!",
-    "not_opened": "We have not officially opened yet!"
   }
 }

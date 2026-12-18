@@ -1,5 +1,4 @@
 <template>
-  <!-- <AppSystemBar /> -->
   <AppNavigation />
 
   <v-main>

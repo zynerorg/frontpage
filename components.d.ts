@@ -18,7 +18,6 @@ declare module 'vue' {
     AppPartners: typeof import('./src/components/AppPartners.vue')['default']
     AppSection: typeof import('./src/components/AppSection.vue')['default']
     AppServices: typeof import('./src/components/AppServices.vue')['default']
-    AppSystemBar: typeof import('./src/components/AppSystemBar.vue')['default']
     AppTeam: typeof import('./src/components/AppTeam.vue')['default']
     AppVm: typeof import('./src/components/AppVm.vue')['default']
     LanguageSelector: typeof import('./src/components/LanguageSelector.vue')['default']
