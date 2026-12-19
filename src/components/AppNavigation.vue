@@ -56,6 +56,7 @@
 
 <script setup lang="ts">
 import {
+  mdiAccountPlus,
   mdiFileDocument,
   mdiFormatListText,
   mdiHome,
@@ -76,6 +77,7 @@ const items = computed(() => [
     icon: mdiFileDocument,
     external: true,
   },
+  { to: "/join", title: t("nav.join"), icon: mdiAccountPlus },
   // { to: "/about", title: "Om oss", icon: mdiInformation },
 ]);
 </script>
