@@ -25,6 +25,8 @@
     "registered": "The association is registered as 802551-0390.",
     "event4": "The association gets a phone number",
     "members": "We start accepting members.",
+    "statutes_extraordinary": "The statutes are adopted at an extraordinary annual meeting.",
+    "statutes_annual": "The statutes are adopted at the annual meeting.",
     "seat": "Seat: {town}",
     "year": "Operating year {year}"
   },

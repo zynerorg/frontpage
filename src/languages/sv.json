@@ -25,6 +25,8 @@
     "registered": "Föreningen registreras med organisationsnummer 802551-0390.",
     "event4": "Föreningen skaffar ett telefonnummer",
     "members": "Vi börjar ta emot medlemmar.",
+    "statutes_extraordinary": "Stadgarna antas vid ett extrainsatt årsmöte.",
+    "statutes_annual": "Stadgarna antas vid årsmötet.",
     "seat": "Säte: {town}",
     "year": "Verksamhetsår {year}"
   },

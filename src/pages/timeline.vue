@@ -94,6 +94,24 @@ const items = computed(() => [
     date: new Date(2025, 9, 27),
     text: t("timeline.members"),
   },
+  {
+    id: "statutes-2025-11-10",
+    date: new Date(2025, 10, 10),
+    text: t("timeline.statutes_extraordinary"),
+    seat: "Eslöv",
+  },
+  {
+    id: "statutes-2026-03-14",
+    date: new Date(2026, 2, 14),
+    text: t("timeline.statutes_annual"),
+    seat: "Västerås",
+  },
+  {
+    id: "statutes-2026-09-07",
+    date: new Date(2026, 8, 7),
+    text: t("timeline.statutes_extraordinary"),
+    seat: "Lund",
+  },
 ] satisfies TimelineItem[]);
 
 const years = computed(() => {
