@@ -202,7 +202,12 @@
   },
 
   "statutes": {
-    "download": "Ladda ner PDF"
+    "title": "Stadgar",
+    "download": "Ladda ner PDF",
+    "adopted": {
+      "ordinary": "Antagna vid ordinarie årsmötet {date}.",
+      "extraordinary": "Antagna vid extrainsatt årsmötet {date}."
+    }
   },
   "nav": {
     "home": "Hem",

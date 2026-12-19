@@ -202,7 +202,12 @@
   },
 
   "statutes": {
-    "download": "Download PDF"
+    "title": "Statutes",
+    "download": "Download PDF",
+    "adopted": {
+      "ordinary": "Adopted at the ordinary annual meeting on {date}.",
+      "extraordinary": "Adopted at the extraordinary annual meeting on {date}."
+    }
   },
   "nav": {
     "home": "Home",

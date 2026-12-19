@@ -24,7 +24,11 @@ function loadPdfMake() {
   return client;
 }
 
-export async function downloadStatutesPdf(markdown: string) {
+export async function downloadStatutesPdf(
+  markdown: string,
+  title: string,
+  adopted: string,
+) {
   const pdfMake = await loadPdfMake();
   const response = await fetch(logoUrl);
 
@@ -35,6 +39,6 @@ export async function downloadStatutesPdf(markdown: string) {
   const logo = await response.text();
 
   await pdfMake
-    .createPdf(statutesDocument(markdown, logo))
+    .createPdf(statutesDocument(markdown, logo, title, adopted))
     .download("stadgar.pdf");
 }

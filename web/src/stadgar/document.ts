@@ -1,4 +1,5 @@
 import { Lexer, type Token, type Tokens } from "marked";
+import { splitFrontmatter } from "@/stadgar/frontmatter";
 
 type PdfInline = {
   text: string | PdfInline[];
@@ -95,27 +96,10 @@ function blocks(tokens: Token[]) {
         let style = "section";
 
         if (token.depth === 1) {
-          style = "title";
-        } else if (token.depth === 2) {
           style = "part";
         }
 
         content.push({ text: inline(token.tokens), style });
-        break;
-      }
-      case "blockquote": {
-        for (const child of token.tokens) {
-          if (child.type !== "paragraph") {
-            continue;
-          }
-
-          content.push({
-            text: inline(child.tokens),
-            style: "body",
-            color: "#616161",
-          });
-        }
-
         break;
       }
       case "paragraph": {
@@ -135,10 +119,30 @@ function blocks(tokens: Token[]) {
   return content;
 }
 
-export function statutesDocument(markdown: string, logo: string) {
+export function statutesDocument(
+  markdown: string,
+  logo: string,
+  title: string,
+  adopted: string,
+) {
+  const { body } = splitFrontmatter(markdown);
+  const content = blocks(Lexer.lex(body));
+
+  if (adopted) {
+    content.unshift({
+      text: [{ text: adopted }],
+      style: "body",
+      color: "#616161",
+    });
+  }
+
+  if (title) {
+    content.unshift({ text: [{ text: title }], style: "title" });
+  }
+
   return {
     info: {
-      title: "Stadgar",
+      title: title || "Stadgar",
       author: "Zyner",
     },
     pageSize: "A4" as const,
@@ -154,7 +158,7 @@ export function statutesDocument(markdown: string, logo: string) {
       section: { fontSize: 13, bold: true, margin: [0, 12, 0, 4] },
       body: { margin: [0, 0, 0, 6] },
     },
-    content: blocks(Lexer.lex(markdown)),
+    content,
     footer(current: number) {
       return {
         columns: [
