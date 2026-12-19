@@ -213,7 +213,34 @@
                 variant="outlined"
               />
 
+              <v-btn-toggle
+                v-model="values.login"
+                :aria-label="t('join.login')"
+                class="mb-5 w-100"
+                color="primary"
+                divided
+                mandatory
+                variant="outlined"
+              >
+                <v-btn
+                  class="text-none flex-grow-1"
+                  :ripple="false"
+                  :text="t('join.login_ssh')"
+                  type="button"
+                  value="ssh"
+                />
+
+                <v-btn
+                  class="text-none flex-grow-1"
+                  :ripple="false"
+                  :text="t('join.login_password')"
+                  type="button"
+                  value="password"
+                />
+              </v-btn-toggle>
+
               <v-textarea
+                v-if="values.login !== 'password'"
                 v-model="values.sshKey"
                 auto-grow
                 class="mb-5"
@@ -225,6 +252,10 @@
                 :rules="[sshRule]"
                 variant="outlined"
               />
+
+              <div v-else class="text-body-medium text-medium-emphasis mt-n3 mb-5">
+                {{ t("join.password_notice") }}
+              </div>
             </template>
 
             <div
@@ -362,6 +393,7 @@ const values = reactive({
   country: "",
   vm: route.query.vm === "1",
   username: "",
+  login: "ssh" as "ssh" | "password",
   sshKey: "",
   distro: "",
   distroCustom: "",
@@ -512,7 +544,10 @@ async function submit() {
         vm: values.vm
           ? {
               username: values.username.trim(),
-              sshKey: values.sshKey.trim(),
+              login: values.login === "password" ? "password" : "ssh",
+              ...(values.login === "password"
+                ? {}
+                : { sshKey: values.sshKey.trim() }),
               distro: values.distro,
               ...(values.distro === "custom"
                 ? { distroCustom: values.distroCustom.trim() }

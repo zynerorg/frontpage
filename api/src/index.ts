@@ -74,13 +74,15 @@ const application = z.object({
         .trim()
         .min(1, "username is required")
         .regex(/^[a-z][a-z0-9-]{0,31}$/, "username is invalid"),
+      login: z.enum(["ssh", "password"], "login is invalid"),
       sshKey: z
         .string()
         .trim()
         .min(1, "sshKey is required")
         .max(8192, "sshKey is required")
         .regex(/^(ssh-|ecdsa-sha2-|sk-)/, "sshKey is invalid")
-        .refine((key) => !/private key/i.test(key), "sshKey is invalid"),
+        .refine((key) => !/private key/i.test(key), "sshKey is invalid")
+        .optional(),
       distro: z.enum(["debian13", "custom"], "distro is invalid"),
       distroCustom: z
         .string()
@@ -91,6 +93,10 @@ const application = z.object({
     .refine(
       (vm) => vm.distro !== "custom" || !!vm.distroCustom,
       "distroCustom is required",
+    )
+    .refine(
+      (vm) => vm.login === "password" || !!vm.sshKey,
+      "sshKey is required",
     )
     .nullable(),
   mailcow: z.boolean("mailcow is required"),
@@ -182,9 +188,13 @@ createServer(async (request, response) => {
     lines.push(
       `Användarnamn: ${body.vm.username}`,
       `Operativsystem: ${body.vm.distro === "debian13" ? "Debian 13" : body.vm.distroCustom}`,
-      "SSH-nyckel:",
-      body.vm.sshKey,
     );
+
+    if (body.vm.login === "password") {
+      lines.push("Inloggning: lösenord");
+    } else {
+      lines.push("SSH-nyckel:", body.vm.sshKey ?? "");
+    }
   }
 
   lines.push(
