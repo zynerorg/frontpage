@@ -50,8 +50,7 @@ const application = z.object({
   phone: z
     .string()
     .trim()
-    .min(1, "phone is required")
-    .max(50, "phone is required"),
+    .regex(/^\+[1-9]\d{7,14}$/, "phone is invalid"),
   address: z
     .string()
     .trim()

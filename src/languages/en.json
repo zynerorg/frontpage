@@ -154,6 +154,7 @@
     "submit": "Send",
     "required": "Required",
     "email_invalid": "Enter an email address",
+    "phone_invalid": "Enter a phone number",
     "error": "The application could not be sent. Try again.",
     "captcha_error": "The check is not finished. Try again.",
     "success": "We have received your application.",

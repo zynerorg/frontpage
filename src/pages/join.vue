@@ -695,10 +695,24 @@ watch(step, () => {
   captchaFailed.value = false;
 });
 
+function nationalDigits(value: string) {
+  const trimmed = value.trim();
+
+  if (!/^\d+(?:[ -]\d+)*$/.test(trimmed)) {
+    return "";
+  }
+
+  return trimmed.replace(/[ -]/g, "").replace(/^0/, "");
+}
+
 function phoneNumber() {
-  return [values.phonePrefix.trim(), values.phone.trim()]
-    .filter(Boolean)
-    .join(" ");
+  const digits = nationalDigits(values.phone);
+
+  if (!digits) {
+    return "";
+  }
+
+  return `${values.phonePrefix}${digits}`;
 }
 
 function phoneRule() {
@@ -706,7 +720,7 @@ function phoneRule() {
     return t("join.required");
   }
 
-  return true;
+  return /^\+[1-9]\d{7,14}$/.test(phoneNumber()) || t("join.phone_invalid");
 }
 
 function countryName() {

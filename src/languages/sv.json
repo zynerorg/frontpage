@@ -154,6 +154,7 @@
     "submit": "Skicka",
     "required": "Obligatoriskt",
     "email_invalid": "Ange en e-postadress",
+    "phone_invalid": "Ange ett telefonnummer",
     "error": "Ansökan kunde inte skickas. Försök igen.",
     "captcha_error": "Kontrollen är inte klar. Försök igen.",
     "success": "Vi har tagit emot din ansökan.",
