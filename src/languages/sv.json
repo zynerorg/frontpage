@@ -28,6 +28,7 @@
     "statutes_extraordinary": "Stadgarna antas vid ett extrainsatt årsmöte.",
     "statutes_annual": "Stadgarna antas vid årsmötet.",
     "ripe": "Vi får egna IP-adresser från Resilans.",
+    "asn": "Vi får ett eget ASN, AS199656.",
     "seat": "Säte: {town}",
     "year": "Verksamhetsår {year}"
   },

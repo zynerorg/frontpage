@@ -28,6 +28,7 @@
     "statutes_extraordinary": "The statutes are adopted at an extraordinary annual meeting.",
     "statutes_annual": "The statutes are adopted at the annual meeting.",
     "ripe": "We receive our own IP addresses from Resilans.",
+    "asn": "We are assigned our own ASN, AS199656.",
     "seat": "Seat: {town}",
     "year": "Operating year {year}"
   },
