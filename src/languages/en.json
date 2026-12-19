@@ -113,11 +113,11 @@
     "ssh_invalid": "Paste a public SSH key.",
     "more": "Do you want to request any of this? It is included in the membership.",
     "vm_help": "Your own computer that you log in to.",
-    "vm_step": "The username is what you log in as. The SSH key is how you log in. The distribution is the system the VM runs.",
+    "vm_step": "The username is what you log in as. The SSH key is how you log in. The operating system is what the VM runs.",
     "mailcow_help": "Send and receive email.",
     "idp_help": "Login for Zipline, Forgejo, and Vaultwarden.",
-    "distro": "Distribution",
-    "distro_custom": "Which distribution",
+    "distro": "Operating system",
+    "distro_custom": "Which operating system",
     "distros": {
       "debian13": "Debian 13",
       "custom": "Other"

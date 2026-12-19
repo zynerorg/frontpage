@@ -113,11 +113,11 @@
     "ssh_invalid": "Klistra in en publik SSH-nyckel.",
     "more": "Vill du begära något av det här? Det ingår i medlemskapet.",
     "vm_help": "En egen dator som du loggar in på.",
-    "vm_step": "Användarnamnet är det du loggar in som. SSH-nyckeln är hur du loggar in. Distributionen är systemet som VM:en kör.",
+    "vm_step": "Användarnamnet är det du loggar in som. SSH-nyckeln är hur du loggar in. Operativsystemet är det som VM:en kör.",
     "mailcow_help": "Skicka och ta emot e-post.",
     "idp_help": "Inloggning till Zipline, Forgejo och Vaultwarden.",
-    "distro": "Distribution",
-    "distro_custom": "Vilken distribution",
+    "distro": "Operativsystem",
+    "distro_custom": "Vilket operativsystem",
     "distros": {
       "debian13": "Debian 13",
       "custom": "Annan"

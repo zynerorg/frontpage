@@ -180,7 +180,7 @@ createServer(async (request, response) => {
   if (body.vm) {
     lines.push(
       `Användarnamn: ${body.vm.username}`,
-      `Distribution: ${body.vm.distro === "debian13" ? "Debian 13" : body.vm.distroCustom}`,
+      `Operativsystem: ${body.vm.distro === "debian13" ? "Debian 13" : body.vm.distroCustom}`,
       "SSH-nyckel:",
       body.vm.sshKey,
     );
