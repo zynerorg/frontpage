@@ -30,7 +30,7 @@
     },
     "f2": {
       "title": "Resurser",
-      "subtitle": "Tillgång till en egen VM att lära sig på."
+      "subtitle": "Tillgång till en egen virtuell maskin att lära sig på."
     },
     "f3": {
       "title": "Tillsammans",
@@ -42,8 +42,8 @@
     }
   },
   "vm": {
-    "caption": "VM",
-    "title": "En egen VM",
+    "caption": "Virtuell maskin",
+    "title": "En egen virtuell maskin",
     "threads": { "value": "4", "label": "Trådar" },
     "memory": { "value": "16 GB", "label": "RAM" },
     "boot": { "value": "32 GB", "label": "Bootdisk" },
@@ -52,8 +52,8 @@
     "ipv6": { "value": "/56", "label": "IPv6" },
     "bgp": { "value": "BGP", "label": "Transit" },
     "intro": "En virtuell maskin är en egen dator som körs hos oss. Du loggar in på den och kör det du vill, till exempel en webbplats, lagring eller en annan tjänst.",
-    "btn_request": "Begär VM:en",
-    "request": "Du behöver vara medlem för att begära VM:en.",
+    "btn_request": "Begär den virtuella maskinen",
+    "request": "Du behöver vara medlem för att begära den virtuella maskinen.",
     "price": "Medlemskapet kostar 100 kr i månaden.",
     "use": "Exempel på projekt",
     "examples": {
@@ -77,7 +77,7 @@
   "services": {
     "caption": "Tjänster",
     "title": "Tjänster för medlemmar",
-    "intro": "Utöver den egna VM:en ingår de här tjänsterna i medlemskapet.",
+    "intro": "Utöver den egna virtuella maskinen ingår de här tjänsterna i medlemskapet.",
     "btn_request": "Begär kontot",
     "idp": "Du behöver vara medlem för att begära tjänster.",
     "price": "Medlemskapet kostar 100 kr i månaden.",
@@ -156,7 +156,7 @@
 
   "hero": {
     "title": "En förening för IT-entusiaster",
-    "subtitle": "Ideell förening. Medlemskapet kostar 100 kr i månaden och inkluderar en egen VM.",
+    "subtitle": "Ideell förening. Medlemskapet kostar 100 kr i månaden och inkluderar en egen virtuell maskin.",
     "points": {
       "community": "Gratis gemenskap för privatpersoner och andra ideella föreningar",
       "infra": "Egen infrastruktur som vi driver och övervakar",

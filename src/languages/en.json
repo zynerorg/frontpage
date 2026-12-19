@@ -30,7 +30,7 @@
     },
     "f2": {
       "title": "Resources",
-      "subtitle": "Access to your own VM to learn on."
+      "subtitle": "Access to your own virtual machine to learn on."
     },
     "f3": {
       "title": "Together",
@@ -42,8 +42,8 @@
     }
   },
   "vm": {
-    "caption": "VM",
-    "title": "Your own VM",
+    "caption": "Virtual machine",
+    "title": "Your own virtual machine",
     "threads": { "value": "4", "label": "Threads" },
     "memory": { "value": "16 GB", "label": "RAM" },
     "boot": { "value": "32 GB", "label": "Boot disk" },
@@ -52,8 +52,8 @@
     "ipv6": { "value": "/56", "label": "IPv6" },
     "bgp": { "value": "BGP", "label": "Transit" },
     "intro": "A virtual machine is your own computer running on our servers. You log in and run what you want, such as a website, storage, or another service.",
-    "btn_request": "Request the VM",
-    "request": "You need to be a member to request the VM.",
+    "btn_request": "Request the virtual machine",
+    "request": "You need to be a member to request the virtual machine.",
     "price": "Membership costs 100 SEK per month.",
     "use": "Example projects",
     "examples": {
@@ -77,7 +77,7 @@
   "services": {
     "caption": "Services",
     "title": "Services for members",
-    "intro": "Besides your own VM, these services are included in the membership.",
+    "intro": "Besides your own virtual machine, these services are included in the membership.",
     "btn_request": "Request the account",
     "idp": "You need to be a member to request services.",
     "price": "Membership costs 100 SEK per month.",
@@ -156,7 +156,7 @@
 
   "hero": {
     "title": "An association for IT enthusiasts",
-    "subtitle": "A non-profit association. Membership is 100 SEK per month and includes your own VM.",
+    "subtitle": "A non-profit association. Membership is 100 SEK per month and includes your own virtual machine.",
     "points": {
       "community": "A free community for individuals and other non-profit associations",
       "infra": "Our own infrastructure, operated and monitored by us",
