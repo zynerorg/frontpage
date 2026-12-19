@@ -132,6 +132,11 @@ const items = computed(() => [
     text: t("timeline.statutes_extraordinary"),
     seat: "Lund",
   },
+  {
+    id: "website",
+    date: new Date(2026, 11, 16),
+    text: t("timeline.website"),
+  },
 ] satisfies TimelineItem[]);
 
 const years = computed(() => {
