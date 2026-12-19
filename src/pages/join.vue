@@ -101,12 +101,11 @@
                 variant="outlined"
               />
 
-              <v-row>
+              <v-row class="ga-5 mb-5">
                 <v-col cols="12" sm="5">
                   <v-text-field
                     v-model="values.postalCode"
                     autocomplete="postal-code"
-                    class="mb-5"
                     hide-details="auto"
                     :label="t('join.postal')"
                     :rules="[required]"
@@ -118,7 +117,6 @@
                   <v-text-field
                     v-model="values.city"
                     autocomplete="address-level2"
-                    class="mb-5"
                     hide-details="auto"
                     :label="t('join.city')"
                     :rules="[required]"
