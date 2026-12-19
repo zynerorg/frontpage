@@ -163,6 +163,7 @@ createServer(async (request, response) => {
   }
 
   const body = parsed.data;
+  const name = body.name.replace(/[\r\n]+/g, " ");
   const lines = [
     "Ny medlemsansökan",
     "",
@@ -199,11 +200,34 @@ createServer(async (request, response) => {
       from: smtpFrom,
       to: "styrelsen@zyner.org",
       replyTo: body.email,
-      subject: `Medlemsansökan från ${body.name.replace(/[\r\n]+/g, " ")}`,
+      subject: `Medlemsansökan från ${name}`,
       text: lines.join("\n"),
     });
   } catch {
     console.error("membership mail failed");
+    response.writeHead(502, headers);
+    response.end(JSON.stringify({ error: "application could not be sent" }));
+    return;
+  }
+
+  try {
+    await transport.sendMail({
+      from: smtpFrom,
+      to: body.email,
+      replyTo: "styrelsen@zyner.org",
+      subject: "Vi har tagit emot din medlemsansökan",
+      text: [
+        `Hej ${name},`,
+        "",
+        "Vi har tagit emot din medlemsansökan till Zyner.",
+        "",
+        "Har du frågor kan du svara på det här mejlet.",
+        "",
+        "Zyner",
+      ].join("\n"),
+    });
+  } catch {
+    console.error("membership confirmation mail failed");
     response.writeHead(502, headers);
     response.end(JSON.stringify({ error: "application could not be sent" }));
     return;
