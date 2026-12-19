@@ -24,12 +24,9 @@
             <div class="text-body-small text-medium-emphasis">
               {{ $t("footer.org", { number: "802551-0390" }) }}
               ·
-              <a
-                class="text-medium-emphasis"
-                href="https://go.zyner.org/stadgar"
-                rel="noopener noreferrer"
-                target="_blank"
-              >{{ $t("nav.about") }}</a>
+              <router-link class="text-medium-emphasis" to="/statutes">{{
+                $t("nav.about")
+              }}</router-link>
             </div>
           </div>
         </v-col>

@@ -71,12 +71,7 @@ const drawer = shallowRef(false);
 const items = computed(() => [
   { to: "/", title: t("nav.home"), icon: mdiHome },
   { to: "/timeline", title: t("nav.timeline"), icon: mdiFormatListText },
-  {
-    href: "https://go.zyner.org/stadgar",
-    title: t("nav.about"),
-    icon: mdiFileDocument,
-    external: true,
-  },
+  { to: "/statutes", title: t("nav.about"), icon: mdiFileDocument },
   { to: "/join", title: t("nav.join"), icon: mdiAccountPlus },
   // { to: "/about", title: "Om oss", icon: mdiInformation },
 ]);

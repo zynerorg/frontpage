@@ -45,6 +45,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/statutes': RouteRecordInfo<
+      '/statutes',
+      '/statutes',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/timeline': RouteRecordInfo<
       '/timeline',
       '/timeline',
@@ -76,6 +83,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/join.vue': {
       routes:
         | '/join'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/statutes.vue': {
+      routes:
+        | '/statutes'
       views:
         | never
       pathParamNames:

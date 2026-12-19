@@ -399,11 +399,7 @@
 
             <div class="text-body-small text-medium-emphasis mt-2">
               {{ t("join.statutes_before") }}
-              <a
-                href="https://go.zyner.org/stadgar"
-                rel="noopener noreferrer"
-                target="_blank"
-                >{{ t("join.statutes") }}</a>.
+              <router-link to="/statutes">{{ t("join.statutes") }}</router-link>.
             </div>
 
             <altcha-widget
