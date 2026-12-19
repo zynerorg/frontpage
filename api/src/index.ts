@@ -225,14 +225,15 @@ createServer(async (request, response) => {
       from: smtpFrom,
       to: body.email,
       replyTo: "styrelsen@zyner.org",
-      subject: "Vi har tagit emot din medlemsansökan",
+      subject: "Din medlemsansökan har tagits emot",
       text: [
         `Hej ${name},`,
         "",
-        "Vi har tagit emot din medlemsansökan till Zyner.",
+        "Tack för din medlemsansökan till Zyner. Vi har tagit emot den.",
         "",
-        "Har du frågor kan du svara på det här mejlet.",
+        "Om du har frågor är du välkommen att svara på det här meddelandet.",
         "",
+        "Med vänliga hälsningar,",
         "Zyner",
       ].join("\n"),
     });
