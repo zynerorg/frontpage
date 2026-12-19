@@ -20,6 +20,9 @@ importers:
       '@vue/devtools-api':
         specifier: ^8.2.1
         version: 8.2.1
+      altcha:
+        specifier: ^3.9.0
+        version: 3.9.0
       pinia:
         specifier: ^4.1.1
         version: 4.1.1(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3))
@@ -674,6 +677,9 @@ packages:
   ajv@6.15.0:
     resolution: {integrity: sha512-fgFx7Hfoq60ytK2c7DhnF8jIvzYgOMxfugjLOSMHjLIPgenqa7S7oaagATUq99mV6IYvN2tRmC0wnTYX6iPbMw==}
 
+  altcha@3.9.0:
+    resolution: {integrity: sha512-j/EvSmQeMIdpi3PQEjtZ0mwyJ6ambk4BtITCLwHJ6vgdBFFIQ9Z7Y6O0ga2yk7kOeseoz8E6TEgCrrb7Bu2pUA==}
+
   argparse@2.0.1:
     resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
 
@@ -1083,6 +1089,9 @@ packages:
   has-flag@4.0.0:
     resolution: {integrity: sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==}
     engines: {node: '>=8'}
+
+  hash-wasm@4.13.0:
+    resolution: {integrity: sha512-GrWl7wsV46fKIXQZB5ebskLZLAmKL6d9RS0fspCxDeQyjoNu1AfTJTMLPOJyfzaQm0ldFiwFN21/w+sE/kgEFQ==}
 
   hashery@1.5.1:
     resolution: {integrity: sha512-iZyKG96/JwPz1N55vj2Ie2vXbhu440zfUfJvSwEqEbeLluk7NnapfGqa7LH0mOsnDxTF85Mx8/dyR6HfqcbmbQ==}
@@ -2463,6 +2472,10 @@ snapshots:
       json-schema-traverse: 0.4.1
       uri-js: 4.4.1
 
+  altcha@3.9.0:
+    dependencies:
+      hash-wasm: 4.13.0
+
   argparse@2.0.1: {}
 
   ast-kit@2.2.0:
@@ -2895,6 +2908,8 @@ snapshots:
   graceful-fs@4.2.12: {}
 
   has-flag@4.0.0: {}
+
+  hash-wasm@4.13.0: {}
 
   hashery@1.5.1:
     dependencies:

@@ -406,6 +406,17 @@
                 >{{ t("join.statutes") }}</a>.
             </div>
 
+            <altcha-widget
+              v-if="step === steps.length - 1"
+              auto="onload"
+              challenge="/api/v1/captcha"
+              class="d-block mt-6"
+              configuration='{"humanInteractionSignature":false}'
+              :language="locale"
+              @statechange="onCaptchaState"
+              @verified="onCaptchaVerified"
+            />
+
             <div class="d-flex align-center mt-6">
               <v-btn
                 v-if="step > 0"
@@ -441,7 +452,7 @@
               v-if="failed"
               class="text-body-small text-error text-center mt-2"
             >
-              {{ t("join.error") }}
+              {{ captchaFailed ? t("join.captcha_error") : t("join.error") }}
             </p>
           </v-form>
         </v-sheet>
@@ -500,6 +511,9 @@ import twemoji from "@twemoji/api";
 import { computed, nextTick, reactive, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
+import "altcha";
+import "altcha/i18n/en";
+import "altcha/i18n/sv";
 
 function flagSrc(code?: string) {
   if (!code) return "";
@@ -511,12 +525,14 @@ function flagSrc(code?: string) {
   return `${twemoji.base}svg/${twemoji.convert.toCodePoint(emoji)}.svg`;
 }
 
-const { t } = useI18n();
+const { locale, t } = useI18n();
 const route = useRoute();
 const formRef = ref();
 const sending = ref(false);
 const done = ref(false);
 const failed = ref(false);
+const captchaFailed = ref(false);
+const captcha = ref("");
 const step = ref(0);
 
 const faq = [
@@ -674,6 +690,11 @@ watch(
   },
 );
 
+watch(step, () => {
+  captcha.value = "";
+  captchaFailed.value = false;
+});
+
 function phoneNumber() {
   return [values.phonePrefix.trim(), values.phone.trim()]
     .filter(Boolean)
@@ -793,8 +814,48 @@ async function go(index: number) {
   formElement()?.querySelector<HTMLElement>("input, textarea")?.focus();
 }
 
+function onCaptchaVerified(event: Event) {
+  const detail = (event as CustomEvent<{ payload?: string }>).detail;
+  captcha.value = detail?.payload ?? "";
+
+  if (captchaFailed.value) {
+    captchaFailed.value = false;
+    failed.value = false;
+  }
+}
+
+function onCaptchaState(event: Event) {
+  const state = (event as CustomEvent<{ state?: string }>).detail?.state;
+
+  if (state !== "verified") {
+    captcha.value = "";
+  }
+}
+
+function captchaPayload() {
+  if (captcha.value) {
+    return captcha.value;
+  }
+
+  const input = formElement()?.querySelector<HTMLInputElement>(
+    'input[name="altcha"]',
+  );
+
+  return input?.value ?? "";
+}
+
+function resetCaptcha() {
+  captcha.value = "";
+  const widget = formElement()?.querySelector<
+    HTMLElement & { verify?: () => Promise<unknown> }
+  >("altcha-widget");
+
+  void widget?.verify?.();
+}
+
 function back() {
   failed.value = false;
+  captchaFailed.value = false;
   step.value -= 1;
 }
 
@@ -804,6 +865,7 @@ async function next() {
 
 async function submit() {
   failed.value = false;
+  captchaFailed.value = false;
 
   if (step.value < steps.value.length - 1) {
     await next();
@@ -814,6 +876,14 @@ async function submit() {
 
   if (!result?.valid) {
     await focusInvalid();
+    return;
+  }
+
+  const payload = captchaPayload();
+
+  if (!payload) {
+    failed.value = true;
+    captchaFailed.value = true;
     return;
   }
 
@@ -847,10 +917,20 @@ async function submit() {
         mailcow: values.mailcow,
         idp: values.idp,
         statutes: true,
+        captcha: payload,
       }),
     });
 
     if (!response.ok) {
+      const problem = (await response.json().catch(() => null)) as {
+        error?: string;
+      } | null;
+
+      if (problem?.error === "captcha is invalid") {
+        captchaFailed.value = true;
+        resetCaptcha();
+      }
+
       throw new Error(String(response.status));
     }
 

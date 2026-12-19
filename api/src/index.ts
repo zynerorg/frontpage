@@ -1,4 +1,7 @@
 import { createServer } from "node:http";
+import { createChallenge, randomInt, verifySolution } from "altcha-lib";
+import type { Challenge, Solution } from "altcha-lib";
+import { deriveKey } from "altcha-lib/algorithms/pbkdf2";
 import { createTransport } from "nodemailer";
 import { z } from "zod";
 
@@ -10,7 +13,9 @@ const smtpHost = process.env.SMTP_HOST?.trim() ?? "";
 const smtpUser = process.env.SMTP_USER?.trim() ?? "";
 const smtpPassword = process.env.SMTP_PASSWORD?.trim() ?? "";
 const smtpFrom = process.env.SMTP_FROM?.trim() ?? "";
+const captchaSecret = process.env.CAPTCHA_SECRET?.trim() ?? "";
 
+if (!captchaSecret) throw new Error("Missing CAPTCHA_SECRET");
 if (!smtpHost) throw new Error("Missing SMTP_HOST");
 if (!smtpUser) throw new Error("Missing SMTP_USER");
 if (!smtpPassword) throw new Error("Missing SMTP_PASSWORD");
@@ -102,7 +107,71 @@ const application = z.object({
   mailcow: z.boolean("mailcow is required"),
   idp: z.boolean("idp is required"),
   statutes: z.literal(true, "statutes must be accepted"),
+  captcha: z
+    .string()
+    .trim()
+    .min(1, "captcha is required")
+    .max(8192, "captcha is required"),
 });
+
+const usedCaptchas = new Set<string>();
+
+function rememberCaptcha(id: string) {
+  if (usedCaptchas.has(id)) return false;
+
+  usedCaptchas.add(id);
+
+  if (usedCaptchas.size > 1000) {
+    const oldest = usedCaptchas.values().next().value;
+
+    if (oldest) usedCaptchas.delete(oldest);
+  }
+
+  return true;
+}
+
+function captchaPayload(payload: string) {
+  try {
+    const decoded: unknown = JSON.parse(
+      Buffer.from(payload, "base64").toString("utf8"),
+    );
+
+    if (!decoded || typeof decoded !== "object") return null;
+
+    const { challenge, solution } = decoded as {
+      challenge?: Challenge;
+      solution?: Solution;
+    };
+    const nonce = challenge?.parameters?.nonce;
+
+    if (!challenge?.parameters || !solution || typeof nonce !== "string") {
+      return null;
+    }
+
+    return { challenge, solution, nonce };
+  } catch {
+    return null;
+  }
+}
+
+async function captchaOk(payload: string) {
+  const parsed = captchaPayload(payload);
+
+  if (!parsed) return false;
+
+  try {
+    const result = await verifySolution({
+      challenge: parsed.challenge,
+      solution: parsed.solution,
+      deriveKey,
+      hmacSignatureSecret: captchaSecret,
+    });
+
+    return result.verified && rememberCaptcha(parsed.nonce);
+  } catch {
+    return false;
+  }
+}
 
 createServer(async (request, response) => {
   const headers = { "content-type": "application/json; charset=utf-8" };
@@ -111,6 +180,21 @@ createServer(async (request, response) => {
   if (request.method === "GET" && path === "/health") {
     response.writeHead(200, headers);
     response.end(JSON.stringify({ status: "ok" }));
+    return;
+  }
+
+  if (request.method === "GET" && path === "/api/v1/captcha") {
+    const challenge = await createChallenge({
+      algorithm: "PBKDF2/SHA-256",
+      cost: 5_000,
+      counter: randomInt(10_000, 5_000),
+      deriveKey,
+      expiresAt: new Date(Date.now() + 10 * 60 * 1000),
+      hmacSignatureSecret: captchaSecret,
+    });
+
+    response.writeHead(200, { ...headers, "cache-control": "no-store" });
+    response.end(JSON.stringify(challenge));
     return;
   }
 
@@ -137,7 +221,7 @@ createServer(async (request, response) => {
     const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
     size += buffer.length;
 
-    if (size > 32 * 1024) {
+    if (size > 48 * 1024) {
       response.writeHead(400, headers);
       response.end(JSON.stringify({ error: "body is too large" }));
       return;
@@ -169,6 +253,13 @@ createServer(async (request, response) => {
   }
 
   const body = parsed.data;
+
+  if (!(await captchaOk(body.captcha))) {
+    response.writeHead(400, headers);
+    response.end(JSON.stringify({ error: "captcha is invalid" }));
+    return;
+  }
+
   const name = body.name.replace(/[\r\n]+/g, " ");
   const lines = [
     "Ny medlemsansökan",

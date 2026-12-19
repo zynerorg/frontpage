@@ -155,6 +155,7 @@
     "required": "Required",
     "email_invalid": "Enter an email address",
     "error": "The application could not be sent. Try again.",
+    "captcha_error": "The check is not finished. Try again.",
     "success": "We have received your application.",
     "statutes_before": "Sending the application means you agree to ",
     "statutes": "the statutes",
