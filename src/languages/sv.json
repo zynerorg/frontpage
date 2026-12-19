@@ -17,10 +17,15 @@
     "photo_alt_name": "Porträtt av {name}"
   },
   "timeline": {
-    "event1": "Vi grundar föreningen Zyner",
-    "event2": "Vi skickar in ansökan om organisationsnummer till Skatteverket (SKV8400)",
-    "event3": "Vi har fått vårat organisationsnummer från Skatteverket",
-    "event4": "Föreningen har införskaffat ett telefonnummer"
+    "caption": "Historia",
+    "title": "Tidslinje",
+    "intro": "Hur föreningen har tagit form sedan den grundades.",
+    "event1": "Vi håller det konstituerande årsmötet, grundar föreningen och antar stadgarna.",
+    "event2": "Vi ansöker om organisationsnummer hos Skatteverket (SKV8400)",
+    "registered": "Föreningen registreras med organisationsnummer 802551-0390.",
+    "event4": "Föreningen skaffar ett telefonnummer",
+    "seat": "Säte: {town}",
+    "year": "Verksamhetsår {year}"
   },
 
   "features": {

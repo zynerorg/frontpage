@@ -1,61 +1,111 @@
 <template>
-  <v-container>
-    <v-timeline side="end">
-      <v-timeline-item
-        v-for="item in getItems()"
-        :key="item.id"
-        :dot-color="item.color"
-        size="small"
-      >
-        <v-alert :color="item.color" :icon="item.icon" :value="true">
-          <v-alert-title>
-            <v-chip label size="x-small" variant="tonal">
-              {{ date.format(item.date, "fullDateWithWeekday") }}
-            </v-chip>
-          </v-alert-title>
-          {{ item.text }}
-        </v-alert>
-      </v-timeline-item>
-    </v-timeline>
+  <v-container class="py-6 py-md-12">
+    <v-row>
+      <v-col cols="12" md="4">
+        <p class="text-label-medium text-uppercase text-medium-emphasis">
+          {{ t("timeline.caption") }}
+        </p>
+
+        <p class="text-headline-medium font-weight-bold mt-2">
+          {{ t("timeline.title") }}
+        </p>
+
+        <p class="text-body-medium text-medium-emphasis mt-4">
+          {{ t("timeline.intro") }}
+        </p>
+      </v-col>
+
+      <v-col cols="12" md="8">
+        <div
+          v-for="(group, index) in years"
+          :key="group.year"
+          :class="index > 0 ? 'mt-10' : undefined"
+        >
+          <div class="text-title-large font-weight-bold mb-4">
+            {{ t("timeline.year", { year: group.year }) }}
+          </div>
+
+          <v-row
+            v-for="item in group.items"
+            :key="item.id"
+            class="mb-3"
+            no-gutters
+          >
+            <v-col
+              class="text-body-medium text-medium-emphasis"
+              cols="12"
+              sm="4"
+            >
+              {{ date.format(item.date, "normalDate") }}
+            </v-col>
+
+            <v-col class="text-body-large" cols="12" sm="8">
+              {{ item.text }}
+              <span v-if="item.seat" class="text-medium-emphasis">
+                {{ t("timeline.seat", { town: item.seat }) }}
+              </span>
+            </v-col>
+          </v-row>
+        </div>
+      </v-col>
+    </v-row>
   </v-container>
 </template>
 
 <script setup lang="ts">
-import { mdiDomain, mdiFileSign, mdiPhone } from "@mdi/js";
+import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { useDate } from "vuetify";
 
 const date = useDate();
 const { t } = useI18n();
 
-const items = [
+type TimelineItem = {
+  id: string;
+  date: Date;
+  text: string;
+  seat?: string;
+};
+
+const items = computed(() => [
   {
-    date: new Date("2025-02-08T17:55"),
-    icon: mdiDomain,
-    color: "green",
+    id: "founded",
+    date: new Date(2025, 1, 8),
     text: t("timeline.event1"),
+    seat: "Eslöv",
   },
   {
-    date: new Date("2025-02-17"),
-    icon: mdiFileSign,
-    color: "indigo",
+    id: "org-application",
+    date: new Date(2025, 1, 17),
     text: t("timeline.event2"),
   },
   {
-    date: new Date("2025-03-18"),
-    icon: mdiFileSign,
-    color: "green",
-    text: t("timeline.event3"),
+    id: "registered",
+    date: new Date(2025, 2, 21),
+    text: t("timeline.registered"),
   },
   {
-    date: new Date("2025-07-01"),
-    icon: mdiPhone,
-    color: "blue",
+    id: "phone",
+    date: new Date(2025, 6, 1),
     text: t("timeline.event4"),
   },
-];
+] satisfies TimelineItem[]);
 
-function getItems() {
-  return items.toSorted((a, b) => b.date - a.date);
-}
+const years = computed(() => {
+  const byYear = new Map<number, TimelineItem[]>();
+
+  for (const item of items.value) {
+    const year = item.date.getFullYear();
+    const list = byYear.get(year) ?? [];
+    list.push(item);
+    byYear.set(year, list);
+  }
+
+  return [...byYear.keys()]
+    .sort((a, b) => b - a)
+    .map((year) => ({
+      year,
+      items: byYear.get(year)!.toSorted((a, b) => b.date.getTime() - a.date.getTime()),
+    }));
+});
 </script>
