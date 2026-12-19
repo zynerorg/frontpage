@@ -122,6 +122,11 @@ const items = computed(() => [
     text: t("timeline.announced"),
   },
   {
+    id: "glitched",
+    date: new Date(2026, 5, 12),
+    text: t("timeline.glitched"),
+  },
+  {
     id: "statutes-2026-09-07",
     date: new Date(2026, 8, 7),
     text: t("timeline.statutes_extraordinary"),
