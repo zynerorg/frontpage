@@ -208,15 +208,50 @@
                 </v-col>
               </v-row>
 
-              <v-text-field
+              <v-select
                 v-model="values.country"
-                autocomplete="country-name"
+                autocomplete="country"
                 class="mb-5"
                 hide-details="auto"
+                item-title="name"
+                item-value="code"
+                :items="phoneCountries"
                 :label="t('join.country')"
-                :rules="[required]"
+                :rules="[countryRule]"
                 variant="outlined"
-              />
+              >
+                <template #selection="{ item }">
+                  <span v-if="item.code" class="d-flex align-center ga-2">
+                    <img
+                      alt=""
+                      class="flex-shrink-0"
+                      height="20"
+                      :src="flagSrc(item.code)"
+                      width="20"
+                    >
+                    {{ item.name }}
+                  </span>
+                </template>
+
+                <template #item="{ props: itemProps, item }">
+                  <v-list-item
+                    v-bind="itemProps"
+                    :ripple="false"
+                    :title="undefined"
+                  >
+                    <span class="d-flex align-center ga-3">
+                      <img
+                        alt=""
+                        class="flex-shrink-0"
+                        height="20"
+                        :src="flagSrc(item.code)"
+                        width="20"
+                      >
+                      <span>{{ item.name }}</span>
+                    </span>
+                  </v-list-item>
+                </template>
+              </v-select>
 
               <div class="mt-n2 mb-6 text-body-small text-medium-emphasis">
                 {{ t("join.invoice") }}
@@ -466,7 +501,9 @@ import { computed, nextTick, reactive, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 
-function flagSrc(code: string) {
+function flagSrc(code?: string) {
+  if (!code) return "";
+
   const emoji = [...code.toUpperCase()]
     .map((char) => String.fromCodePoint(0x1f1e6 + char.charCodeAt(0) - 65))
     .join("");
@@ -508,7 +545,7 @@ const values = reactive({
   address: "",
   postalCode: "",
   city: "",
-  country: "",
+  country: null as string | null,
   vm: route.query.vm === "1",
   username: "",
   login: "ssh" as "ssh" | "password",
@@ -567,7 +604,7 @@ const review = computed(() => {
         { label: t("join.address"), value: values.address.trim(), cols: 12 },
         { label: t("join.postal"), value: values.postalCode.trim(), cols: 4 },
         { label: t("join.city"), value: values.city.trim(), cols: 4 },
-        { label: t("join.country"), value: values.country.trim(), cols: 4 },
+        { label: t("join.country"), value: countryName(), cols: 4 },
       ],
     },
     {
@@ -649,6 +686,20 @@ function phoneRule() {
   }
 
   return true;
+}
+
+function countryName() {
+  return (
+    phoneCountries.value.find((country) => country.code === values.country)?.name ??
+    ""
+  );
+}
+
+function countryRule(value: string | null) {
+  return (
+    phoneCountries.value.some((country) => country.code === value) ||
+    t("join.required")
+  );
 }
 
 function required(value: string) {
@@ -779,7 +830,7 @@ async function submit() {
         address: values.address.trim(),
         postalCode: values.postalCode.trim(),
         city: values.city.trim(),
-        country: values.country.trim(),
+        country: countryName(),
         vm: values.vm
           ? {
               username: values.username.trim(),
