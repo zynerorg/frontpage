@@ -280,7 +280,7 @@
         </v-sheet>
 
         <v-sheet
-          class="mt-12 text-center mt-lg-0 text-lg-start flex-lg-fill"
+          class="mt-12 mt-lg-0 flex-lg-fill"
           color="background"
           min-width="0"
           tag="aside"
