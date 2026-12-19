@@ -27,6 +27,7 @@
     "members": "Vi börjar ta emot medlemmar.",
     "statutes_extraordinary": "Stadgarna antas vid ett extrainsatt årsmöte.",
     "statutes_annual": "Stadgarna antas vid årsmötet.",
+    "ripe": "Vi får egna IP-adresser från Resilans.",
     "seat": "Säte: {town}",
     "year": "Verksamhetsår {year}"
   },

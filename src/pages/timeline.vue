@@ -107,6 +107,11 @@ const items = computed(() => [
     seat: "Västerås",
   },
   {
+    id: "ripe",
+    date: new Date(2026, 2, 20),
+    text: t("timeline.ripe"),
+  },
+  {
     id: "statutes-2026-09-07",
     date: new Date(2026, 8, 7),
     text: t("timeline.statutes_extraordinary"),
