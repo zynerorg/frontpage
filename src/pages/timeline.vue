@@ -89,6 +89,11 @@ const items = computed(() => [
     date: new Date(2025, 6, 1),
     text: t("timeline.event4"),
   },
+  {
+    id: "members",
+    date: new Date(2025, 9, 27),
+    text: t("timeline.members"),
+  },
 ] satisfies TimelineItem[]);
 
 const years = computed(() => {

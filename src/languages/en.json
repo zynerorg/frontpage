@@ -24,6 +24,7 @@
     "event2": "We apply to the Tax Authority for an organization number (SKV8400)",
     "registered": "The association is registered as 802551-0390.",
     "event4": "The association gets a phone number",
+    "members": "We start accepting members.",
     "seat": "Seat: {town}",
     "year": "Operating year {year}"
   },
