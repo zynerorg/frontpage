@@ -23,39 +23,67 @@
           </p>
 
           <v-form v-else ref="formRef" @submit.prevent="submit">
-            <div
-              v-if="steps.length > 1"
-              class="d-flex justify-center ga-6 mb-8"
-            >
-              <v-btn
-                v-for="(name, index) in steps"
-                :key="name"
-                class="px-0 text-body-medium text-none opacity-100"
-                :class="
-                  index === step
-                    ? 'text-primary font-weight-bold text-decoration-underline'
-                    : 'text-medium-emphasis'
-                "
-                height="auto"
-                min-width="0"
-                :ripple="false"
-                type="button"
-                variant="plain"
-                @click="go(index)"
-              >
-                {{ t(`join.${name}`) }}
-              </v-btn>
-            </div>
-
             <template v-if="step === 0">
               <p class="text-label-medium text-uppercase text-medium-emphasis">
                 {{ t("join.form_caption") }}
               </p>
 
-              <p class="text-headline-medium font-weight-bold mt-2 mb-6">
+              <p class="text-headline-medium font-weight-bold mt-2 mb-4">
                 {{ t("join.form_title") }}
               </p>
+            </template>
 
+            <p
+              v-else-if="stepName === 'services'"
+              class="text-body-medium text-medium-emphasis mb-4"
+            >
+              {{ t("join.more") }}
+            </p>
+
+            <p
+              v-else-if="stepName === 'vm'"
+              class="text-body-medium text-medium-emphasis mb-4"
+            >
+              {{ t("join.vm_step") }}
+            </p>
+
+            <p v-else class="text-body-medium text-medium-emphasis mb-4">
+              {{ t("join.review_step") }}
+            </p>
+
+            <v-stepper
+              class="bg-transparent mb-6"
+              :edit-icon="''"
+              editable
+              flat
+              hide-actions
+              mobile-breakpoint="sm"
+              :model-value="step + 1"
+              non-linear
+              @update:model-value="selectStep"
+            >
+              <v-stepper-header>
+                <template v-for="(name, index) in steps" :key="name">
+                  <v-divider v-if="index > 0" />
+
+                  <v-stepper-item
+                    :color="index <= step ? 'primary' : undefined"
+                    :complete="index < step"
+                    :ripple="false"
+                    :title="t(`join.${name}`)"
+                    :value="index + 1"
+                  >
+                    <template #icon="{ hasCompleted }">
+                      <v-icon
+                        :icon="hasCompleted ? mdiCheck : stepIcon[name]"
+                      />
+                    </template>
+                  </v-stepper-item>
+                </template>
+              </v-stepper-header>
+            </v-stepper>
+
+            <template v-if="step === 0">
               <v-text-field
                 v-model="values.email"
                 autocomplete="email"
@@ -138,47 +166,39 @@
               <div class="mt-n2 mb-6 text-body-small text-medium-emphasis">
                 {{ t("join.invoice") }}
               </div>
-
-              <div class="mt-2">
-                <div class="text-body-medium font-weight-semibold mb-3">
-                  {{ t("join.more") }}
-                </div>
-
-                <v-btn
-                  v-for="option in options"
-                  :key="option.key"
-                  :append-icon="values[option.key] ? mdiCheck : undefined"
-                  :aria-pressed="values[option.key] ? 'true' : 'false'"
-                  block
-                  class="mb-3 py-3 text-none"
-                  :color="values[option.key] ? 'primary' : undefined"
-                  height="auto"
-                  spaced="end"
-                  type="button"
-                  :variant="values[option.key] ? 'flat' : 'tonal '"
-		  :ripple="false"
-                  @click="toggle(option.key)"
-                >
-                  <span class="flex-grow-1 text-start text-wrap">
-                    <span class="d-block text-body-medium font-weight-bold">
-                      {{ option.title }}
-                    </span>
-
-                    <span
-                      class="d-block text-body-medium text-medium-emphasis mt-1"
-                    >
-                      {{ option.help }}
-                    </span>
-                  </span>
-                </v-btn>
-              </div>
             </template>
 
-            <template v-else>
-              <p class="text-body-medium text-medium-emphasis mb-6">
-                {{ t("join.vm_step") }}
-              </p>
+            <template v-else-if="stepName === 'services'">
+              <v-btn
+                v-for="option in options"
+                :key="option.key"
+                :append-icon="values[option.key] ? mdiCheck : undefined"
+                :aria-pressed="values[option.key] ? 'true' : 'false'"
+                block
+                class="mb-3 py-3 text-none"
+                :color="values[option.key] ? 'primary' : undefined"
+                height="auto"
+                :ripple="false"
+                spaced="end"
+                type="button"
+                :variant="values[option.key] ? 'flat' : 'tonal'"
+                @click="toggle(option.key)"
+              >
+                <span class="flex-grow-1 text-start text-wrap">
+                  <span class="d-block text-body-medium font-weight-bold">
+                    {{ option.title }}
+                  </span>
 
+                  <span
+                    class="d-block text-body-medium text-medium-emphasis mt-1"
+                  >
+                    {{ option.help }}
+                  </span>
+                </span>
+              </v-btn>
+            </template>
+
+            <template v-else-if="stepName === 'vm'">
               <v-text-field
                 v-model="values.username"
                 autocomplete="off"
@@ -258,10 +278,36 @@
               </div>
             </template>
 
-            <div
-              v-if="step === steps.length - 1"
-              class="text-body-small text-medium-emphasis mt-2"
-            >
+            <template v-else>
+              <div
+                v-for="(group, index) in review"
+                :key="group.title"
+                :class="index > 0 ? 'mt-6' : undefined"
+              >
+                <div class="text-title-small font-weight-bold mb-2">
+                  {{ group.title }}
+                </div>
+
+                <v-row no-gutters>
+                  <v-col
+                    v-for="row in group.rows"
+                    :key="row.label"
+                    class="pe-4 pb-3"
+                    :cols="row.cols"
+                  >
+                    <div class="text-body-small text-medium-emphasis">
+                      {{ row.label }}
+                    </div>
+
+                    <div class="text-body-medium text-break">
+                      {{ row.value }}
+                    </div>
+                  </v-col>
+                </v-row>
+              </div>
+            </template>
+
+            <div class="text-body-small text-medium-emphasis mt-2">
               {{ t("join.statutes_before") }}
               <a
                 href="https://go.zyner.org/stadgar"
@@ -352,7 +398,13 @@
 </template>
 
 <script setup lang="ts">
-import { mdiCheck } from "@mdi/js";
+import {
+  mdiAccount,
+  mdiApps,
+  mdiCheck,
+  mdiClipboardCheckOutline,
+  mdiServer,
+} from "@mdi/js";
 import { computed, nextTick, reactive, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
@@ -401,13 +453,90 @@ const values = reactive({
   idp: false,
 });
 
-const steps = computed(() => (values.vm ? ["details", "vm"] : ["details"]));
+const stepIcon: Record<string, string> = {
+  details: mdiAccount,
+  services: mdiApps,
+  vm: mdiServer,
+  review: mdiClipboardCheckOutline,
+};
+
+const steps = computed(() =>
+  values.vm
+    ? ["details", "services", "vm", "review"]
+    : ["details", "services", "review"],
+);
+
+const stepName = computed(() => steps.value[step.value]);
 
 const options = computed(() => [
   { key: "vm" as const, title: t("join.vm"), help: t("join.vm_help") },
   { key: "mailcow" as const, title: "Mailcow", help: t("join.mailcow_help") },
   { key: "idp" as const, title: t("join.idp"), help: t("join.idp_help") },
 ]);
+
+const review = computed(() => {
+  const yes = t("join.yes");
+  const no = t("join.no");
+  const groups = [
+    {
+      title: t("join.details"),
+      rows: [
+        { label: t("join.name"), value: values.name.trim(), cols: 6 },
+        { label: t("join.phone"), value: values.phone.trim(), cols: 6 },
+        { label: t("join.email"), value: values.email.trim(), cols: 12 },
+        { label: t("join.address"), value: values.address.trim(), cols: 12 },
+        { label: t("join.postal"), value: values.postalCode.trim(), cols: 4 },
+        { label: t("join.city"), value: values.city.trim(), cols: 4 },
+        { label: t("join.country"), value: values.country.trim(), cols: 4 },
+      ],
+    },
+    {
+      title: t("join.services"),
+      rows: [
+        { label: t("join.vm"), value: values.vm ? yes : no, cols: 4 },
+        { label: "Mailcow", value: values.mailcow ? yes : no, cols: 4 },
+        { label: t("join.idp"), value: values.idp ? yes : no, cols: 4 },
+      ],
+    },
+  ];
+
+  if (!values.vm) {
+    return groups;
+  }
+
+  const distro = distros.value.find((item) => item.value === values.distro);
+  const vm = [
+    { label: t("join.username"), value: values.username.trim(), cols: 6 },
+    {
+      label: t("join.login"),
+      value:
+        values.login === "password"
+          ? t("join.login_password")
+          : t("join.login_ssh"),
+      cols: 6,
+    },
+    {
+      label: t("join.distro"),
+      value:
+        values.distro === "custom"
+          ? values.distroCustom.trim()
+          : (distro?.title ?? ""),
+      cols: 12,
+    },
+  ];
+
+  if (values.login !== "password") {
+    vm.splice(2, 0, {
+      label: t("join.ssh"),
+      value: values.sshKey.trim(),
+      cols: 12,
+    });
+  }
+
+  groups.push({ title: t("join.vm"), rows: vm });
+
+  return groups;
+});
 
 function toggle(key: "vm" | "mailcow" | "idp") {
   values[key] = !values[key];
@@ -416,8 +545,14 @@ function toggle(key: "vm" | "mailcow" | "idp") {
 watch(
   () => values.vm,
   (on) => {
-    if (!on) {
-      step.value = 0;
+    if (on) {
+      return;
+    }
+
+    const last = steps.value.length - 1;
+
+    if (step.value > last) {
+      step.value = last;
     }
   },
 );
@@ -477,6 +612,16 @@ async function focusInvalid() {
 
   field?.scrollIntoView({ block: "center", behavior: "smooth" });
   field?.focus({ preventScroll: true });
+}
+
+function selectStep(value: unknown) {
+  const index = Number(value) - 1;
+
+  if (!Number.isInteger(index)) {
+    return;
+  }
+
+  void go(index);
 }
 
 async function go(index: number) {
