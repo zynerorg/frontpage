@@ -201,6 +201,9 @@
     "image_alt": "Servers operated by Zyner"
   },
 
+  "statutes": {
+    "download": "Download PDF"
+  },
   "nav": {
     "home": "Home",
     "timeline": "Timeline",

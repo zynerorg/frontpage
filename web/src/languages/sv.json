@@ -201,6 +201,9 @@
     "image_alt": "Servrar som Zyner driver"
   },
 
+  "statutes": {
+    "download": "Ladda ner PDF"
+  },
   "nav": {
     "home": "Hem",
     "timeline": "Tidslinje",
