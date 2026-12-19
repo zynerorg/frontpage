@@ -12,7 +12,9 @@
   "team": {
     "caption": "Our team",
     "title": "Meet the Zyner team",
-    "intro": "Here are the people on the Zyner team."
+    "intro": "Here are the people on the Zyner team.",
+    "photo_alt": "Portrait of {name}, {role}",
+    "photo_alt_name": "Portrait of {name}"
   },
   "timeline": {
     "event1": "We establish the Zyner association",

@@ -24,13 +24,22 @@
             md="4"
             sm="6"
           >
-            <div class="d-flex align-start ga-3">
+            <div
+              class="d-flex align-start ga-3"
+              itemscope
+              itemtype="https://schema.org/Person"
+            >
               <v-avatar class="flex-shrink-0" size="64">
-                <v-img alt="" cover :src="getAvatarSrc(member.avatar)" />
+                <v-img
+                  :alt="member.avatar ? photoAlt(member) : ''"
+                  cover
+                  eager
+                  :src="getAvatarSrc(member.avatar)"
+                />
               </v-avatar>
 
               <div>
-                <p class="text-title-small font-weight-bold">
+                <p class="text-title-small font-weight-bold" itemprop="name">
                   {{ member.name }}
                 </p>
 
@@ -41,9 +50,23 @@
                 <p
                   v-if="getPrimaryRole(member)"
                   class="text-body-small text-medium-emphasis"
+                  itemprop="jobTitle"
                 >
                   {{ getPrimaryRole(member) }}
                 </p>
+
+                <meta
+                  v-if="member.avatar"
+                  :content="member.avatar"
+                  itemprop="image"
+                />
+
+                <meta
+                  v-for="link in profileLinks(member)"
+                  :key="link"
+                  :content="link"
+                  itemprop="sameAs"
+                />
 
                 <div
                   v-if="member.links?.length"
@@ -95,6 +118,24 @@ function getAvatarSrc(avatarLink: string | null): string {
     return "https://s3.zyner.org/frontpage/assets/noavatar.png";
   }
   return avatarLink;
+}
+
+function photoAlt(member: User): string {
+  const role = getPrimaryRole(member);
+
+  if (role) {
+    return t("team.photo_alt", { name: member.name, role });
+  }
+
+  return t("team.photo_alt_name", { name: member.name });
+}
+
+function profileLinks(member: User): string[] {
+  return (member.links ?? [])
+    .map((link) => link.link)
+    .filter(
+      (link) => link.startsWith("https://") || link.startsWith("http://"),
+    );
 }
 
 function getPrimaryRole(member: User): string {
