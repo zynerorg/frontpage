@@ -117,6 +117,11 @@ const items = computed(() => [
     text: t("timeline.asn"),
   },
   {
+    id: "announced",
+    date: new Date(2026, 2, 28),
+    text: t("timeline.announced"),
+  },
+  {
     id: "statutes-2026-09-07",
     date: new Date(2026, 8, 7),
     text: t("timeline.statutes_extraordinary"),

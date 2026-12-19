@@ -29,6 +29,7 @@
     "statutes_annual": "The statutes are adopted at the annual meeting.",
     "ripe": "We receive our own IP addresses from Resilans.",
     "asn": "We are assigned our own ASN, AS199656.",
+    "announced": "We announce with our ASN for the first time.",
     "seat": "Seat: {town}",
     "year": "Operating year {year}"
   },
