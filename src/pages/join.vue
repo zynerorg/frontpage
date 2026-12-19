@@ -109,14 +109,69 @@
 
               <v-text-field
                 v-model="values.phone"
-                autocomplete="tel"
+                autocomplete="tel-national"
                 class="mb-5"
                 hide-details="auto"
                 :label="t('join.phone')"
-                :rules="[required]"
+                :rules="[phoneRule]"
                 type="tel"
                 variant="outlined"
-              />
+              >
+                <template #prepend-inner>
+                  <v-menu :min-width="240">
+                    <template #activator="{ props: menuProps }">
+                      <v-btn
+                        v-bind="menuProps"
+                        autocomplete="tel-country-code"
+                        class="flex-grow-0 font-weight-regular opacity-100 px-2 text-body-large"
+                        :ripple="false"
+                        variant="plain"
+                      >
+                        <span class="d-flex align-center ga-2">
+                          <img
+                            alt=""
+                            class="flex-shrink-0"
+                            height="20"
+                            :src="flagSrc(phoneCountry.code)"
+                            width="20"
+                          >
+                          {{ phoneCountry.prefix }}
+                          <v-icon
+                            class="text-medium-emphasis"
+                            :icon="mdiMenuDown"
+                          />
+                        </span>
+                      </v-btn>
+                    </template>
+
+                    <v-list>
+                      <v-list-item
+                        v-for="country in phoneCountries"
+                        :key="country.code"
+                        :active="country.prefix === values.phonePrefix"
+                        :ripple="false"
+                        @click="values.phonePrefix = country.prefix"
+                      >
+                        <span class="d-flex align-center ga-3">
+                          <img
+                            alt=""
+                            class="flex-shrink-0"
+                            height="20"
+                            :src="flagSrc(country.code)"
+                            width="20"
+                          >
+                          <span>{{ country.name }}</span>
+                          <span class="text-medium-emphasis">
+                            {{ country.prefix }}
+                          </span>
+                        </span>
+                      </v-list-item>
+                    </v-list>
+                  </v-menu>
+
+                  <v-divider class="align-self-stretch my-2 me-3" vertical />
+                </template>
+              </v-text-field>
 
               <v-text-field
                 v-model="values.address"
@@ -403,11 +458,21 @@ import {
   mdiApps,
   mdiCheck,
   mdiClipboardCheckOutline,
+  mdiMenuDown,
   mdiServer,
 } from "@mdi/js";
+import twemoji from "@twemoji/api";
 import { computed, nextTick, reactive, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
+
+function flagSrc(code: string) {
+  const emoji = [...code.toUpperCase()]
+    .map((char) => String.fromCodePoint(0x1f1e6 + char.charCodeAt(0) - 65))
+    .join("");
+
+  return `${twemoji.base}svg/${twemoji.convert.toCodePoint(emoji)}.svg`;
+}
 
 const { t } = useI18n();
 const route = useRoute();
@@ -438,6 +503,7 @@ const distros = computed(() =>
 const values = reactive({
   email: "",
   name: "",
+  phonePrefix: "+46",
   phone: "",
   address: "",
   postalCode: "",
@@ -468,6 +534,20 @@ const steps = computed(() =>
 
 const stepName = computed(() => steps.value[step.value]);
 
+const phoneCountries = computed(() => [
+  { code: "SE", prefix: "+46", name: t("join.phone_se") },
+  { code: "NO", prefix: "+47", name: t("join.phone_no") },
+  { code: "FI", prefix: "+358", name: t("join.phone_fi") },
+  { code: "DK", prefix: "+45", name: t("join.phone_dk") },
+  { code: "US", prefix: "+1", name: t("join.phone_us") },
+]);
+
+const phoneCountry = computed(
+  () =>
+    phoneCountries.value.find((country) => country.prefix === values.phonePrefix) ??
+    phoneCountries.value[0],
+);
+
 const options = computed(() => [
   { key: "vm" as const, title: t("join.vm"), help: t("join.vm_help") },
   { key: "mailcow" as const, title: "Mailcow", help: t("join.mailcow_help") },
@@ -482,7 +562,7 @@ const review = computed(() => {
       title: t("join.details"),
       rows: [
         { label: t("join.name"), value: values.name.trim(), cols: 6 },
-        { label: t("join.phone"), value: values.phone.trim(), cols: 6 },
+        { label: t("join.phone"), value: phoneNumber(), cols: 6 },
         { label: t("join.email"), value: values.email.trim(), cols: 12 },
         { label: t("join.address"), value: values.address.trim(), cols: 12 },
         { label: t("join.postal"), value: values.postalCode.trim(), cols: 4 },
@@ -556,6 +636,20 @@ watch(
     }
   },
 );
+
+function phoneNumber() {
+  return [values.phonePrefix.trim(), values.phone.trim()]
+    .filter(Boolean)
+    .join(" ");
+}
+
+function phoneRule() {
+  if (!values.phonePrefix.trim() || !values.phone.trim()) {
+    return t("join.required");
+  }
+
+  return true;
+}
 
 function required(value: string) {
   return String(value ?? "").trim().length > 0 || t("join.required");
@@ -681,7 +775,7 @@ async function submit() {
       body: JSON.stringify({
         email: values.email.trim(),
         name: values.name.trim(),
-        phone: values.phone.trim(),
+        phone: phoneNumber(),
         address: values.address.trim(),
         postalCode: values.postalCode.trim(),
         city: values.city.trim(),
