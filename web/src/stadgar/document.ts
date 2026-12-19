@@ -7,9 +7,11 @@ type PdfInline = {
 };
 
 type PdfBlock =
-  | { text: PdfInline[]; style: string; color?: string }
+  | { text: PdfInline[]; style: string; margin?: number[]; color?: string }
   | { ol: PdfBlock[]; start: number }
-  | { stack: PdfBlock[] };
+  | { stack: PdfBlock[] }
+  | { svg: string; width: number; height: number }
+  | { columns: PdfBlock[]; columnGap: number; margin: number[] };
 
 function inline(tokens: Token[] | undefined): PdfInline[] {
   if (!tokens) {
@@ -84,7 +86,7 @@ function listItem(item: Tokens.ListItem): PdfBlock {
   return { stack: parts };
 }
 
-function blocks(tokens: Token[]): PdfBlock[] {
+function blocks(tokens: Token[]) {
   const content: PdfBlock[] = [];
 
   for (const token of tokens) {
@@ -133,7 +135,7 @@ function blocks(tokens: Token[]): PdfBlock[] {
   return content;
 }
 
-export function statutesDocument(markdown: string) {
+export function statutesDocument(markdown: string, logo: string) {
   return {
     info: {
       title: "Stadgar",
@@ -156,19 +158,24 @@ export function statutesDocument(markdown: string) {
     footer(current: number) {
       return {
         columns: [
+          { svg: logo, width: 14, height: 14 },
           {
+            width: "*",
             text: "För den ideella föreningen Zyner (802551-0390)",
             fontSize: 9,
             color: "#616161",
+            margin: [6, 2, 0, 0],
           },
           {
+            width: "auto",
             text: String(current),
             alignment: "right" as const,
             fontSize: 9,
             color: "#616161",
+            margin: [0, 2, 0, 0],
           },
         ],
-        margin: [56, 20, 56, 0] as [number, number, number, number],
+        margin: [56, 22, 56, 0] as [number, number, number, number],
       };
     },
   };

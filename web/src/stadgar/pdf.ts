@@ -1,5 +1,7 @@
 import { statutesDocument } from "@/stadgar/document";
 
+const logoUrl = "https://s3.zyner.org/brand/logo.svg";
+
 interface PdfClient {
   addVirtualFileSystem: (vfs: Record<string, string>) => void;
   createPdf: (definition: unknown) => {
@@ -24,6 +26,15 @@ function loadPdfMake() {
 
 export async function downloadStatutesPdf(markdown: string) {
   const pdfMake = await loadPdfMake();
+  const response = await fetch(logoUrl);
 
-  await pdfMake.createPdf(statutesDocument(markdown)).download("stadgar.pdf");
+  if (!response.ok) {
+    throw new Error("Could not load the logo");
+  }
+
+  const logo = await response.text();
+
+  await pdfMake
+    .createPdf(statutesDocument(markdown, logo))
+    .download("stadgar.pdf");
 }
