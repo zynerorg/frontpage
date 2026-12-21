@@ -54,5 +54,38 @@
       "title": "Fri mjukvara",
       "subtitle": "Öppen källkod och fri mjukvara ska användas och främjas."
     }
+  },
+  "vm": {
+    "caption": "Virtuell maskin",
+    "title": "En egen virtuell maskin",
+    "threads": { "value": "4", "label": "Trådar" },
+    "memory": { "value": "16 GB", "label": "RAM" },
+    "boot": { "value": "32 GB", "label": "Bootdisk" },
+    "data": { "value": "128 GB", "label": "Datadisk" },
+    "ipv4": { "value": "/32", "label": "Dedikerad IPv4" },
+    "ipv6": { "value": "/56", "label": "IPv6" },
+    "bgp": { "value": "BGP", "label": "Transit" },
+    "intro": "En virtuell maskin är en egen dator som körs hos oss. Du loggar in på den och kör det du vill, till exempel en webbplats, lagring eller en annan tjänst.",
+    "btn_request": "Begär den virtuella maskinen",
+    "request": "Du behöver vara medlem för att begära den virtuella maskinen.",
+    "price": "Medlemskapet kostar 100 kr i månaden.",
+    "use": "Exempel på projekt",
+    "examples": {
+      "immich": "Spara bilder och video.",
+      "nextcloud": "Filer, kalender och kontakter.",
+      "vaultwarden": "Lagra lösenord.",
+      "forgejo": "Lagra Git-repositorier.",
+      "ghost": "Publicera en blogg.",
+      "bookstack": "Skriv dokumentation.",
+      "vikunja": "Håll koll på uppgifter.",
+      "paperless": "Arkivera dokument.",
+      "ntfy": "Skicka aviseringar.",
+      "mealie": "Spara recept.",
+      "miniflux": "Läs RSS-flöden.",
+      "uptimekuma": "Övervaka tjänster."
+    },
+    "show_all": "Visa alla ({count})",
+    "show_less": "Visa färre",
+    "more_examples": "Fler exempel finns på"
   }
 }

@@ -54,5 +54,38 @@
       "title": "Free software",
       "subtitle": "Open source and free software should be used and promoted."
     }
+  },
+  "vm": {
+    "caption": "Virtual machine",
+    "title": "Your own virtual machine",
+    "threads": { "value": "4", "label": "Threads" },
+    "memory": { "value": "16 GB", "label": "RAM" },
+    "boot": { "value": "32 GB", "label": "Boot disk" },
+    "data": { "value": "128 GB", "label": "Data disk" },
+    "ipv4": { "value": "/32", "label": "Dedicated IPv4" },
+    "ipv6": { "value": "/56", "label": "IPv6" },
+    "bgp": { "value": "BGP", "label": "Transit" },
+    "intro": "A virtual machine is your own computer running on our servers. You log in and run what you want, such as a website, storage, or another service.",
+    "btn_request": "Request the virtual machine",
+    "request": "You need to be a member to request the virtual machine.",
+    "price": "Membership costs 100 SEK per month.",
+    "use": "Example projects",
+    "examples": {
+      "immich": "Save photos and videos.",
+      "nextcloud": "Files, calendar, and contacts.",
+      "vaultwarden": "Store passwords.",
+      "forgejo": "Store Git repositories.",
+      "ghost": "Publish a blog.",
+      "bookstack": "Write documentation.",
+      "vikunja": "Keep track of tasks.",
+      "paperless": "Archive documents.",
+      "ntfy": "Send notifications.",
+      "mealie": "Save recipes.",
+      "miniflux": "Read RSS feeds.",
+      "uptimekuma": "Monitor services."
+    },
+    "show_all": "Show all ({count})",
+    "show_less": "Show fewer",
+    "more_examples": "More examples are on"
   }
 }
