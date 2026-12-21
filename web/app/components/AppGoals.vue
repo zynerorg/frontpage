@@ -9,15 +9,21 @@
         :title="t('goals.title')"
       />
 
-      <ul class="grid gap-8 sm:grid-cols-2 md:col-span-2">
-        <UPageFeature
+      <ul class="grid gap-4 sm:grid-cols-2 md:col-span-2">
+        <UPageCard
           v-for="item in features"
           :key="item.key"
           as="li"
           :description="item.subtitle"
-          :icon="item.icon"
           :title="item.title"
-        />
+          variant="soft"
+        >
+          <template #leading>
+            <span class="flex size-10 items-center justify-center rounded-lg bg-[color-mix(in_oklab,var(--ui-primary)_72%,black)]">
+              <UIcon class="size-5 text-white" :name="item.icon" />
+            </span>
+          </template>
+        </UPageCard>
       </ul>
     </div>
   </section>
