@@ -58,6 +58,9 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: ${{ matrix.image }}
+          labels: |
+            org.opencontainers.image.vendor=Zyner
+            org.opencontainers.image.licenses=GPL-3.0-only
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=sha

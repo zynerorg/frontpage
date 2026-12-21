@@ -5,3 +5,7 @@ dist
 Dockerfile
 npm-debug.log
 pnpm-debug.log
+*.md
+config.json
+.env
+.env.*
