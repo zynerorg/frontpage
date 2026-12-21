@@ -103,7 +103,9 @@
   "partners": {
     "caption": "Våra partners",
     "title": "Tack till våra partners",
-    "intro": "Vi är tacksamma för varje partner som står med här."
+    "intro": "Vi är tacksamma för varje partner som står med här.",
+    "show_all": "Visa alla ({count})",
+    "show_less": "Visa färre"
   },
   "team": {
     "caption": "Vårt team",

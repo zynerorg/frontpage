@@ -103,7 +103,9 @@
   "partners": {
     "caption": "Our partners",
     "title": "Thank you to our partners",
-    "intro": "We are grateful for every partner listed here."
+    "intro": "We are grateful for every partner listed here.",
+    "show_all": "Show all ({count})",
+    "show_less": "Show fewer"
   },
   "team": {
     "caption": "Our team",
