@@ -1,45 +1,49 @@
 <template>
   <section class="mx-auto w-full max-w-(--ui-container) px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
     <div class="grid gap-10 md:grid-cols-3 md:items-start">
-      <UPageHeader
-        class="border-0 py-0"
-        :as="{ title: 'h2' }"
-        :description="t('vm.intro')"
-        :headline="t('vm.caption')"
-        :title="t('vm.title')"
-      />
-
-      <div class="md:col-span-2">
-        <dl class="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4">
-          <div v-for="item in specs" :key="item.label">
-            <dt class="text-2xl font-bold text-highlighted">
-              {{ item.value }}
-            </dt>
-            <dd class="text-muted">
-              {{ item.label }}
-            </dd>
-          </div>
-        </dl>
-
-        <UButton
-          class="mt-6"
-          color="primary"
-          icon="i-mdi-email"
-          :label="t('vm.btn_request')"
-          to="/join?vm=1"
+      <div class="min-w-0">
+        <UPageHeader
+          class="border-0 py-0"
+          :as="{ title: 'h2' }"
+          :description="t('vm.intro')"
+          :headline="t('vm.caption')"
+          :title="t('vm.title')"
         />
 
-        <p class="mt-2 max-w-md text-sm text-pretty text-muted">
-          {{ t("vm.request") }}
+        <UButton
+          class="mt-6 max-w-full whitespace-normal"
+          color="primary"
+          to="/join?vm=1"
+        >
+          {{ t("vm.btn_request") }}
+        </UButton>
+
+        <p class="mt-3 text-sm text-pretty text-toned">
           {{ t("vm.price") }}
         </p>
+      </div>
+
+      <div class="md:col-span-2">
+        <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <UPageCard
+            v-for="item in specs"
+            :key="item.label"
+            as="li"
+            :description="item.label"
+            variant="soft"
+          >
+            <template #title>
+              <span class="text-2xl font-bold">{{ item.value }}</span>
+            </template>
+          </UPageCard>
+        </ul>
 
         <h3 class="mt-10 text-lg font-semibold text-highlighted">
           {{ t("vm.use") }}
         </h3>
 
-        <UPageGrid as="ul" class="mt-6">
-          <UPageFeature
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <UPageCard
             v-for="(project, index) in examples"
             :key="project.key"
             as="li"
@@ -48,6 +52,7 @@
             target="_blank"
             :title="project.name"
             :to="project.href"
+            variant="soft"
           >
             <template #leading>
               <img
@@ -58,10 +63,10 @@
                 :src="project.icon"
               >
             </template>
-          </UPageFeature>
-        </UPageGrid>
+          </UPageCard>
+        </ul>
 
-        <p v-if="expanded" class="mt-4 text-sm text-muted">
+        <p v-if="expanded" class="mt-4 text-sm text-toned">
           {{ t("vm.more_examples") }}
           <ULink
             class="text-primary"
