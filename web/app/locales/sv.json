@@ -8,7 +8,8 @@
     "theme": "Tema",
     "theme_dark": "Mörkt",
     "theme_system": "System",
-    "theme_light": "Ljust"
+    "theme_light": "Ljust",
+    "settings": "Inställningar"
   },
   "footer": {
     "org": "Org.nr {number}"
