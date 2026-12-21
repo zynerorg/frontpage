@@ -1,40 +1,48 @@
 <template>
-  <section class="relative">
-    <div class="absolute inset-y-0 right-0 hidden w-1/2 md:block">
+  <section class="hero pointer-events-none relative z-10 flex flex-col md:min-h-[70dvh]">
+    <div class="absolute inset-y-0 right-0 hidden w-1/2 overflow-hidden md:block">
       <img
         :alt="t('hero.image_alt')"
-        class="size-full object-cover"
+        class="size-full origin-[62%_center] scale-150 object-cover object-[62%_center]"
         src="https://s3.zyner.org/frontpage/assets/hero.png"
       >
-      <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--ui-bg)_0%,transparent_34%)]" />
+      <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--hero-surface)_0%,transparent_62%)]" />
     </div>
 
-    <div class="relative px-4 py-16 sm:px-6 lg:px-8 md:flex md:min-h-[40rem] md:w-1/2 md:items-center md:justify-center">
+    <div class="pointer-events-auto relative flex flex-1 items-start px-4 py-10 sm:px-6 md:w-1/2 md:items-center md:justify-center md:px-8 md:py-16 lg:px-8">
       <div class="w-full max-w-xl">
-        <h1 class="text-4xl font-bold tracking-tight text-pretty text-highlighted md:text-5xl">
+        <h1 class="text-3xl font-bold tracking-tight text-pretty text-highlighted sm:text-4xl md:text-5xl xl:text-6xl">
           {{ t("hero.title") }}
         </h1>
 
-        <p class="mt-4 text-lg text-pretty text-muted">
+        <p class="mt-4 text-lg leading-relaxed text-pretty text-toned md:mt-5">
           {{ t("hero.subtitle") }}
         </p>
 
-        <ul class="mt-8 space-y-3">
-          <li
+        <UPageList as="ul" class="mt-6 gap-4 md:mt-10 md:gap-5">
+          <UPageFeature
             v-for="point in points"
             :key="point.key"
-            class="flex items-center gap-3"
+            as="li"
+            class="items-center"
           >
-            <UIcon class="size-5 shrink-0 text-primary" :name="point.icon" />
-            <span>{{ point.text }}</span>
-          </li>
-        </ul>
+            <template #leading>
+              <span class="flex size-9 items-center justify-center rounded-lg bg-[color-mix(in_oklab,var(--ui-primary)_72%,black)]">
+                <UIcon class="size-5 text-white" :name="point.icon" />
+              </span>
+            </template>
 
-        <div class="mt-8 flex flex-wrap items-center gap-3">
+            <span class="text-pretty text-toned">{{ point.text }}</span>
+          </UPageFeature>
+        </UPageList>
+
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center md:mt-10">
           <UButton
+            class="w-full justify-center sm:w-auto"
             color="primary"
             icon="i-mdi-account-plus"
             :label="t('hero.btn_join')"
+            size="lg"
             to="/join"
           />
 
@@ -43,19 +51,23 @@
             :items="communities"
           >
             <UButton
+              class="w-full justify-center sm:w-auto"
               color="neutral"
               :label="t('hero.btn_community')"
+              size="lg"
               trailing-icon="i-mdi-chevron-down"
-              variant="soft"
+              variant="outline"
             />
           </UDropdownMenu>
         </div>
 
-        <p class="mt-3 text-sm text-pretty text-muted">
+        <p class="mt-3 text-sm text-pretty text-toned md:mt-4">
           {{ t("hero.payment") }}
         </p>
       </div>
     </div>
+
+    <div class="hero-wave" aria-hidden="true" />
   </section>
 </template>
 
@@ -84,3 +96,18 @@ const communities = computed(() => [[
   },
 ]])
 </script>
+
+<style scoped>
+.hero {
+  --hero-surface: color-mix(in oklab, var(--ui-primary) 15%, var(--ui-bg));
+  background-color: var(--hero-surface);
+}
+
+.hero-wave {
+  flex-shrink: 0;
+  height: clamp(1.5rem, 4vw, 3.5rem);
+  background-color: var(--ui-bg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 60V30C100 6 200 6 300 24C400 42 500 52 600 36C700 20 800 0 900 8C1000 16 1100 40 1200 30V60Z'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 60V30C100 6 200 6 300 24C400 42 500 52 600 36C700 20 800 0 900 8C1000 16 1100 40 1200 30V60Z'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+}
+</style>
