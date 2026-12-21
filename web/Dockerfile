@@ -9,6 +9,7 @@ RUN pnpm run build
 FROM nginx:1.31-alpine AS production-stage
 COPY --from=build-stage /app/dist /app
 COPY nginx.conf /etc/nginx/nginx.conf
+COPY security-headers.conf /etc/nginx/security-headers.conf
 LABEL org.opencontainers.image.source="https://github.com/zynerorg/frontpage" \
   org.opencontainers.image.url="https://zyner.org" \
   org.opencontainers.image.licenses="GPL-3.0-only" \
