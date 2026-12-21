@@ -15,11 +15,6 @@ export default defineNuxtConfig({
     host: "0.0.0.0",
     port: 3000,
   },
-  vite: {
-    server: {
-      allowedHosts: ["proxy.revilo0509.net"],
-    },
-  },
   hooks: {
     "build:manifest": (manifest) => {
       const heavy = new Set(
