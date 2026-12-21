@@ -24,6 +24,13 @@
 
     <template #right>
       <div class="flex items-center gap-2">
+        <UButton
+          class="hidden lg:inline-flex"
+          icon="i-mdi-account-plus"
+          :label="t('nav.join')"
+          size="sm"
+          to="/join"
+        />
         <ULocaleSelect
           v-model="locale"
           class="w-auto!"
@@ -43,7 +50,7 @@
       <UNavigationMenu
         class="-mx-2.5"
         :external-icon="false"
-        :items="items"
+        :items="menuItems"
         orientation="vertical"
       />
     </template>
@@ -66,6 +73,10 @@ const items = computed(() => [
     target: "_blank",
     rel: "noopener noreferrer",
   },
+])
+
+const menuItems = computed(() => [
+  ...items.value,
   { label: t("nav.join"), icon: "i-mdi-account-plus", to: "/join", exact: true },
 ])
 </script>
