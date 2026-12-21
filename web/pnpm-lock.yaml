@@ -83,7 +83,7 @@ importers:
         version: 8.4.4(sass-embedded@1.109.0)(sass@1.109.0)(yaml@2.9.1)
       vite-plugin-vue-layouts-next:
         specifier: ^3.3.2
-        version: 3.3.2(vite@8.4.4(sass-embedded@1.109.0)(sass@1.109.0)(yaml@2.9.1))(vue-router@5.7.1(@vue/compiler-sfc@3.5.47)(pinia@4.1.1(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.5.1)(vite@8.4.4(sass-embedded@1.109.0)(sass@1.109.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
+        version: 3.3.3(vite@8.4.4(sass-embedded@1.109.0)(sass@1.109.0)(yaml@2.9.1))(vue-router@5.7.1(@vue/compiler-sfc@3.5.47)(pinia@4.1.1(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.5.1)(vite@8.4.4(sass-embedded@1.109.0)(sass@1.109.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
       vite-plugin-vuetify:
         specifier: ^2.1.3
         version: 2.1.3(vite@8.4.4(sass-embedded@1.109.0)(sass@1.109.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))(vuetify@4.4.1)
@@ -716,8 +716,8 @@ packages:
   brace-expansion@1.1.22:
     resolution: {integrity: sha512-CKLDTuSsN0+r1ThM0WkzzBI7dnPI6xEGfa/JnVYIK9JNBA1N1NyPwXVHor//NKD/y3sDxp764sZdLhFK7pH8XQ==}
 
-  brace-expansion@5.1.5:
-    resolution: {integrity: sha512-+yXzsV+RwvCAGqV8W0WILg2cuoFtwpbbgup8JMlffopXf4sr/IJIewUK3tzaoO7oapMGKT4OEBFOh6bvxIy3rA==}
+  brace-expansion@5.1.6:
+    resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
     engines: {node: 20 || >=22}
 
   browserslist@4.29.6:
@@ -1793,8 +1793,8 @@ packages:
     resolution: {integrity: sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g==}
     engines: {node: '>=18.12.0'}
 
-  vite-plugin-vue-layouts-next@3.3.2:
-    resolution: {integrity: sha512-G30CuFHqRuiT4Qjt8MPyiigmsO/gQdEt5zBgwU7Fn1hPJ3Naue5LzsCXY+iOvkDyz/jAnLSLvYeVn2SImRQ/bQ==}
+  vite-plugin-vue-layouts-next@3.3.3:
+    resolution: {integrity: sha512-9/YTbyUPDOyXpeggD1H7YDUTcgI+3JReaW+lEIt2uRTjBsyLutM4eZAsvQOu40xBN4ciYYZMn760AQJ4ufg6wA==}
     peerDependencies:
       vite: ^6.0.0 || ^7.0.0 || ^8.0.0
       vue: ^3.2.4
@@ -2510,7 +2510,7 @@ snapshots:
       balanced-match: 1.0.2
       concat-map: 0.0.1
 
-  brace-expansion@5.1.5:
+  brace-expansion@5.1.6:
     dependencies:
       balanced-match: 4.0.4
 
@@ -3076,7 +3076,7 @@ snapshots:
   minimatch@11.0.13:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
-      brace-expansion: 5.1.5
+      brace-expansion: 5.1.6
 
   minimatch@3.1.5:
     dependencies:
@@ -3543,9 +3543,9 @@ snapshots:
 
   verkit@0.5.0: {}
 
-  vite-plugin-vue-layouts-next@3.3.2(vite@8.4.4(sass-embedded@1.109.0)(sass@1.109.0)(yaml@2.9.1))(vue-router@5.7.1(@vue/compiler-sfc@3.5.47)(pinia@4.1.1(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.5.1)(vite@8.4.4(sass-embedded@1.109.0)(sass@1.109.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3)):
+  vite-plugin-vue-layouts-next@3.3.3(vite@8.4.4(sass-embedded@1.109.0)(sass@1.109.0)(yaml@2.9.1))(vue-router@5.7.1(@vue/compiler-sfc@3.5.47)(pinia@4.1.1(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.5.1)(vite@8.4.4(sass-embedded@1.109.0)(sass@1.109.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3)):
     dependencies:
-      brace-expansion: 5.1.5
+      brace-expansion: 5.1.6
       debug: 4.4.3
       picomatch: 4.0.7
       tinyglobby: 0.2.17
