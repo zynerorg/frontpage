@@ -16,6 +16,7 @@
     "@iconify-json/mdi": "^1.2.3",
     "@iconify-json/simple-icons": "^1.2.107",
     "@nuxt/ui": "^4.13.3",
+    "altcha": "^3.9.1",
     "nuxt": "^4.7.1",
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.46",

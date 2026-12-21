@@ -13,6 +13,11 @@ export default defineNuxtConfig({
       allowedHosts: ["proxy.revilo0509.net"],
     },
   },
+  vue: {
+    compilerOptions: {
+      isCustomElement: tag => tag === "altcha-widget",
+    },
+  },
   app: {
     head: {
       htmlAttrs: { lang: "sv" },
@@ -34,11 +39,15 @@ export default defineNuxtConfig({
     clientBundle: {
       icons: [
         "fa6-brands:discord",
+        "mdi:account",
         "mdi:account-group",
         "mdi:account-key",
         "mdi:account-multiple",
         "mdi:account-plus",
+        "mdi:apps",
+        "mdi:check",
         "mdi:chevron-down",
+        "mdi:clipboard-check-outline",
         "mdi:docker",
         "mdi:email",
         "mdi:file-code",
@@ -49,6 +58,7 @@ export default defineNuxtConfig({
         "mdi:instagram",
         "mdi:key",
         "mdi:link",
+        "mdi:menu-down",
         "mdi:linkedin",
         "mdi:open-source-initiative",
         "mdi:phone",
