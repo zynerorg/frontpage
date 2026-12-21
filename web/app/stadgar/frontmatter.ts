@@ -51,6 +51,11 @@ export function splitFrontmatter(markdown: string): {
   }
 }
 
+// The page title is the only h1, so chapter headings in the file move down one level.
+export function statutesBody(markdown: string) {
+  return markdown.replace(/^(#{1,5}) /gm, "#$1 ")
+}
+
 export function statutesAdoption(
   t: (key: string, params?: Record<string, string | number>) => string,
   frontmatter: StatutesFrontmatter,

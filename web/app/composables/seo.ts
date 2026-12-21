@@ -45,6 +45,15 @@ export function usePageSeo() {
       }
     }
 
+    if (route.path === "/statutes/edit") {
+      const title = t("statutes.propose_title")
+      return {
+        documentTitle: `${title} - Zyner`,
+        title,
+        description: t("statutes.propose_help"),
+      }
+    }
+
     if (locale.value === "en") {
       const title = `Zyner - ${t("hero.title")}`
       return {

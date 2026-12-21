@@ -156,6 +156,7 @@ export default defineNuxtConfig({
         "mdi:check-decagram",
         "mdi:chevron-down",
         "mdi:clipboard-check-outline",
+        "mdi:content-copy",
         "mdi:docker",
         "mdi:email",
         "mdi:file-code",

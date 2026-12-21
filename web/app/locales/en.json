@@ -17,6 +17,13 @@
   "statutes": {
     "title": "Statutes",
     "download": "Download PDF",
+    "propose": "Suggest a change",
+    "propose_title": "Suggest a change",
+    "propose_help": "Edit the Markdown, then copy it into a pull request for web/app/content/stadgar.md.",
+    "copy": "Copy Markdown",
+    "copied": "Copied",
+    "reset": "Restore published text",
+    "preview": "Preview",
     "adopted": {
       "ordinary": "Adopted at the ordinary annual meeting on {date}.",
       "extraordinary": "Adopted at the extraordinary annual meeting on {date}."

@@ -13,6 +13,12 @@
           variant="soft"
           @click="downloadPdf"
         />
+        <UButton
+          :label="t('statutes.propose')"
+          size="sm"
+          to="/statutes/edit"
+          variant="ghost"
+        />
       </template>
     </UPageHeader>
 
@@ -24,14 +30,14 @@
 
 <script setup lang="ts">
 import source from "~/content/stadgar.md?raw"
-import { splitFrontmatter, statutesAdoption } from "~/stadgar/frontmatter"
+import { splitFrontmatter, statutesAdoption, statutesBody } from "~/stadgar/frontmatter"
 import { downloadStatutesPdf } from "~/stadgar/pdf"
 
 const { t } = useSiteI18n()
 const article = useTemplateRef("article")
 const downloading = ref(false)
 const { frontmatter, body: markdown } = splitFrontmatter(source)
-const statutesMarkdown = markdown.replace(/^(#{1,5}) /gm, "#$1 ")
+const statutesMarkdown = statutesBody(markdown)
 
 const { data: document } = await useAsyncData("statutes-document", async () => {
   if (import.meta.client) {
