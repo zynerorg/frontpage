@@ -1,0 +1,51 @@
+// https://nuxt.com/docs/api/configuration/nuxt-config
+export default defineNuxtConfig({
+  modules: ["@nuxt/ui"],
+  css: ["~/assets/css/main.css"],
+  compatibilityDate: "2026-12-21",
+  devtools: { enabled: false },
+  devServer: {
+    host: "0.0.0.0",
+    port: 3000,
+  },
+  vite: {
+    server: {
+      allowedHosts: ["proxy.revilo0509.net"],
+    },
+  },
+  app: {
+    head: {
+      htmlAttrs: { lang: "sv" },
+      title: "Zyner - Ideell förening för IT-entusiaster",
+      link: [{ rel: "icon", href: "https://s3.zyner.org/brand/logo.svg" }],
+    },
+  },
+  colorMode: {
+    classSuffix: "",
+    fallback: "light",
+    preference: "system",
+    storageKey: "zyner.org.theme",
+  },
+  ui: {
+    fonts: false,
+  },
+  icon: {
+    fallbackToApi: false,
+    clientBundle: {
+      icons: [
+        "fa6-brands:discord",
+        "mdi:account-plus",
+        "mdi:docker",
+        "mdi:email",
+        "mdi:file-document",
+        "mdi:format-list-text",
+        "mdi:github",
+        "mdi:home",
+        "mdi:instagram",
+        "mdi:phone",
+        "simple-icons:fluxer",
+      ],
+      scan: true,
+    },
+  },
+})

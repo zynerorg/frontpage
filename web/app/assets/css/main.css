@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+html {
+  background-color: var(--ui-bg);
+  color: var(--ui-text);
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}

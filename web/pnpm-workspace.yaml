@@ -1,19 +1,4 @@
+packages: []
 allowBuilds:
-  "3": true
-  '"': true
-  "@parcel/watcher": true
-  "[": true
-  "]": true
-  e: true
-  i: true
-  l: true
-  q: true
-  s: true
-  t: true
-
-minimumReleaseAgeExclude:
-  - baseline-browser-mapping@2.11.46
-  - browserslist@4.30.0
-  - magic-string@1.5.2
-  - minimatch@11.0.20
-  - vite-plugin-vue-layouts-next@3.3.3
+  esbuild: true
+  vue-demi: true

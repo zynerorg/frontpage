@@ -1,0 +1,17 @@
+{
+  "nav": {
+    "home": "Home",
+    "timeline": "Timeline",
+    "about": "Statutes",
+    "join": "Become a member",
+    "language": "Change language",
+    "theme": "Theme",
+    "theme_dark": "Dark",
+    "theme_system": "System",
+    "theme_light": "Light"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "org": "Org. no. {number}"
+  }
+}

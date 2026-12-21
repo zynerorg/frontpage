@@ -1,0 +1,17 @@
+{
+  "nav": {
+    "home": "Hem",
+    "timeline": "Tidslinje",
+    "about": "Stadgar",
+    "join": "Bli medlem",
+    "language": "Byt språk",
+    "theme": "Tema",
+    "theme_dark": "Mörkt",
+    "theme_system": "System",
+    "theme_light": "Ljust"
+  },
+  "footer": {
+    "rights": "Med ensamrätt.",
+    "org": "Org.nr {number}"
+  }
+}
