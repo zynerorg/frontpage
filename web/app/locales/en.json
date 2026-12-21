@@ -13,5 +13,23 @@
   "footer": {
     "rights": "All rights reserved.",
     "org": "Org. no. {number}"
+  },
+  "hero": {
+    "title": "An association for IT enthusiasts",
+    "subtitle": "A non-profit association. Membership is 100 SEK per month and includes your own virtual machine.",
+    "points": {
+      "community": "A free community for individuals and other non-profit associations",
+      "infra": "Our own infrastructure, operated and monitored by us",
+      "oss": "Open source and free software"
+    },
+    "btn_join": "Become a member",
+    "payment": "The invoice for 100 SEK is sent every month and paid by Swish, bankgiro, or IBAN.",
+    "btn_community": "Join the community",
+    "bridge": "Bridged",
+    "community": {
+      "discord": "Discord",
+      "fluxer": "Fluxer"
+    },
+    "image_alt": "Servers operated by Zyner"
   }
 }

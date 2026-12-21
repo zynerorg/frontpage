@@ -13,5 +13,23 @@
   "footer": {
     "rights": "Med ensamrätt.",
     "org": "Org.nr {number}"
+  },
+  "hero": {
+    "title": "En förening för IT-entusiaster",
+    "subtitle": "Ideell förening. Medlemskapet kostar 100 kr i månaden och inkluderar en egen virtuell maskin.",
+    "points": {
+      "community": "Gratis gemenskap för privatpersoner och andra ideella föreningar",
+      "infra": "Egen infrastruktur som vi driver och övervakar",
+      "oss": "Öppen källkod och fri mjukvara"
+    },
+    "btn_join": "Bli medlem",
+    "payment": "Fakturan på 100 kr skickas varje månad och betalas med Swish, bankgiro eller IBAN.",
+    "btn_community": "Gå med i gemenskapen",
+    "bridge": "Bryggad",
+    "community": {
+      "discord": "Discord",
+      "fluxer": "Fluxer"
+    },
+    "image_alt": "Servrar som Zyner driver"
   }
 }
