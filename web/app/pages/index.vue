@@ -3,4 +3,5 @@
   <AppGoals />
   <AppVm />
   <AppServices />
+  <AppPartners />
 </template>

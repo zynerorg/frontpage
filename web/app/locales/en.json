@@ -99,5 +99,10 @@
     "forgejo": "Store and share Git repositories.",
     "mailcow": "Send and receive email.",
     "vaultwarden": "Store your passwords."
+  },
+  "partners": {
+    "caption": "Our partners",
+    "title": "Thank you to our partners",
+    "intro": "We are grateful for every partner listed here."
   }
 }

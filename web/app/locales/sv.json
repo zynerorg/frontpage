@@ -99,5 +99,10 @@
     "forgejo": "Lagra och dela Git-repositorier.",
     "mailcow": "Skicka och ta emot e-post.",
     "vaultwarden": "Lagra dina lösenord."
+  },
+  "partners": {
+    "caption": "Våra partners",
+    "title": "Tack till våra partners",
+    "intro": "Vi är tacksamma för varje partner som står med här."
   }
 }
