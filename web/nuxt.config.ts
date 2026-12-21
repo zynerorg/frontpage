@@ -1,6 +1,13 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ["@nuxt/ui"],
+  modules: ["@nuxt/ui", "@nuxtjs/sitemap"],
+  site: {
+    url: "https://zyner.org",
+    name: "Zyner",
+  },
+  sitemap: {
+    zeroRuntime: true,
+  },
   css: ["~/assets/css/main.css"],
   compatibilityDate: "2026-12-21",
   devtools: { enabled: false },

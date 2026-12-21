@@ -1,2 +1,4 @@
 User-Agent: *
 Disallow:
+
+Sitemap: https://zyner.org/sitemap.xml
