@@ -87,5 +87,17 @@
     "show_all": "Visa alla ({count})",
     "show_less": "Visa färre",
     "more_examples": "Fler exempel finns på"
+  },
+  "services": {
+    "caption": "Tjänster",
+    "title": "Tjänster för medlemmar",
+    "intro": "Utöver den egna virtuella maskinen ingår de här tjänsterna i medlemskapet.",
+    "btn_request": "Begär kontot",
+    "idp": "Du behöver vara medlem för att begära tjänster.",
+    "price": "Medlemskapet kostar 100 kr i månaden.",
+    "zipline": "Ladda upp filer och dela dem med en länk.",
+    "forgejo": "Lagra och dela Git-repositorier.",
+    "mailcow": "Skicka och ta emot e-post.",
+    "vaultwarden": "Lagra dina lösenord."
   }
 }

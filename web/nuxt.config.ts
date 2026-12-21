@@ -35,6 +35,7 @@ export default defineNuxtConfig({
       icons: [
         "fa6-brands:discord",
         "mdi:account-group",
+        "mdi:account-key",
         "mdi:account-multiple",
         "mdi:account-plus",
         "mdi:chevron-down",

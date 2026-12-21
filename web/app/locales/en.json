@@ -87,5 +87,17 @@
     "show_all": "Show all ({count})",
     "show_less": "Show fewer",
     "more_examples": "More examples are on"
+  },
+  "services": {
+    "caption": "Services",
+    "title": "Services for members",
+    "intro": "Besides your own virtual machine, these services are included in the membership.",
+    "btn_request": "Request the account",
+    "idp": "You need to be a member to request services.",
+    "price": "Membership costs 100 SEK per month.",
+    "zipline": "Upload files and share them with a link.",
+    "forgejo": "Store and share Git repositories.",
+    "mailcow": "Send and receive email.",
+    "vaultwarden": "Store your passwords."
   }
 }
