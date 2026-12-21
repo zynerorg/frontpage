@@ -2,22 +2,19 @@
   <section class="mx-auto w-full max-w-(--ui-container) px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
     <div class="mx-auto flex w-full max-w-6xl flex-col items-center gap-10 lg:flex-row lg:items-start lg:justify-center lg:gap-16">
       <div class="w-full max-w-xl lg:shrink-0">
-        <div>
-          <p class="text-xs font-medium tracking-wide text-muted uppercase">
-            {{ t("join.form_caption") }}
-          </p>
-          <h1 class="mt-2 text-3xl font-bold tracking-tight text-pretty text-highlighted">
-            {{ t("join.title") }}
-          </h1>
-          <p class="mt-4 text-muted">
-            {{ t("join.invoice") }}
-          </p>
-        </div>
+        <UPageHeader
+          :description="t('join.invoice')"
+          :headline="t('join.form_caption')"
+          :title="t('join.title')"
+        />
 
         <div class="mt-10">
-        <p v-if="done" class="text-highlighted">
-          {{ t("join.success") }}
-        </p>
+        <UAlert
+          v-if="done"
+          color="success"
+          :description="t('join.success')"
+          variant="subtle"
+        />
 
         <form v-else ref="formRef" novalidate @submit.prevent="submit">
           <p v-if="stepName === 'services'" class="mb-4 text-pretty text-muted">
@@ -36,7 +33,6 @@
             :linear="false"
             :model-value="step"
             size="sm"
-            :ui="{ header: 'w-full', title: 'text-balance', wrapper: 'mt-4' }"
             @update:model-value="selectStep"
           >
             <template #indicator="{ item }">
@@ -82,38 +78,29 @@
                 :class="errors.phone ? 'ring-error' : 'ring-accented focus-within:ring-primary'"
               >
                 <UDropdownMenu :external-icon="false" :items="phoneItems">
-                  <button
+                  <UButton
                     autocomplete="tel-country-code"
-                    class="flex shrink-0 items-center gap-1.5 px-2.5 py-1.5 text-sm"
+                    class="px-2.5"
+                    color="neutral"
+                    size="sm"
                     type="button"
+                    variant="ghost"
                   >
-                    <img
+                    <UAvatar
                       alt=""
-                      class="size-5"
-                      height="20"
+                      size="xs"
                       :src="flagSrc(phoneCountry.code)"
-                      width="20"
-                    >
-                    <span>{{ phoneCountry.prefix }}</span>
+                    />
+                    <span class="font-normal">{{ phoneCountry.prefix }}</span>
                     <UIcon class="size-5 text-muted" name="i-mdi-menu-down" />
-                  </button>
-                  <template #item-leading="{ item }">
-                    <img
-                      alt=""
-                      class="size-5 shrink-0"
-                      height="20"
-                      :src="flagSrc(item.code)"
-                      width="20"
-                    >
-                  </template>
+                  </UButton>
                 </UDropdownMenu>
-                <span class="h-5 w-px shrink-0 bg-accented" />
+                <USeparator class="h-5" orientation="vertical" />
                 <UInput
                   v-model="values.phone"
                   autocomplete="tel-national"
                   class="min-w-0 flex-1"
                   type="tel"
-                  :ui="{ root: 'min-w-0 flex-1', base: 'px-3 py-1.5' }"
                   variant="none"
                 />
               </div>
@@ -167,61 +154,40 @@
             >
               <USelect
                 v-model="values.country"
+                :avatar="values.country ? flagAvatar(values.country) : undefined"
                 autocomplete="country"
                 class="w-full"
                 :items="phoneCountries"
                 label-key="name"
-                :ui="{ base: 'w-full' }"
+                :placeholder="t('join.country')"
                 value-key="code"
-              >
-                <template #default="{ modelValue }">
-                  <span class="flex min-w-0 items-center gap-2">
-                    <img
-                      v-if="modelValue"
-                      alt=""
-                      class="size-5 shrink-0"
-                      height="20"
-                      :src="flagSrc(String(modelValue))"
-                      width="20"
-                    >
-                    <span class="truncate" :class="modelValue ? undefined : 'text-dimmed'">
-                      {{ modelValue ? countryName() : t("join.country") }}
-                    </span>
-                  </span>
-                </template>
-                <template #item-leading="{ item }">
-                  <img
-                    alt=""
-                    class="size-5 shrink-0"
-                    height="20"
-                    :src="flagSrc(item.code)"
-                    width="20"
-                  >
-                </template>
-              </USelect>
+              />
             </UFormField>
           </div>
 
           <div v-else-if="stepName === 'services'" class="mt-6 space-y-3">
-            <button
+            <UButton
               v-for="option in options"
               :key="option.key"
               :aria-pressed="values[option.key] ? 'true' : 'false'"
-              class="flex w-full items-start gap-3 rounded-md px-3.5 py-3 text-start ring ring-inset transition-colors"
-              :class="values[option.key] ? 'bg-primary/10 ring-primary' : 'bg-default ring-accented hover:bg-elevated/50'"
+              block
+              :color="values[option.key] ? 'primary' : 'neutral'"
               type="button"
+              :variant="values[option.key] ? 'soft' : 'outline'"
               @click="toggle(option.key)"
             >
-              <span class="min-w-0 flex-1">
-                <span class="block font-medium text-highlighted">{{ option.title }}</span>
-                <span class="mt-0.5 block text-sm text-muted">{{ option.help }}</span>
+              <span class="flex w-full items-start gap-3 text-start">
+                <span class="min-w-0 flex-1">
+                  <span class="block font-medium">{{ option.title }}</span>
+                  <span class="mt-0.5 block text-sm font-normal opacity-80">{{ option.help }}</span>
+                </span>
+                <UIcon
+                  v-if="values[option.key]"
+                  class="mt-0.5 size-5 shrink-0"
+                  name="i-mdi-check"
+                />
               </span>
-              <UIcon
-                v-if="values[option.key]"
-                class="mt-0.5 size-5 shrink-0 text-primary"
-                name="i-mdi-check"
-              />
-            </button>
+            </UButton>
           </div>
 
           <div v-else-if="stepName === 'vm'" class="mt-6 space-y-4">
@@ -248,7 +214,6 @@
                 class="w-full"
                 :items="distros"
                 label-key="label"
-                :ui="{ base: 'w-full' }"
                 value-key="value"
               />
             </UFormField>
@@ -272,7 +237,6 @@
                 color="neutral"
                 :items="loginItems"
                 :model-value="values.login"
-                :ui="{ root: 'flex w-full', item: 'flex-1 justify-center' }"
                 variant="outline"
                 @update:model-value="onLogin"
               />
@@ -292,20 +256,21 @@
                 :rows="3"
               />
             </UFormField>
-            <p v-else class="text-sm text-muted">
-              {{ t("join.password_notice") }}
-            </p>
+            <UAlert
+              v-else
+              color="neutral"
+              :description="t('join.password_notice')"
+              variant="subtle"
+            />
           </div>
 
           <div v-else class="mt-6 space-y-6">
-            <section
+            <UCard
               v-for="group in review"
               :key="group.title"
+              :title="group.title"
             >
-              <h3 class="font-semibold text-highlighted">
-                {{ group.title }}
-              </h3>
-              <dl class="mt-3 grid grid-cols-6 gap-x-6 gap-y-3">
+              <dl class="grid grid-cols-6 gap-x-6 gap-y-3">
                 <div
                   v-for="row in group.rows"
                   :key="row.label"
@@ -319,16 +284,16 @@
                   </dd>
                 </div>
               </dl>
-            </section>
+            </UCard>
           </div>
 
           <p class="mt-6 text-sm text-pretty text-muted">
-            {{ t("join.statutes_before") }}<a
+            {{ t("join.statutes_before") }}<ULink
               class="text-primary underline"
-              href="https://go.zyner.org/stadgar"
               rel="noopener noreferrer"
               target="_blank"
-            >{{ t("join.statutes") }}</a>.
+              to="https://go.zyner.org/stadgar"
+            >{{ t("join.statutes") }}</ULink>.
           </p>
 
           <ClientOnly>
@@ -370,34 +335,40 @@
             />
           </div>
 
-          <p v-if="failed" class="mt-3 text-sm text-error">
-            {{ captchaFailed ? t("join.captcha_error") : t("join.error") }}
-          </p>
+          <UAlert
+            v-if="failed"
+            class="mt-3"
+            color="error"
+            :description="captchaFailed ? t('join.captcha_error') : t('join.error')"
+            variant="subtle"
+          />
         </form>
         </div>
       </div>
 
       <aside class="w-full max-w-md">
-        <p class="text-xs font-medium tracking-wide text-muted uppercase">
-          {{ t("join.faq_caption") }}
-        </p>
-        <h2 class="mt-2 text-2xl font-bold tracking-tight text-pretty text-highlighted">
-          {{ t("join.faq_title") }}
-        </h2>
+        <UPageHeader
+          :as="{ title: 'h2' }"
+          :headline="t('join.faq_caption')"
+          :title="t('join.faq_title')"
+        />
 
-        <div v-for="item in faq" :key="item" class="mt-6">
-          <h3 class="font-semibold text-highlighted">
-            {{ t(`join.faq.${item}_q`) }}
-          </h3>
-          <p class="mt-1 text-sm text-pretty text-muted">
+        <UPageFeature
+          v-for="item in faq"
+          :key="item"
+          class="mt-6"
+          orientation="vertical"
+          :title="t(`join.faq.${item}_q`)"
+        >
+          <template #description>
             <template v-if="item === 'contact' || item === 'member'">
-              {{ t(`join.faq.${item}_a`) }}<a class="text-primary underline" href="mailto:ops@zyner.org">ops@zyner.org</a>.
+              {{ t(`join.faq.${item}_a`) }}<ULink class="text-primary underline" to="mailto:ops@zyner.org">ops@zyner.org</ULink>.
             </template>
             <template v-else>
               {{ t(`join.faq.${item}_a`) }}
             </template>
-          </p>
-        </div>
+          </template>
+        </UPageFeature>
       </aside>
     </div>
   </section>
@@ -442,6 +413,13 @@ function flagSrc(code?: string) {
     .join("-")
 
   return `https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${points}.svg`
+}
+
+function flagAvatar(code?: string) {
+  return {
+    alt: "",
+    src: flagSrc(code),
+  }
 }
 
 const { locale, t } = useSiteI18n()
@@ -492,11 +470,11 @@ const stepItems = computed<StepItem[]>(() =>
 )
 
 const phoneCountries = computed(() => [
-  { code: "SE", prefix: "+46", name: t("join.phone_se") },
-  { code: "NO", prefix: "+47", name: t("join.phone_no") },
-  { code: "FI", prefix: "+358", name: t("join.phone_fi") },
-  { code: "DK", prefix: "+45", name: t("join.phone_dk") },
-  { code: "US", prefix: "+1", name: t("join.phone_us") },
+  { code: "SE", prefix: "+46", name: t("join.phone_se"), avatar: flagAvatar("SE") },
+  { code: "NO", prefix: "+47", name: t("join.phone_no"), avatar: flagAvatar("NO") },
+  { code: "FI", prefix: "+358", name: t("join.phone_fi"), avatar: flagAvatar("FI") },
+  { code: "DK", prefix: "+45", name: t("join.phone_dk"), avatar: flagAvatar("DK") },
+  { code: "US", prefix: "+1", name: t("join.phone_us"), avatar: flagAvatar("US") },
 ])
 
 const phoneCountry = computed(() =>
@@ -507,7 +485,7 @@ const phoneCountry = computed(() =>
 const phoneItems = computed(() => [phoneCountries.value.map(country => ({
   label: country.name,
   description: country.prefix,
-  code: country.code,
+  avatar: country.avatar,
   onSelect: () => {
     values.phonePrefix = country.prefix
   },
