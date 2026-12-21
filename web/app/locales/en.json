@@ -31,5 +31,28 @@
       "fluxer": "Fluxer"
     },
     "image_alt": "Servers operated by Zyner"
+  },
+  "goals": {
+    "caption": "Goals",
+    "title": "Promote interest in IT",
+    "intro": "The association should make it easier to learn IT, to do it together, and to use free software."
+  },
+  "features": {
+    "f1": {
+      "title": "Competence",
+      "subtitle": "Members should be able to draw on each other's knowledge."
+    },
+    "f2": {
+      "title": "Resources",
+      "subtitle": "Access to your own virtual machine to learn on."
+    },
+    "f3": {
+      "title": "Together",
+      "subtitle": "Members should be able to do things in IT together."
+    },
+    "f4": {
+      "title": "Free software",
+      "subtitle": "Open source and free software should be used and promoted."
+    }
   }
 }

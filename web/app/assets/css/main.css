@@ -2,7 +2,7 @@
 @import "@nuxt/ui";
 
 :root {
-  --ui-container: 100%;
+  --ui-container: calc((100% + 80rem) / 2);
 }
 
 html {

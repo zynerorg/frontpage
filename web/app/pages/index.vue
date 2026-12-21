@@ -1,3 +1,4 @@
 <template>
   <AppHero />
+  <AppGoals />
 </template>

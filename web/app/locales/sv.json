@@ -31,5 +31,28 @@
       "fluxer": "Fluxer"
     },
     "image_alt": "Servrar som Zyner driver"
+  },
+  "goals": {
+    "caption": "Mål",
+    "title": "Främja intresse för IT",
+    "intro": "Föreningen ska göra det lättare att lära sig IT, att göra det tillsammans och att använda fri mjukvara."
+  },
+  "features": {
+    "f1": {
+      "title": "Kompetens",
+      "subtitle": "Medlemmar ska kunna ta del av varandras kunskap."
+    },
+    "f2": {
+      "title": "Resurser",
+      "subtitle": "Tillgång till en egen virtuell maskin att lära sig på."
+    },
+    "f3": {
+      "title": "Tillsammans",
+      "subtitle": "Medlemmar ska kunna göra saker inom IT tillsammans."
+    },
+    "f4": {
+      "title": "Fri mjukvara",
+      "subtitle": "Öppen källkod och fri mjukvara ska användas och främjas."
+    }
   }
 }

@@ -34,11 +34,13 @@ export default defineNuxtConfig({
     clientBundle: {
       icons: [
         "fa6-brands:discord",
+        "mdi:account-group",
         "mdi:account-multiple",
         "mdi:account-plus",
         "mdi:chevron-down",
         "mdi:docker",
         "mdi:email",
+        "mdi:file-code",
         "mdi:file-document",
         "mdi:format-list-text",
         "mdi:github",
@@ -46,6 +48,7 @@ export default defineNuxtConfig({
         "mdi:instagram",
         "mdi:open-source-initiative",
         "mdi:phone",
+        "mdi:school",
         "mdi:server",
         "simple-icons:fluxer",
       ],
