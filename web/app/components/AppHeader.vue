@@ -1,5 +1,15 @@
 <template>
-  <UHeader to="/" title="Zyner" toggle-side="left">
+  <UHeader
+    to="/"
+    title="Zyner"
+    toggle-side="left"
+    :ui="{
+      container: 'justify-start!',
+      left: 'lg:flex-none!',
+      center: 'lg:ms-6',
+      right: 'ms-auto lg:flex-none!',
+    }"
+  >
     <template #title>
       <img
         alt="Zyner logo"
