@@ -111,5 +111,24 @@
     "intro": "Här är personerna i Zyners team.",
     "photo_alt": "Porträtt av {name}, {role}",
     "photo_alt_name": "Porträtt av {name}"
+  },
+  "timeline": {
+    "caption": "Historia",
+    "title": "Tidslinje",
+    "intro": "Hur föreningen har tagit form sedan den grundades.",
+    "event1": "Vi håller det konstituerande årsmötet, grundar föreningen och antar stadgarna.",
+    "event2": "Vi ansöker om organisationsnummer hos Skatteverket (SKV8400)",
+    "registered": "Föreningen registreras med organisationsnummer 802551-0390.",
+    "event4": "Föreningen skaffar ett telefonnummer",
+    "members": "Vi börjar ta emot medlemmar.",
+    "statutes_extraordinary": "Stadgarna antas vid ett extrainsatt årsmöte.",
+    "statutes_annual": "Stadgarna antas vid årsmötet.",
+    "ripe": "Vi får egna IP-adresser från Resilans.",
+    "asn": "Vi får ett eget ASN, AS199656.",
+    "announced": "Vi annonserar för första gången med vårt ASN.",
+    "glitched": "Vi driver Glitcheds officiella Minecraft-server under eventet, tillsammans med Onlineföreningen SGC.",
+    "website": "Vi publicerar den nya webbplatsen.",
+    "seat": "Säte: {town}",
+    "year": "Verksamhetsår {year}"
   }
 }

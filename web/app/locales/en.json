@@ -111,5 +111,24 @@
     "intro": "Here are the people on the Zyner team.",
     "photo_alt": "Portrait of {name}, {role}",
     "photo_alt_name": "Portrait of {name}"
+  },
+  "timeline": {
+    "caption": "History",
+    "title": "Timeline",
+    "intro": "How the association has taken shape since it was founded.",
+    "event1": "We hold the constituent meeting, establish the association, and adopt the statutes.",
+    "event2": "We apply to the Tax Authority for an organization number (SKV8400)",
+    "registered": "The association is registered as 802551-0390.",
+    "event4": "The association gets a phone number",
+    "members": "We start accepting members.",
+    "statutes_extraordinary": "The statutes are adopted at an extraordinary annual meeting.",
+    "statutes_annual": "The statutes are adopted at the annual meeting.",
+    "ripe": "We receive our own IP addresses from Resilans.",
+    "asn": "We are assigned our own ASN, AS199656.",
+    "announced": "We announce with our ASN for the first time.",
+    "glitched": "We run Glitched's official Minecraft server during the event, together with Onlineföreningen SGC.",
+    "website": "We publish the new website.",
+    "seat": "Seat: {town}",
+    "year": "Operating year {year}"
   }
 }
