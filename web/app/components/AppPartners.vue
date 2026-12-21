@@ -39,8 +39,8 @@
           class="mt-4 px-0"
           color="primary"
           variant="link"
-          :label="expanded && hasPopular ? t('partners.show_less') : t('partners.show_all', { count: hiddenCount })"
-          @click="hasPopular && (expanded = !expanded)"
+          :label="expanded ? t('partners.show_less') : t('partners.show_all', { count: hiddenCount })"
+          @click="expanded = !expanded"
         />
       </div>
     </div>
@@ -60,12 +60,6 @@ const visiblePartners = computed(() => {
 
   return partners.value.filter(partner => partner.popular)
 })
-const hiddenCount = computed(() => {
-  if (!hasPopular.value) {
-    return partners.value.length
-  }
-
-  return partners.value.filter(partner => !partner.popular).length
-})
-const showToggle = computed(() => hasPopular.value ? hiddenCount.value > 0 : partners.value.length > 0)
+const hiddenCount = computed(() => partners.value.filter(partner => !partner.popular).length)
+const showToggle = computed(() => hasPopular.value && hiddenCount.value > 0)
 </script>
