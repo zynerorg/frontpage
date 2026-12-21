@@ -1,4 +1,57 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { createHash } from "node:crypto"
+import { readdir, readFile, writeFile } from "node:fs/promises"
+import { join } from "node:path"
+
+// script-src 'self' blocks Nuxt's inline config, color-mode, and import map.
+// Those scripts change between builds, so their hashes are written into the
+// nginx policy that the image copies from .output.
+async function htmlFiles(dir: string): Promise<string[]> {
+  const entries = await readdir(dir, { withFileTypes: true })
+  const files: string[] = []
+
+  for (const entry of entries) {
+    const path = join(dir, entry.name)
+
+    if (entry.isDirectory()) {
+      files.push(...await htmlFiles(path))
+    }
+    else if (entry.name.endsWith(".html")) {
+      files.push(path)
+    }
+  }
+
+  return files
+}
+
+function inlineScriptHashes(html: string) {
+  const hashes: string[] = []
+
+  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const attrs = match[1] ?? ""
+    const body = match[2] ?? ""
+
+    if (/\bsrc\s*=/i.test(attrs) || body.length === 0) {
+      continue
+    }
+
+    const type = /\btype\s*=\s*["']([^"']+)["']/i.exec(attrs)?.[1]
+
+    if (type === "application/json" || type === "application/ld+json") {
+      continue
+    }
+
+    if (type && type !== "importmap" && type !== "module" && type !== "text/javascript") {
+      continue
+    }
+
+    const digest = createHash("sha256").update(body).digest("base64")
+    hashes.push(`'sha256-${digest}'`)
+  }
+
+  return hashes
+}
+
 export default defineNuxtConfig({
   modules: ["@nuxt/ui", "@nuxtjs/sitemap"],
   site: {
@@ -30,6 +83,34 @@ export default defineNuxtConfig({
 
         item.dynamicImports = item.dynamicImports.filter(id => !heavy.has(id))
       }
+    },
+    async "nitro:init"(nitro) {
+      nitro.hooks.hook("prerender:done", async () => {
+        const root = process.cwd()
+        const outputDir = join(root, ".output")
+        const hashes = new Set<string>()
+
+        for (const file of await htmlFiles(join(outputDir, "public"))) {
+          for (const hash of inlineScriptHashes(await readFile(file, "utf8"))) {
+            hashes.add(hash)
+          }
+        }
+
+        const sourcePath = join(root, "security-headers.conf")
+        const source = await readFile(sourcePath, "utf8")
+        const marker = "script-src 'self'"
+
+        if (!source.includes(marker)) {
+          throw new Error(`${sourcePath} is missing ${marker}`)
+        }
+
+        if (hashes.size === 0) {
+          throw new Error("nuxt generate produced no inline script hashes for the content security policy")
+        }
+
+        const policy = source.replace(marker, `${marker} ${[...hashes].sort().join(" ")}`)
+        await writeFile(join(outputDir, "security-headers.conf"), policy)
+      })
     },
   },
   vue: {
