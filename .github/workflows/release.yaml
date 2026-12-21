@@ -66,11 +66,13 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
+          context: web
+          file: web/Dockerfile
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,scope=web,mode=max
 
   api:
     needs: version
