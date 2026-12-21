@@ -1,0 +1,222 @@
+{
+  "nav": {
+    "home": "Home",
+    "timeline": "Timeline",
+    "about": "Statutes",
+    "join": "Become a member",
+    "language": "Change language",
+    "theme": "Theme",
+    "theme_dark": "Dark",
+    "theme_system": "System",
+    "theme_light": "Light"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "org": "Org. no. {number}"
+  },
+  "statutes": {
+    "title": "Statutes",
+    "download": "Download PDF",
+    "adopted": {
+      "ordinary": "Adopted at the ordinary annual meeting on {date}.",
+      "extraordinary": "Adopted at the extraordinary annual meeting on {date}."
+    }
+  },
+  "hero": {
+    "title": "An association for IT enthusiasts",
+    "subtitle": "A non-profit association. Membership is 100 SEK per month and includes your own virtual machine.",
+    "points": {
+      "community": "A free community for individuals and other non-profit associations",
+      "infra": "Our own infrastructure, operated and monitored by us",
+      "oss": "Open source and free software"
+    },
+    "btn_join": "Become a member",
+    "payment": "The invoice for 100 SEK is sent every month and paid by Swish, bankgiro, or IBAN.",
+    "btn_community": "Join the community",
+    "bridge": "Bridged",
+    "community": {
+      "discord": "Discord",
+      "fluxer": "Fluxer"
+    },
+    "image_alt": "Servers operated by Zyner"
+  },
+  "goals": {
+    "caption": "Goals",
+    "title": "Promote interest in IT",
+    "intro": "The association should make it easier to learn IT, to do it together, and to use free software."
+  },
+  "features": {
+    "f1": {
+      "title": "Competence",
+      "subtitle": "Members should be able to draw on each other's knowledge."
+    },
+    "f2": {
+      "title": "Resources",
+      "subtitle": "Access to your own virtual machine to learn on."
+    },
+    "f3": {
+      "title": "Together",
+      "subtitle": "Members should be able to do things in IT together."
+    },
+    "f4": {
+      "title": "Free software",
+      "subtitle": "Open source and free software should be used and promoted."
+    }
+  },
+  "vm": {
+    "caption": "Virtual machine",
+    "title": "Your own virtual machine",
+    "threads": { "value": "4", "label": "Threads" },
+    "memory": { "value": "16 GB", "label": "RAM" },
+    "boot": { "value": "32 GB", "label": "Boot disk" },
+    "data": { "value": "128 GB", "label": "Data disk" },
+    "ipv4": { "value": "/32", "label": "Dedicated IPv4" },
+    "ipv6": { "value": "/56", "label": "IPv6" },
+    "bgp": { "value": "BGP", "label": "Transit" },
+    "intro": "A virtual machine is your own computer running on our servers. You log in and run what you want, such as a website, storage, or another service.",
+    "btn_request": "Request the virtual machine",
+    "request": "You need to be a member to request the virtual machine.",
+    "price": "Membership costs 100 SEK per month.",
+    "use": "Example projects",
+    "examples": {
+      "immich": "Save photos and videos.",
+      "nextcloud": "Files, calendar, and contacts.",
+      "vaultwarden": "Store passwords.",
+      "forgejo": "Store Git repositories.",
+      "ghost": "Publish a blog.",
+      "bookstack": "Write documentation.",
+      "vikunja": "Keep track of tasks.",
+      "paperless": "Archive documents.",
+      "ntfy": "Send notifications.",
+      "mealie": "Save recipes.",
+      "miniflux": "Read RSS feeds.",
+      "uptimekuma": "Monitor services."
+    },
+    "show_all": "Show all ({count})",
+    "show_less": "Show fewer",
+    "more_examples": "More examples are on"
+  },
+  "services": {
+    "caption": "Services",
+    "title": "Services for members",
+    "intro": "Besides your own virtual machine, these services are included in the membership.",
+    "btn_request": "Request the account",
+    "idp": "You need to be a member to request services.",
+    "price": "Membership costs 100 SEK per month.",
+    "zipline": "Upload files and share them with a link.",
+    "forgejo": "Store and share Git repositories.",
+    "mailcow": "Send and receive email.",
+    "vaultwarden": "Store your passwords."
+  },
+  "partners": {
+    "caption": "Our partners",
+    "title": "Thank you to our partners",
+    "intro": "We are grateful for every partner listed here.",
+    "show_all": "Show all ({count})",
+    "show_less": "Show fewer"
+  },
+  "team": {
+    "caption": "Our team",
+    "title": "Meet the Zyner team",
+    "intro": "Here are the people on the Zyner team.",
+    "photo_alt": "Portrait of {name}, {role}",
+    "photo_alt_name": "Portrait of {name}"
+  },
+  "timeline": {
+    "caption": "History",
+    "title": "Timeline",
+    "intro": "How the association has taken shape since it was founded.",
+    "event1": "We hold the constituent meeting, establish the association, and adopt the statutes.",
+    "event2": "We apply to the Tax Authority for an organization number (SKV8400)",
+    "registered": "The association is registered as 802551-0390.",
+    "event4": "The association gets a phone number",
+    "members": "We start accepting members.",
+    "statutes_extraordinary": "The statutes are adopted at an extraordinary annual meeting.",
+    "statutes_annual": "The statutes are adopted at the annual meeting.",
+    "ripe": "We receive our own IP addresses from Resilans.",
+    "asn": "We are assigned our own ASN, AS199656.",
+    "announced": "We announce with our ASN for the first time.",
+    "glitched": "We run Glitched's official Minecraft server during the event, together with Onlineföreningen SGC.",
+    "website": "We publish the new website.",
+    "seat": "Seat: {town}",
+    "year": "Operating year {year}"
+  },
+  "join": {
+    "title": "Become a member",
+    "invoice": "The invoice is sent every month and is paid by Swish, bankgiro, or IBAN.",
+    "form_caption": "Application",
+    "form_title": "Your details",
+    "email": "Email",
+    "email_placeholder": "Your email",
+    "name": "Name",
+    "name_placeholder": "First and last name",
+    "phone": "Phone number",
+    "phone_se": "Sweden",
+    "phone_no": "Norway",
+    "phone_fi": "Finland",
+    "phone_dk": "Denmark",
+    "phone_us": "United States",
+    "address": "Invoice address",
+    "address_placeholder": "Usually your home address",
+    "postal": "Postal code",
+    "city": "City",
+    "country": "Country",
+    "details": "Details",
+    "vm": "VM",
+    "vm_include": "I want a VM",
+    "services": "Services",
+    "review": "Review",
+    "review_step": "Check that these details are right before you send the application.",
+    "yes": "Yes",
+    "no": "No",
+    "username": "Username",
+    "username_hint": "Lowercase letters, digits, and hyphens.",
+    "username_invalid": "Use lowercase letters, digits, and hyphens.",
+    "ssh": "Public SSH key",
+    "ssh_hint": "The public key, for example ssh-ed25519 AAAA…. Not the private one.",
+    "ssh_invalid": "Paste a public SSH key.",
+    "login": "How you log in",
+    "login_ssh": "SSH key",
+    "login_password": "Password",
+    "password_notice": "We create a password for you.",
+    "more": "Do you want to request any of this? It is included in the membership.",
+    "vm_help": "Your own computer that you log in to.",
+    "vm_step": "The username is what you log in as. You choose an SSH key or a password to log in. The operating system is what the VM runs.",
+    "mailcow_help": "Send and receive email.",
+    "idp_help": "Login for Zipline, Forgejo, and Vaultwarden.",
+    "distro": "Operating system",
+    "distro_custom": "Which operating system",
+    "distros": {
+      "debian13": "Debian 13",
+      "custom": "Other"
+    },
+    "idp": "IdP account",
+    "next": "Next",
+    "back": "Back",
+    "submit": "Send",
+    "required": "Required",
+    "email_invalid": "Enter an email address",
+    "phone_invalid": "Enter a phone number",
+    "error": "The application could not be sent. Try again.",
+    "captcha_error": "The check is not finished. Try again.",
+    "success": "We have received your application.",
+    "statutes_before": "Sending the application means you agree to ",
+    "statutes": "the statutes",
+    "faq_caption": "Questions",
+    "faq_title": "Common questions",
+    "faq": {
+      "cost_q": "What does membership cost?",
+      "cost_a": "Membership is 100 SEK per month. The invoice is sent every month and is paid by Swish, bankgiro, or IBAN.",
+      "who_q": "Who can become a member?",
+      "who_a": "Individuals and other non-profits.",
+      "included_q": "What is included?",
+      "included_a": "Your own VM. You can also request email and an account for the services in the same form.",
+      "address_q": "What is the invoice address?",
+      "address_a": "Usually your home address.",
+      "member_q": "If I am already a member, how do I request access to the services?",
+      "member_a": "Email ",
+      "contact_q": "Who do I write to if I have questions?",
+      "contact_a": "Write to "
+    }
+  }
+}

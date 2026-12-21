@@ -1,0 +1,222 @@
+{
+  "nav": {
+    "home": "Hem",
+    "timeline": "Tidslinje",
+    "about": "Stadgar",
+    "join": "Bli medlem",
+    "language": "Byt språk",
+    "theme": "Tema",
+    "theme_dark": "Mörkt",
+    "theme_system": "System",
+    "theme_light": "Ljust"
+  },
+  "footer": {
+    "rights": "Med ensamrätt.",
+    "org": "Org.nr {number}"
+  },
+  "statutes": {
+    "title": "Stadgar",
+    "download": "Ladda ner PDF",
+    "adopted": {
+      "ordinary": "Antagna vid ordinarie årsmötet {date}.",
+      "extraordinary": "Antagna vid extrainsatt årsmötet {date}."
+    }
+  },
+  "hero": {
+    "title": "En förening för IT-entusiaster",
+    "subtitle": "Ideell förening. Medlemskapet kostar 100 kr i månaden och inkluderar en egen virtuell maskin.",
+    "points": {
+      "community": "Gratis gemenskap för privatpersoner och andra ideella föreningar",
+      "infra": "Egen infrastruktur som vi driver och övervakar",
+      "oss": "Öppen källkod och fri mjukvara"
+    },
+    "btn_join": "Bli medlem",
+    "payment": "Fakturan på 100 kr skickas varje månad och betalas med Swish, bankgiro eller IBAN.",
+    "btn_community": "Gå med i gemenskapen",
+    "bridge": "Bryggad",
+    "community": {
+      "discord": "Discord",
+      "fluxer": "Fluxer"
+    },
+    "image_alt": "Servrar som Zyner driver"
+  },
+  "goals": {
+    "caption": "Mål",
+    "title": "Främja intresse för IT",
+    "intro": "Föreningen ska göra det lättare att lära sig IT, att göra det tillsammans och att använda fri mjukvara."
+  },
+  "features": {
+    "f1": {
+      "title": "Kompetens",
+      "subtitle": "Medlemmar ska kunna ta del av varandras kunskap."
+    },
+    "f2": {
+      "title": "Resurser",
+      "subtitle": "Tillgång till en egen virtuell maskin att lära sig på."
+    },
+    "f3": {
+      "title": "Tillsammans",
+      "subtitle": "Medlemmar ska kunna göra saker inom IT tillsammans."
+    },
+    "f4": {
+      "title": "Fri mjukvara",
+      "subtitle": "Öppen källkod och fri mjukvara ska användas och främjas."
+    }
+  },
+  "vm": {
+    "caption": "Virtuell maskin",
+    "title": "En egen virtuell maskin",
+    "threads": { "value": "4", "label": "Trådar" },
+    "memory": { "value": "16 GB", "label": "RAM" },
+    "boot": { "value": "32 GB", "label": "Bootdisk" },
+    "data": { "value": "128 GB", "label": "Datadisk" },
+    "ipv4": { "value": "/32", "label": "Dedikerad IPv4" },
+    "ipv6": { "value": "/56", "label": "IPv6" },
+    "bgp": { "value": "BGP", "label": "Transit" },
+    "intro": "En virtuell maskin är en egen dator som körs hos oss. Du loggar in på den och kör det du vill, till exempel en webbplats, lagring eller en annan tjänst.",
+    "btn_request": "Begär den virtuella maskinen",
+    "request": "Du behöver vara medlem för att begära den virtuella maskinen.",
+    "price": "Medlemskapet kostar 100 kr i månaden.",
+    "use": "Exempel på projekt",
+    "examples": {
+      "immich": "Spara bilder och video.",
+      "nextcloud": "Filer, kalender och kontakter.",
+      "vaultwarden": "Lagra lösenord.",
+      "forgejo": "Lagra Git-repositorier.",
+      "ghost": "Publicera en blogg.",
+      "bookstack": "Skriv dokumentation.",
+      "vikunja": "Håll koll på uppgifter.",
+      "paperless": "Arkivera dokument.",
+      "ntfy": "Skicka aviseringar.",
+      "mealie": "Spara recept.",
+      "miniflux": "Läs RSS-flöden.",
+      "uptimekuma": "Övervaka tjänster."
+    },
+    "show_all": "Visa alla ({count})",
+    "show_less": "Visa färre",
+    "more_examples": "Fler exempel finns på"
+  },
+  "services": {
+    "caption": "Tjänster",
+    "title": "Tjänster för medlemmar",
+    "intro": "Utöver den egna virtuella maskinen ingår de här tjänsterna i medlemskapet.",
+    "btn_request": "Begär kontot",
+    "idp": "Du behöver vara medlem för att begära tjänster.",
+    "price": "Medlemskapet kostar 100 kr i månaden.",
+    "zipline": "Ladda upp filer och dela dem med en länk.",
+    "forgejo": "Lagra och dela Git-repositorier.",
+    "mailcow": "Skicka och ta emot e-post.",
+    "vaultwarden": "Lagra dina lösenord."
+  },
+  "partners": {
+    "caption": "Våra partners",
+    "title": "Tack till våra partners",
+    "intro": "Vi är tacksamma för varje partner som står med här.",
+    "show_all": "Visa alla ({count})",
+    "show_less": "Visa färre"
+  },
+  "team": {
+    "caption": "Vårt team",
+    "title": "Möt Zyner-teamet",
+    "intro": "Här är personerna i Zyners team.",
+    "photo_alt": "Porträtt av {name}, {role}",
+    "photo_alt_name": "Porträtt av {name}"
+  },
+  "timeline": {
+    "caption": "Historia",
+    "title": "Tidslinje",
+    "intro": "Hur föreningen har tagit form sedan den grundades.",
+    "event1": "Vi håller det konstituerande årsmötet, grundar föreningen och antar stadgarna.",
+    "event2": "Vi ansöker om organisationsnummer hos Skatteverket (SKV8400)",
+    "registered": "Föreningen registreras med organisationsnummer 802551-0390.",
+    "event4": "Föreningen skaffar ett telefonnummer",
+    "members": "Vi börjar ta emot medlemmar.",
+    "statutes_extraordinary": "Stadgarna antas vid ett extrainsatt årsmöte.",
+    "statutes_annual": "Stadgarna antas vid årsmötet.",
+    "ripe": "Vi får egna IP-adresser från Resilans.",
+    "asn": "Vi får ett eget ASN, AS199656.",
+    "announced": "Vi annonserar för första gången med vårt ASN.",
+    "glitched": "Vi driver Glitcheds officiella Minecraft-server under eventet, tillsammans med Onlineföreningen SGC.",
+    "website": "Vi publicerar den nya webbplatsen.",
+    "seat": "Säte: {town}",
+    "year": "Verksamhetsår {year}"
+  },
+  "join": {
+    "title": "Bli medlem",
+    "invoice": "Fakturan skickas varje månad och betalas med Swish, bankgiro eller IBAN.",
+    "form_caption": "Ansökan",
+    "form_title": "Dina uppgifter",
+    "email": "E-post",
+    "email_placeholder": "Din e-post",
+    "name": "Namn",
+    "name_placeholder": "Förnamn och efternamn",
+    "phone": "Telefonnummer",
+    "phone_se": "Sverige",
+    "phone_no": "Norge",
+    "phone_fi": "Finland",
+    "phone_dk": "Danmark",
+    "phone_us": "USA",
+    "address": "Fakturaadress",
+    "address_placeholder": "Vanligtvis din hemadress",
+    "postal": "Postnummer",
+    "city": "Ort",
+    "country": "Land",
+    "details": "Uppgifter",
+    "vm": "VM",
+    "vm_include": "Jag vill ha en VM",
+    "services": "Tjänster",
+    "review": "Granska",
+    "review_step": "Kontrollera att uppgifterna stämmer innan du skickar ansökan.",
+    "yes": "Ja",
+    "no": "Nej",
+    "username": "Användarnamn",
+    "username_hint": "Små bokstäver, siffror och bindestreck.",
+    "username_invalid": "Använd små bokstäver, siffror och bindestreck.",
+    "ssh": "Publik SSH-nyckel",
+    "ssh_hint": "Den publika nyckeln, till exempel ssh-ed25519 AAAA…. Inte den privata.",
+    "ssh_invalid": "Klistra in en publik SSH-nyckel.",
+    "login": "Hur du loggar in",
+    "login_ssh": "SSH-nyckel",
+    "login_password": "Lösenord",
+    "password_notice": "Vi skapar ett lösenord åt dig.",
+    "more": "Vill du begära något av det här? Det ingår i medlemskapet.",
+    "vm_help": "En egen dator som du loggar in på.",
+    "vm_step": "Användarnamnet är det du loggar in som. Du väljer SSH-nyckel eller lösenord för att logga in. Operativsystemet är det som VM:en kör.",
+    "mailcow_help": "Skicka och ta emot e-post.",
+    "idp_help": "Inloggning till Zipline, Forgejo och Vaultwarden.",
+    "distro": "Operativsystem",
+    "distro_custom": "Vilket operativsystem",
+    "distros": {
+      "debian13": "Debian 13",
+      "custom": "Annan"
+    },
+    "idp": "IdP-konto",
+    "next": "Nästa",
+    "back": "Tillbaka",
+    "submit": "Skicka",
+    "required": "Obligatoriskt",
+    "email_invalid": "Ange en e-postadress",
+    "phone_invalid": "Ange ett telefonnummer",
+    "error": "Ansökan kunde inte skickas. Försök igen.",
+    "captcha_error": "Kontrollen är inte klar. Försök igen.",
+    "success": "Vi har tagit emot din ansökan.",
+    "statutes_before": "När du skickar ansökan godkänner du ",
+    "statutes": "stadgarna",
+    "faq_caption": "Frågor",
+    "faq_title": "Vanliga frågor",
+    "faq": {
+      "cost_q": "Vad kostar medlemskapet?",
+      "cost_a": "Medlemskapet kostar 100 kr i månaden. Fakturan skickas varje månad och betalas med Swish, bankgiro eller IBAN.",
+      "who_q": "Vem kan bli medlem?",
+      "who_a": "Privatpersoner och andra ideella föreningar.",
+      "included_q": "Vad ingår?",
+      "included_a": "En egen VM. Du kan också begära e-post och konto till tjänsterna i samma formulär.",
+      "address_q": "Vad är fakturaadressen?",
+      "address_a": "Vanligtvis din hemadress.",
+      "member_q": "Om jag redan är medlem, hur begär jag åtkomst till tjänster?",
+      "member_a": "Du mejlar ",
+      "contact_q": "Vem skriver jag till om jag har frågor?",
+      "contact_a": "Skriv till "
+    }
+  }
+}

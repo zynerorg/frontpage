@@ -10,7 +10,7 @@ pnpm install
 pnpm dev
 ```
 
-The dev server listens on port 3000. `pnpm build` writes the static site to `web/dist`.
+The dev server listens on port 3000. `pnpm build` writes the static site to `web/.output/public`.
 
 ## api
 
