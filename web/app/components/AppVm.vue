@@ -1,17 +1,13 @@
 <template>
   <section class="mx-auto w-full max-w-(--ui-container) px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
     <div class="grid gap-10 md:grid-cols-3 md:items-start">
-      <div>
-        <p class="text-xs font-medium tracking-wide text-muted uppercase">
-          {{ t("vm.caption") }}
-        </p>
-        <h2 class="mt-2 text-3xl font-bold tracking-tight text-pretty text-highlighted">
-          {{ t("vm.title") }}
-        </h2>
-        <p class="mt-4 max-w-sm text-pretty text-muted">
-          {{ t("vm.intro") }}
-        </p>
-      </div>
+      <UPageHeader
+        class="border-0 py-0"
+        :as="{ title: 'h2' }"
+        :description="t('vm.intro')"
+        :headline="t('vm.caption')"
+        :title="t('vm.title')"
+      />
 
       <div class="md:col-span-2">
         <dl class="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4">
@@ -42,18 +38,18 @@
           {{ t("vm.use") }}
         </h3>
 
-        <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <li
+        <UPageGrid as="ul" class="mt-6">
+          <UPageFeature
             v-for="(project, index) in examples"
             :key="project.key"
+            as="li"
             :class="exampleClass(index)"
+            :description="t(`vm.examples.${project.key}`)"
+            target="_blank"
+            :title="project.name"
+            :to="project.href"
           >
-            <a
-              class="group flex items-center gap-3 text-highlighted"
-              :href="project.href"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
+            <template #leading>
               <img
                 alt=""
                 class="size-10 shrink-0"
@@ -61,26 +57,17 @@
                 width="40"
                 :src="project.icon"
               >
-              <span class="flex flex-col">
-                <span class="font-semibold group-hover:underline group-focus-visible:underline">
-                  {{ project.name }}
-                </span>
-                <span class="text-sm text-muted">
-                  {{ t(`vm.examples.${project.key}`) }}
-                </span>
-              </span>
-            </a>
-          </li>
-        </ul>
+            </template>
+          </UPageFeature>
+        </UPageGrid>
 
         <p v-if="expanded" class="mt-4 text-sm text-muted">
           {{ t("vm.more_examples") }}
-          <a
+          <ULink
             class="text-primary"
-            href="https://selfh.st/apps/"
-            rel="noopener noreferrer"
             target="_blank"
-          >selfh.st</a>.
+            to="https://selfh.st/apps/"
+          >selfh.st</ULink>.
         </p>
 
         <UButton
@@ -151,7 +138,7 @@ function exampleClass(index: number) {
   }
 
   if (index < 6) {
-    return "hidden sm:block"
+    return "hidden sm:flex"
   }
 
   return "hidden"

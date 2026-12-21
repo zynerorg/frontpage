@@ -4,19 +4,15 @@
     class="mx-auto w-full max-w-(--ui-container) px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
   >
     <div class="grid gap-10 md:grid-cols-3 md:items-start">
-      <div>
-        <p class="text-xs font-medium tracking-wide text-muted uppercase">
-          {{ t("team.caption") }}
-        </p>
-        <h2 class="mt-2 text-3xl font-bold tracking-tight text-pretty text-highlighted">
-          {{ t("team.title") }}
-        </h2>
-        <p class="mt-4 max-w-sm text-pretty text-muted">
-          {{ t("team.intro") }}
-        </p>
-      </div>
+      <UPageHeader
+        class="border-0 py-0"
+        :as="{ title: 'h2' }"
+        :description="t('team.intro')"
+        :headline="t('team.caption')"
+        :title="t('team.title')"
+      />
 
-      <ul class="grid gap-6 sm:grid-cols-2 md:col-span-2 md:grid-cols-3">
+      <UPageGrid as="ul" class="md:col-span-2">
         <li
           v-for="member in members"
           :key="member.id"
@@ -24,13 +20,11 @@
           itemscope
           itemtype="https://schema.org/Person"
         >
-          <img
+          <UAvatar
             :alt="member.avatar ? photoAlt(member) : ''"
-            class="size-16 shrink-0 rounded-full object-cover"
-            height="64"
-            width="64"
+            class="size-16"
             :src="avatarSrc(member.avatar)"
-          >
+          />
 
           <div>
             <p class="font-semibold text-highlighted" itemprop="name">
@@ -77,7 +71,7 @@
             </div>
           </div>
         </li>
-      </ul>
+      </UPageGrid>
     </div>
   </section>
 </template>

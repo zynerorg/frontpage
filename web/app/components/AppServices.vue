@@ -1,27 +1,25 @@
 <template>
   <section class="mx-auto w-full max-w-(--ui-container) px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
     <div class="grid gap-10 md:grid-cols-3 md:items-start">
-      <div>
-        <p class="text-xs font-medium tracking-wide text-muted uppercase">
-          {{ t("services.caption") }}
-        </p>
-        <h2 class="mt-2 text-3xl font-bold tracking-tight text-pretty text-highlighted">
-          {{ t("services.title") }}
-        </h2>
-        <p class="mt-4 max-w-sm text-pretty text-muted">
-          {{ t("services.intro") }}
-        </p>
-      </div>
+      <UPageHeader
+        class="border-0 py-0"
+        :as="{ title: 'h2' }"
+        :description="t('services.intro')"
+        :headline="t('services.caption')"
+        :title="t('services.title')"
+      />
 
       <div class="md:col-span-2">
         <ul class="grid gap-6 sm:grid-cols-2">
-          <li v-for="service in services" :key="service.name">
-            <a
-              class="group flex gap-4 text-highlighted"
-              :href="service.href"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
+          <UPageFeature
+            v-for="service in services"
+            :key="service.name"
+            as="li"
+            target="_blank"
+            :title="service.name"
+            :to="service.href"
+          >
+            <template #leading>
               <img
                 alt=""
                 class="size-10 shrink-0"
@@ -29,19 +27,13 @@
                 width="40"
                 :src="service.icon"
               >
-              <span class="flex flex-col">
-                <span class="font-semibold group-hover:underline group-focus-visible:underline">
-                  {{ service.name }}
-                </span>
-                <span>
-                  {{ t(service.text) }}
-                </span>
-                <span class="text-muted">
-                  {{ service.host }}
-                </span>
-              </span>
-            </a>
-          </li>
+            </template>
+
+            <template #description>
+              <span class="block text-default">{{ t(service.text) }}</span>
+              <span class="block">{{ service.host }}</span>
+            </template>
+          </UPageFeature>
         </ul>
 
         <UButton
