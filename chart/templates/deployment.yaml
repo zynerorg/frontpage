@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "frontpage.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "frontpage.labels" . | nindent 4 }}
+    app.kubernetes.io/component: web
+spec:
+  replicas: {{ .Values.web.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "frontpage.fullname" . }}
+  template:
+    metadata:
+      labels:
+        {{- include "frontpage.labels" . | nindent 8 }}
+        app.kubernetes.io/component: web
+        app: {{ include "frontpage.fullname" . }}
+      annotations:
+        checksum/config: {{ .Values.web.config | toJson | sha256sum }}
+    spec:
+      {{- include "frontpage.imagePullSecrets" . | nindent 6 }}
+      {{- include "frontpage.topologySpread" (dict "Values" .Values "app" (include "frontpage.fullname" .)) | nindent 6 }}
+      containers:
+        - name: web
+          image: "{{ .Values.web.image.repository }}:{{ .Values.web.image.tag }}"
+          imagePullPolicy: {{ .Values.web.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+          securityContext:
+            {{- toYaml .Values.web.securityContext | nindent 12 }}
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                  - /bin/sh
+                  - -c
+                  - /bin/sleep 6; /usr/sbin/nginx -c /etc/nginx/nginx.conf -s quit; while pgrep nginx; do sleep 1; done
+          resources:
+            {{- toYaml .Values.web.resources | nindent 12 }}
+          volumeMounts:
+            - name: cache
+              mountPath: /var/cache/nginx
+            - name: run
+              mountPath: /var/run
+            - name: config
+              mountPath: /app/config.json
+              subPath: config.json
+              readOnly: true
+      volumes:
+        - name: cache
+          emptyDir: {}
+        - name: run
+          emptyDir: {}
+        - name: config
+          configMap:
+            name: {{ include "frontpage.configMap" . }}

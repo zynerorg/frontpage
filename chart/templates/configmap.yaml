@@ -1,0 +1,16 @@
+{{- if not .Values.web.existingConfigMap }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "frontpage.configMap" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "frontpage.labels" . | nindent 4 }}
+data:
+  config.json: |
+    {{- if kindIs "string" .Values.web.config }}
+    {{- .Values.web.config | nindent 4 }}
+    {{- else }}
+    {{- .Values.web.config | toJson | nindent 4 }}
+    {{- end }}
+{{- end }}

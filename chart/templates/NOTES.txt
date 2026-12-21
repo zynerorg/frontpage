@@ -1,0 +1,14 @@
+The site listens on service {{ include "frontpage.fullname" . }}.
+{{- if .Values.api.enabled }}
+The membership API listens on service {{ include "frontpage.api.fullname" . }}.
+{{- if not .Values.api.existingSecret }}
+Set api.existingSecret to a Secret with the SMTP and captcha variables before the API can send mail.
+{{- end }}
+{{- end }}
+{{- if and .Values.ingress.enabled .Values.ingress.hosts }}
+{{- range .Values.ingress.hosts }}
+  http://{{ . }}
+{{- end }}
+{{- else }}
+Set ingress.enabled and ingress.hosts to publish the site.
+{{- end }}

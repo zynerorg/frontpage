@@ -1,0 +1,55 @@
+{{- if .Values.api.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "frontpage.api.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "frontpage.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+spec:
+  replicas: {{ .Values.api.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "frontpage.api.fullname" . }}
+  template:
+    metadata:
+      labels:
+        {{- include "frontpage.labels" . | nindent 8 }}
+        app.kubernetes.io/component: api
+        app: {{ include "frontpage.api.fullname" . }}
+    spec:
+      {{- include "frontpage.imagePullSecrets" . | nindent 6 }}
+      {{- include "frontpage.topologySpread" (dict "Values" .Values "app" (include "frontpage.api.fullname" .)) | nindent 6 }}
+      containers:
+        - name: api
+          image: "{{ .Values.api.image.repository }}:{{ .Values.api.image.tag }}"
+          imagePullPolicy: {{ .Values.api.image.pullPolicy }}
+          {{- with .Values.api.existingSecret }}
+          envFrom:
+            - secretRef:
+                name: {{ . }}
+          {{- end }}
+          ports:
+            - name: http
+              containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+          securityContext:
+            {{- toYaml .Values.api.securityContext | nindent 12 }}
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                  - /bin/sh
+                  - -c
+                  - /bin/sleep 6
+          resources:
+            {{- toYaml .Values.api.resources | nindent 12 }}
+{{- end }}

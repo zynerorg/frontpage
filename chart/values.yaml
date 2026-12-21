@@ -1,0 +1,79 @@
+nameOverride: ""
+fullnameOverride: ""
+
+imagePullSecrets: []
+
+web:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/zynerorg/frontpage
+    tag: latest
+    pullPolicy: IfNotPresent
+  # Public site config (partners, teams, roles, users). An object is
+  # rendered as JSON. A string is mounted as written.
+  config: {}
+  existingConfigMap: ""
+  service:
+    port: 80
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+    seccompProfile:
+      type: RuntimeDefault
+  resources:
+    requests:
+      memory: 64Mi
+      cpu: 100m
+    limits:
+      memory: 128Mi
+      cpu: 500m
+
+api:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: ghcr.io/zynerorg/frontpage-api
+    tag: latest
+    pullPolicy: IfNotPresent
+  # Name of a Secret with PORT, CAPTCHA_SECRET, SMTP_HOST, SMTP_PORT,
+  # SMTP_USER, SMTP_PASSWORD, and SMTP_FROM. Leave empty to set none.
+  existingSecret: ""
+  service:
+    port: 80
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    seccompProfile:
+      type: RuntimeDefault
+  resources:
+    requests:
+      memory: 64Mi
+      cpu: 50m
+    limits:
+      memory: 256Mi
+      cpu: 200m
+
+ingress:
+  enabled: false
+  className: ""
+  hosts: []
+  apiPath: /api
+  sitePath: /
+
+podDisruptionBudget:
+  maxUnavailable: 1
+
+topologySpread:
+  maxSkew: 1
+  topologyKey: kubernetes.io/hostname
+  whenUnsatisfiable: ScheduleAnyway
