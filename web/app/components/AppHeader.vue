@@ -31,13 +31,33 @@
           size="sm"
           to="/join"
         />
-        <ULocaleSelect
+        <USelectMenu
           v-model="locale"
           class="w-auto!"
           color="neutral"
-          :locales="uiLocales"
+          :items="uiLocales"
+          label-key="name"
+          :search-input="false"
           size="sm"
-        />
+          value-key="code"
+          :ui="{ item: 'items-center' }"
+        >
+          <template #leading>
+            <img
+              alt=""
+              class="block h-3 w-4"
+              :src="flagSrc(locale)"
+            >
+          </template>
+
+          <template #item-leading="{ item }">
+            <img
+              alt=""
+              class="block h-3 w-4"
+              :src="flagSrc(item.code)"
+            >
+          </template>
+        </USelectMenu>
         <UColorModeSelect
           class="w-auto!"
           color="neutral"
@@ -62,6 +82,11 @@ import { en, sv } from "@nuxt/ui/locale"
 
 const { locale, t } = useSiteI18n()
 const uiLocales = [en, sv]
+
+function flagSrc(code: string) {
+  const country = code === "en" ? "us" : "se"
+  return `https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.9.0/flags/4x3/${country}.svg`
+}
 
 const items = computed(() => [
   { label: t("nav.home"), icon: "i-mdi-home", to: "/", exact: true },
