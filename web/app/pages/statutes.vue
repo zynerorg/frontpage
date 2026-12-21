@@ -8,16 +8,16 @@
         <UButton
           icon="i-mdi-file-pdf-box"
           :label="t('statutes.download')"
-          :loading="exporting"
+          :loading="downloading"
           size="sm"
           variant="soft"
-          @click="exportPdf"
+          @click="downloadPdf"
         />
       </template>
     </UPageHeader>
 
-    <article class="statutes mt-10" lang="sv">
-      <MDC :value="body" />
+    <article ref="article" class="statutes mt-10" lang="sv">
+      <MDCRenderer v-if="document?.body" :body="document.body" />
     </article>
   </section>
 </template>
@@ -28,11 +28,27 @@ import { splitFrontmatter } from "~/stadgar/frontmatter"
 import { downloadStatutesPdf } from "~/stadgar/pdf"
 
 const { t } = useSiteI18n()
-const exporting = ref(false)
+const article = useTemplateRef("article")
+const downloading = ref(false)
 const { frontmatter, body: markdown } = splitFrontmatter(source)
 const adopted = frontmatter.adopted
 const meeting = frontmatter.meeting
-const body = markdown.replace(/^(#{1,5}) /gm, "#$1 ")
+const statutesMarkdown = markdown.replace(/^(#{1,5}) /gm, "#$1 ")
+
+const { data: document } = await useAsyncData("statutes-document", async () => {
+  if (import.meta.client) {
+    return null
+  }
+
+  const { parseMarkdown } = await import("@nuxtjs/mdc/runtime")
+  return parseMarkdown(statutesMarkdown, {
+    highlight: false,
+    toc: false,
+    contentHeading: false,
+  })
+}, {
+  getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
+})
 
 const adoption = computed(() => {
   if (!adopted) {
@@ -52,14 +68,23 @@ const adoption = computed(() => {
   }
 })
 
-async function exportPdf() {
-  exporting.value = true
-
-  try {
-    await downloadStatutesPdf(source, t("statutes.title"), adoption.value)
+async function downloadPdf() {
+  const html = article.value?.innerHTML
+  if (!html || downloading.value) {
+    return
   }
-  finally {
-    exporting.value = false
+
+  downloading.value = true
+  try {
+    const org = t("footer.org", { number: "802551-0390" })
+    await downloadStatutesPdf({
+      html,
+      title: t("statutes.title"),
+      adoption: adoption.value,
+      footer: adoption.value ? `${org} · ${adoption.value}` : org,
+    })
+  } finally {
+    downloading.value = false
   }
 }
 </script>

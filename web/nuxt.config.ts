@@ -13,6 +13,23 @@ export default defineNuxtConfig({
       allowedHosts: ["proxy.revilo0509.net"],
     },
   },
+  hooks: {
+    "build:manifest": (manifest) => {
+      const heavy = new Set(
+        Object.keys(manifest).filter(key =>
+          key.includes("pdfmake") || key.includes("html-to-pdfmake") || key.includes("shiki"),
+        ),
+      )
+
+      for (const item of Object.values(manifest)) {
+        if (!item.dynamicImports?.length) {
+          continue
+        }
+
+        item.dynamicImports = item.dynamicImports.filter(id => !heavy.has(id))
+      }
+    },
+  },
   vue: {
     compilerOptions: {
       isCustomElement: tag => tag === "altcha-widget",

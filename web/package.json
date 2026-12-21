@@ -18,7 +18,7 @@
     "@nuxt/ui": "^4.13.3",
     "@nuxtjs/mdc": "^0.23.7",
     "altcha": "^3.9.1",
-    "marked": "^18.4.2",
+    "html-to-pdfmake": "^3.0.0",
     "nuxt": "^4.7.1",
     "pdfmake": "^0.3.16",
     "tailwindcss": "^4.3.5",
