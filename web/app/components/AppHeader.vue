@@ -25,7 +25,7 @@
     <template #right>
       <div class="flex items-center gap-2">
         <UButton
-          class="hidden lg:inline-flex"
+          class="shrink-0"
           icon="i-mdi-account-plus"
           :label="t('nav.join')"
           size="sm"
