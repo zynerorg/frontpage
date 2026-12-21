@@ -35,12 +35,12 @@
         </ul>
 
         <UButton
-          v-if="hiddenCount"
+          v-if="showToggle"
           class="mt-4 px-0"
           color="primary"
           variant="link"
-          :label="expanded ? t('partners.show_less') : t('partners.show_all', { count: hiddenCount })"
-          @click="expanded = !expanded"
+          :label="expanded && hasPopular ? t('partners.show_less') : t('partners.show_all', { count: hiddenCount })"
+          @click="hasPopular && (expanded = !expanded)"
         />
       </div>
     </div>
@@ -48,24 +48,24 @@
 </template>
 
 <script setup lang="ts">
-const popularIds = ["31173", "fluxerhost", "cachyos", "pelican", "fluxerapp"]
-
 const { t } = useSiteI18n()
 const { config } = useWebConfig()
 const expanded = ref(false)
 const partners = computed(() => config.value.partners)
+const hasPopular = computed(() => partners.value.some(partner => partner.popular))
 const visiblePartners = computed(() => {
-  if (expanded.value) {
+  if (!hasPopular.value || expanded.value) {
     return partners.value
   }
 
-  const popular = new Set(popularIds)
-
-  return partners.value.filter(partner => popular.has(partner.id))
+  return partners.value.filter(partner => partner.popular)
 })
 const hiddenCount = computed(() => {
-  const popular = new Set(popularIds)
+  if (!hasPopular.value) {
+    return partners.value.length
+  }
 
-  return partners.value.filter(partner => !popular.has(partner.id)).length
+  return partners.value.filter(partner => !partner.popular).length
 })
+const showToggle = computed(() => hasPopular.value ? hiddenCount.value > 0 : partners.value.length > 0)
 </script>

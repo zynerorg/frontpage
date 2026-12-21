@@ -3,6 +3,7 @@ export type Partner = {
   title: string
   icon?: string
   link?: string | null
+  popular?: boolean
 }
 
 export type Role = {
