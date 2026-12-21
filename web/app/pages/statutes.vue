@@ -24,15 +24,13 @@
 
 <script setup lang="ts">
 import source from "~/content/stadgar.md?raw"
-import { splitFrontmatter } from "~/stadgar/frontmatter"
+import { splitFrontmatter, statutesAdoption } from "~/stadgar/frontmatter"
 import { downloadStatutesPdf } from "~/stadgar/pdf"
 
 const { t } = useSiteI18n()
 const article = useTemplateRef("article")
 const downloading = ref(false)
 const { frontmatter, body: markdown } = splitFrontmatter(source)
-const adopted = frontmatter.adopted
-const meeting = frontmatter.meeting
 const statutesMarkdown = markdown.replace(/^(#{1,5}) /gm, "#$1 ")
 
 const { data: document } = await useAsyncData("statutes-document", async () => {
@@ -50,23 +48,7 @@ const { data: document } = await useAsyncData("statutes-document", async () => {
   getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
 })
 
-const adoption = computed(() => {
-  if (!adopted) {
-    return ""
-  }
-
-  switch (meeting) {
-    case "ordinary": {
-      return t("statutes.adopted.ordinary", { date: adopted })
-    }
-    case "extraordinary": {
-      return t("statutes.adopted.extraordinary", { date: adopted })
-    }
-    default: {
-      return ""
-    }
-  }
-})
+const adoption = computed(() => statutesAdoption(t, frontmatter))
 
 async function downloadPdf() {
   const html = article.value?.innerHTML

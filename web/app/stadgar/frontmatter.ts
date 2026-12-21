@@ -50,3 +50,24 @@ export function splitFrontmatter(markdown: string): {
     body: markdown.slice(match[0].length),
   }
 }
+
+export function statutesAdoption(
+  t: (key: string, params?: Record<string, string | number>) => string,
+  frontmatter: StatutesFrontmatter,
+) {
+  if (!frontmatter.adopted) {
+    return ""
+  }
+
+  switch (frontmatter.meeting) {
+    case "ordinary": {
+      return t("statutes.adopted.ordinary", { date: frontmatter.adopted })
+    }
+    case "extraordinary": {
+      return t("statutes.adopted.extraordinary", { date: frontmatter.adopted })
+    }
+    default: {
+      return ""
+    }
+  }
+}
