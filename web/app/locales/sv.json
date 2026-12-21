@@ -19,11 +19,10 @@
     "download": "Ladda ner PDF",
     "propose": "Föreslå ändring",
     "propose_title": "Föreslå ändring",
-    "propose_help": "Ändra Markdown och kopiera den till en pull request för web/app/content/stadgar.md.",
+    "propose_help": "Ändra texten och kopiera Markdown till en pull request för web/app/content/stadgar.md.",
     "copy": "Kopiera Markdown",
     "copied": "Kopierad",
     "reset": "Återställ publicerad text",
-    "preview": "Förhandsvisning",
     "adopted": {
       "ordinary": "Antagna vid ordinarie årsmötet {date}.",
       "extraordinary": "Antagna vid extrainsatt årsmötet {date}."
