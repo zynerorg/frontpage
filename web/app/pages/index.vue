@@ -1,8 +1,16 @@
+<script setup lang="ts">
+definePageMeta({
+  contained: false,
+})
+</script>
+
 <template>
   <AppHero />
-  <AppGoals />
-  <AppVm />
-  <AppServices />
-  <AppPartners />
-  <AppTeam />
+  <UContainer>
+    <AppGoals />
+    <AppVm />
+    <AppServices />
+    <AppPartners />
+    <AppTeam />
+  </UContainer>
 </template>

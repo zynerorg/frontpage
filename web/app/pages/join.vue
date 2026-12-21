@@ -1,5 +1,5 @@
 <template>
-  <section class="mx-auto w-full max-w-(--ui-container) px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+  <section>
     <div class="mx-auto flex w-full max-w-6xl flex-col items-center gap-10 lg:flex-row lg:items-start lg:justify-center lg:gap-16">
       <div class="w-full max-w-xl lg:shrink-0">
         <UPageHeader

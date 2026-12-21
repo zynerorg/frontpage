@@ -13,12 +13,8 @@ useHead({
 
 <template>
   <UApp :locale="uiLocale">
-    <div class="flex min-h-dvh flex-col">
-      <AppHeader />
-      <UMain class="min-h-0! flex-1">
-        <NuxtPage />
-      </UMain>
-      <AppFooter />
-    </div>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
   </UApp>
 </template>

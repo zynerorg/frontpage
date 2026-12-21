@@ -1,7 +1,7 @@
 <template>
   <UFooter
     class="border-t border-default"
-    :ui="{ center: 'hidden', left: 'gap-x-3' }"
+    :ui="{ center: 'hidden', container: 'max-w-none', left: 'gap-x-3' }"
   >
     <template #left>
       <NuxtLink class="shrink-0" to="/">
