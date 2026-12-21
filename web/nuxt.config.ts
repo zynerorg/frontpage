@@ -33,6 +33,12 @@ export default defineNuxtConfig({
   },
   ui: {
     fonts: false,
+    mdc: true,
+  },
+  mdc: {
+    headings: {
+      anchorLinks: false,
+    },
   },
   icon: {
     fallbackToApi: false,
@@ -54,6 +60,7 @@ export default defineNuxtConfig({
         "mdi:email",
         "mdi:file-code",
         "mdi:file-document",
+        "mdi:file-pdf-box",
         "mdi:file-send-outline",
         "mdi:flag",
         "mdi:format-list-text",

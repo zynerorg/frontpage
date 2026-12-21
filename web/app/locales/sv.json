@@ -14,6 +14,14 @@
     "rights": "Med ensamrätt.",
     "org": "Org.nr {number}"
   },
+  "statutes": {
+    "title": "Stadgar",
+    "download": "Ladda ner PDF",
+    "adopted": {
+      "ordinary": "Antagna vid ordinarie årsmötet {date}.",
+      "extraordinary": "Antagna vid extrainsatt årsmötet {date}."
+    }
+  },
   "hero": {
     "title": "En förening för IT-entusiaster",
     "subtitle": "Ideell förening. Medlemskapet kostar 100 kr i månaden och inkluderar en egen virtuell maskin.",

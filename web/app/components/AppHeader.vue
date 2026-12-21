@@ -66,13 +66,7 @@ const uiLocales = [en, sv]
 const items = computed(() => [
   { label: t("nav.home"), icon: "i-mdi-home", to: "/", exact: true },
   { label: t("nav.timeline"), icon: "i-mdi-format-list-text", to: "/timeline", exact: true },
-  {
-    label: t("nav.about"),
-    icon: "i-mdi-file-document",
-    to: "https://go.zyner.org/stadgar",
-    target: "_blank",
-    rel: "noopener noreferrer",
-  },
+  { label: t("nav.about"), icon: "i-mdi-file-document", to: "/statutes", exact: true },
 ])
 
 const menuItems = computed(() => [

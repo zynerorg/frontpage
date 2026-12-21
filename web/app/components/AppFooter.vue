@@ -19,12 +19,7 @@
         <p class="text-muted">
           {{ t("footer.org", { number: "802551-0390" }) }}
           ·
-          <a
-            class="text-muted hover:text-default"
-            href="https://go.zyner.org/stadgar"
-            rel="noopener noreferrer"
-            target="_blank"
-          >{{ t("nav.about") }}</a>
+          <NuxtLink class="text-muted hover:text-default" to="/statutes">{{ t("nav.about") }}</NuxtLink>
         </p>
       </div>
     </template>

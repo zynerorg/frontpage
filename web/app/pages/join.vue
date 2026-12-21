@@ -290,9 +290,7 @@
           <p class="mt-6 text-sm text-pretty text-muted">
             {{ t("join.statutes_before") }}<ULink
               class="text-primary underline"
-              rel="noopener noreferrer"
-              target="_blank"
-              to="https://go.zyner.org/stadgar"
+              to="/statutes"
             >{{ t("join.statutes") }}</ULink>.
           </p>
 

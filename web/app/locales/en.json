@@ -14,6 +14,14 @@
     "rights": "All rights reserved.",
     "org": "Org. no. {number}"
   },
+  "statutes": {
+    "title": "Statutes",
+    "download": "Download PDF",
+    "adopted": {
+      "ordinary": "Adopted at the ordinary annual meeting on {date}.",
+      "extraordinary": "Adopted at the extraordinary annual meeting on {date}."
+    }
+  },
   "hero": {
     "title": "An association for IT enthusiasts",
     "subtitle": "A non-profit association. Membership is 100 SEK per month and includes your own virtual machine.",
