@@ -12,65 +12,68 @@
         :title="t('team.title')"
       />
 
-      <UPageGrid as="ul" class="md:col-span-2">
-        <li
+      <UPageGrid as="ul" class="gap-3 sm:grid-cols-1 md:col-span-2 lg:grid-cols-2 2xl:grid-cols-3">
+        <UPageCard
           v-for="member in members"
           :key="member.id"
-          class="flex items-start gap-3"
+          as="li"
           itemscope
           itemtype="https://schema.org/Person"
+          variant="soft"
+          :ui="{ container: 'flex flex-col p-3 sm:p-3 lg:flex' }"
         >
-          <UAvatar
-            :alt="member.avatar ? photoAlt(member) : ''"
-            class="size-16"
-            :src="avatarSrc(member.avatar)"
-          />
+          <div class="@container">
+            <div class="flex flex-col gap-3 @min-[22rem]:flex-row @min-[22rem]:items-center">
+              <div class="flex min-w-0 items-center gap-3">
+                <UAvatar
+                  :alt="member.avatar ? photoAlt(member) : ''"
+                  class="size-10 shrink-0 rounded-lg"
+                  :src="avatarSrc(member.avatar)"
+                />
 
-          <div>
-            <p class="font-semibold text-highlighted" itemprop="name">
-              {{ member.name }}
-            </p>
-            <p class="text-sm text-muted">
-              @{{ member.id }}
-            </p>
-            <p
-              v-if="primaryRole(member)"
-              class="text-sm text-muted"
-              itemprop="jobTitle"
-            >
-              {{ primaryRole(member) }}
-            </p>
+                <div class="min-w-0">
+                  <p class="truncate font-semibold text-highlighted" itemprop="name">
+                    {{ member.name }}
+                  </p>
+                  <p class="truncate text-sm text-muted">
+                    @{{ member.id }}
+                    <span v-if="primaryRole(member)" itemprop="jobTitle">
+                      · {{ primaryRole(member) }}
+                    </span>
+                  </p>
+                </div>
+              </div>
 
-            <meta
-              v-if="member.avatar"
-              :content="member.avatar"
-              itemprop="image"
-            >
-            <meta
-              v-for="link in profileLinks(member)"
-              :key="link"
-              :content="link"
-              itemprop="sameAs"
-            >
-
-            <div v-if="member.links?.length" class="mt-1 flex gap-1">
-              <UButton
-                v-for="(link, index) in member.links.slice(0, 3)"
-                :key="index"
-                :aria-label="`${member.name}, ${link.type}`"
-                color="neutral"
-                :icon="linkIcon(link.type)"
-                rel="noopener noreferrer"
-                size="xs"
-                square
-                target="_blank"
-                :title="link.type"
-                :to="link.link"
-                variant="ghost"
-              />
+              <div v-if="member.links?.length" class="flex flex-wrap gap-2 @min-[22rem]:ms-auto">
+                <UButton
+                  v-for="(link, index) in member.links.slice(0, 3)"
+                  :key="index"
+                  :aria-label="`${member.name}, ${link.type}`"
+                  color="neutral"
+                  :icon="linkIcon(link.type)"
+                  rel="noopener noreferrer"
+                  size="sm"
+                  target="_blank"
+                  :title="link.type"
+                  :to="link.link"
+                  variant="subtle"
+                />
+              </div>
             </div>
           </div>
-        </li>
+
+          <meta
+            v-if="member.avatar"
+            :content="member.avatar"
+            itemprop="image"
+          >
+          <meta
+            v-for="link in profileLinks(member)"
+            :key="link"
+            :content="link"
+            itemprop="sameAs"
+          >
+        </UPageCard>
       </UPageGrid>
     </div>
   </section>
