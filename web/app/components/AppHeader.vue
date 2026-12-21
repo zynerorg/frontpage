@@ -51,12 +51,11 @@
           </template>
 
           <template #item-leading="{ item }">
-            <img
+            <UIcon
               v-if="item.flag"
-              alt=""
-              class="block h-3 w-4"
-              :src="flagSrc(item.flag)"
-            >
+              class="block h-3 w-4 shrink-0"
+              :name="flagIcon(item.flag)"
+            />
             <UIcon
               v-else-if="item.icon"
               class="size-5 shrink-0"
@@ -84,11 +83,6 @@ import { en, sv } from "@nuxt/ui/locale"
 const { locale, t } = useSiteI18n()
 const colorMode = useColorMode()
 const uiLocales = [en, sv]
-
-function flagSrc(code: string) {
-  const country = code === "en" ? "us" : "se"
-  return `https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.9.0/flags/4x3/${country}.svg`
-}
 
 const themes = [
   { label: "nav.theme_system", icon: "i-mdi-monitor", value: "system" },

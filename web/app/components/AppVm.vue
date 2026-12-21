@@ -55,13 +55,7 @@
             variant="soft"
           >
             <template #leading>
-              <img
-                alt=""
-                class="size-10 shrink-0"
-                height="40"
-                width="40"
-                :src="project.icon"
-              >
+              <UIcon class="size-10 shrink-0" :name="project.icon" />
             </template>
           </UPageCard>
         </ul>
@@ -104,18 +98,18 @@ const specs = computed(() => [
 ])
 
 const examples = [
-  { key: "immich", name: "Immich", href: "https://immich.app", icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/immich.png" },
-  { key: "nextcloud", name: "Nextcloud", href: "https://nextcloud.com", icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/nextcloud.png" },
-  { key: "vaultwarden", name: "Vaultwarden", href: "https://github.com/dani-garcia/vaultwarden", icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/vaultwarden.png" },
-  { key: "forgejo", name: "Forgejo", href: "https://forgejo.org", icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/forgejo.png" },
-  { key: "ghost", name: "Ghost", href: "https://ghost.org", icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/ghost.png" },
-  { key: "bookstack", name: "BookStack", href: "https://www.bookstackapp.com", icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/bookstack.png" },
-  { key: "vikunja", name: "Vikunja", href: "https://vikunja.io", icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/vikunja.png" },
-  { key: "paperless", name: "Paperless-ngx", href: "https://docs.paperless-ngx.com", icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/paperless-ngx.png" },
-  { key: "ntfy", name: "ntfy", href: "https://ntfy.sh", icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/ntfy.png" },
-  { key: "mealie", name: "Mealie", href: "https://mealie.io", icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/mealie.png" },
-  { key: "miniflux", name: "Miniflux", href: "https://miniflux.app", icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/miniflux.png" },
-  { key: "uptimekuma", name: "Uptime Kuma", href: "https://github.com/louislam/uptime-kuma", icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/uptime-kuma.png" },
+  { key: "immich", name: "Immich", href: "https://immich.app", icon: "i-selfhst:immich" },
+  { key: "nextcloud", name: "Nextcloud", href: "https://nextcloud.com", icon: "i-selfhst:nextcloud" },
+  { key: "vaultwarden", name: "Vaultwarden", href: "https://github.com/dani-garcia/vaultwarden", icon: "i-selfhst:vaultwarden" },
+  { key: "forgejo", name: "Forgejo", href: "https://forgejo.org", icon: "i-selfhst:forgejo" },
+  { key: "ghost", name: "Ghost", href: "https://ghost.org", icon: "i-simple-icons:ghost" },
+  { key: "bookstack", name: "BookStack", href: "https://www.bookstackapp.com", icon: "i-selfhst:bookstack" },
+  { key: "vikunja", name: "Vikunja", href: "https://vikunja.io", icon: "i-selfhst:vikunja" },
+  { key: "paperless", name: "Paperless-ngx", href: "https://docs.paperless-ngx.com", icon: "i-selfhst:paperless-ngx" },
+  { key: "ntfy", name: "ntfy", href: "https://ntfy.sh", icon: "i-selfhst:ntfy" },
+  { key: "mealie", name: "Mealie", href: "https://mealie.io", icon: "i-selfhst:mealie" },
+  { key: "miniflux", name: "Miniflux", href: "https://miniflux.app", icon: "i-selfhst:miniflux" },
+  { key: "uptimekuma", name: "Uptime Kuma", href: "https://github.com/louislam/uptime-kuma", icon: "i-selfhst:uptime-kuma" },
 ]
 
 const limit = computed(() => isNarrow.value ? 3 : 6)

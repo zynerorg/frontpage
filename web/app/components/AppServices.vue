@@ -34,13 +34,7 @@
           variant="soft"
         >
           <template #leading>
-            <img
-              alt=""
-              class="size-10 shrink-0"
-              height="40"
-              width="40"
-              :src="service.icon"
-            >
+            <UIcon class="size-10 shrink-0" :name="service.icon" />
           </template>
 
           <template #description>
@@ -62,28 +56,28 @@ const services = [
     text: "services.zipline",
     host: "share.zyner.org",
     href: "https://share.zyner.org",
-    icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/zipline.png",
+    icon: "i-thesvg-color:zipline",
   },
   {
     name: "Forgejo",
     text: "services.forgejo",
     host: "git.zyner.org",
     href: "https://git.zyner.org",
-    icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/forgejo.png",
+    icon: "i-selfhst:forgejo",
   },
   {
     name: "Mailcow",
     text: "services.mailcow",
     host: "email.zyner.org",
     href: "https://email.zyner.org",
-    icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/mailcow.png",
+    icon: "i-selfhst:mailcow",
   },
   {
     name: "Vaultwarden",
     text: "services.vaultwarden",
     host: "vault.zyner.org",
     href: "https://vault.zyner.org",
-    icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/vaultwarden.png",
+    icon: "i-selfhst:vaultwarden",
   },
 ]
 </script>

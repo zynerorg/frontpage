@@ -188,15 +188,24 @@ importers:
       '@iconify-json/fa6-brands':
         specifier: ^1.2.6
         version: 1.2.6
+      '@iconify-json/flag':
+        specifier: ^1.2.18
+        version: 1.2.18
       '@iconify-json/lucide':
         specifier: ^1.2.168
         version: 1.2.168
       '@iconify-json/mdi':
         specifier: ^1.2.3
         version: 1.2.3
+      '@iconify-json/selfhst':
+        specifier: ^1.2.42
+        version: 1.2.42
       '@iconify-json/simple-icons':
         specifier: ^1.2.107
         version: 1.2.107
+      '@iconify-json/thesvg-color':
+        specifier: ^1.2.40
+        version: 1.2.40
       '@nuxt/ui':
         specifier: ^4.13.3
         version: 4.13.3(ed03bd6f48de2225f01284e7e83f30b9)
@@ -581,14 +590,23 @@ packages:
   '@iconify-json/fa6-brands@1.2.6':
     resolution: {integrity: sha512-twL3X4KWcxAhbc1vz/mIDsVr+CAItk1/EIfxKUVQtpv6O4eydk5KNYqTZWdvJNHGInUgd6vKg21aWfVgb5DXEg==}
 
+  '@iconify-json/flag@1.2.18':
+    resolution: {integrity: sha512-I/V2FBhr5XWueOE45eNT84ucB0raRSMY+FbRKaZAbA4xfj9FTX8dy7EtOs4pVYp0g88ZznCD6f7z5oBQP/PX7g==}
+
   '@iconify-json/lucide@1.2.168':
     resolution: {integrity: sha512-wxyPaFU/mjTz+3AKZN+bgXshr1bV/t+sHOz4F84NeKDB8w6zkVQPTTefnHuT08DaJL/xWbZGbXPjZ6jc8etIfA==}
 
   '@iconify-json/mdi@1.2.3':
     resolution: {integrity: sha512-O3cLwbDOK7NNDf2ihaQOH5F9JglnulNDFV7WprU2dSoZu3h3cWH//h74uQAB87brHmvFVxIOkuBX2sZSzYhScg==}
 
+  '@iconify-json/selfhst@1.2.42':
+    resolution: {integrity: sha512-0rGz0qK9NQrOWA8su3yqvwGtNQL+wPsdVLrbVCn7Bw5u53LOqSQPilr5eyUZMe4I048qBu1UCxhk9LpxF2Mh6w==}
+
   '@iconify-json/simple-icons@1.2.107':
     resolution: {integrity: sha512-rSewGYyWwItIp+wn9sUC6V4ILwwkOxYaVVrw3Tn/oL3R1OuQUEvgyY7Tu9B9sJCBwq2b2yogbyJ7xaxa7EFXFA==}
+
+  '@iconify-json/thesvg-color@1.2.40':
+    resolution: {integrity: sha512-RzyENhBVUF/avP7bOvIuTqzjNheE7zz5Fi6c7uI8hcmiAU3p0XHh/r+lBS2X7eLpr30qCJl4H6Sg84e7azCHww==}
 
   '@iconify/collections@1.0.780':
     resolution: {integrity: sha512-6mm7UeQkNwnqosh7iDrhDoFg2RDsvuMMfzsBHD1JA5mAbRglqE/Famaxvwx7u6jpn4gOzi4VJd5J1OsbrRJZNg==}
@@ -5113,6 +5131,10 @@ snapshots:
     dependencies:
       '@iconify/types': 2.0.0
 
+  '@iconify-json/flag@1.2.18':
+    dependencies:
+      '@iconify/types': 2.0.0
+
   '@iconify-json/lucide@1.2.168':
     dependencies:
       '@iconify/types': 2.0.0
@@ -5121,7 +5143,15 @@ snapshots:
     dependencies:
       '@iconify/types': 2.0.0
 
+  '@iconify-json/selfhst@1.2.42':
+    dependencies:
+      '@iconify/types': 2.0.0
+
   '@iconify-json/simple-icons@1.2.107':
+    dependencies:
+      '@iconify/types': 2.0.0
+
+  '@iconify-json/thesvg-color@1.2.40':
     dependencies:
       '@iconify/types': 2.0.0
 

@@ -86,11 +86,7 @@
                     type="button"
                     variant="ghost"
                   >
-                    <UAvatar
-                      alt=""
-                      size="xs"
-                      :src="flagSrc(phoneCountry.code)"
-                    />
+                    <UIcon class="block h-4 w-5 shrink-0" :name="flagIcon(phoneCountry.code)" />
                     <span class="font-normal">{{ phoneCountry.prefix }}</span>
                     <UIcon class="size-5 text-muted" name="i-mdi-menu-down" />
                   </UButton>
@@ -401,22 +397,20 @@ const stepIcons: Record<StepName, string> = {
   review: "i-mdi-clipboard-check-outline",
 }
 
-function flagSrc(code?: string) {
-  if (!code) {
-    return ""
+function flagAvatar(code?: string) {
+  const icon = flagIcon(code)
+  if (!icon) {
+    return undefined
   }
 
-  const points = [...code.toUpperCase()]
-    .map(char => (0x1f1e6 + char.charCodeAt(0) - 65).toString(16))
-    .join("-")
-
-  return `https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${points}.svg`
-}
-
-function flagAvatar(code?: string) {
   return {
     alt: "",
-    src: flagSrc(code),
+    icon,
+    class: "size-auto h-4 w-5 rounded-none bg-transparent",
+    ui: {
+      root: "size-auto h-4 w-5 rounded-none bg-transparent",
+      icon: "h-4 w-5",
+    },
   }
 }
 
