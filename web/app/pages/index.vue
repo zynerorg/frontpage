@@ -4,4 +4,5 @@
   <AppVm />
   <AppServices />
   <AppPartners />
+  <AppTeam />
 </template>

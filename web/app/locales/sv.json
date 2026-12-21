@@ -104,5 +104,12 @@
     "caption": "Våra partners",
     "title": "Tack till våra partners",
     "intro": "Vi är tacksamma för varje partner som står med här."
+  },
+  "team": {
+    "caption": "Vårt team",
+    "title": "Möt Zyner-teamet",
+    "intro": "Här är personerna i Zyners team.",
+    "photo_alt": "Porträtt av {name}, {role}",
+    "photo_alt_name": "Porträtt av {name}"
   }
 }

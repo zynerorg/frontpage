@@ -63,25 +63,9 @@
 </template>
 
 <script setup lang="ts">
-type Partner = {
-  id: string
-  title: string
-  icon?: string
-  link?: string | null
-}
-
 const { t } = useSiteI18n()
-const partners = ref<Partner[]>([])
-
-onMounted(async () => {
-  try {
-    const data = await $fetch<{ partners?: Partner[] }>("/config.json")
-    partners.value = data.partners ?? []
-  }
-  catch {
-    partners.value = []
-  }
-})
+const { config } = useWebConfig()
+const partners = computed(() => config.value.partners)
 </script>
 
 <style scoped>
