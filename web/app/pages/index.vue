@@ -7,9 +7,9 @@ definePageMeta({
 <template>
   <AppHero />
   <UContainer>
-    <AppGoals />
     <AppVm />
     <AppServices />
+    <AppGoals />
     <AppPartners />
     <AppTeam />
   </UContainer>
