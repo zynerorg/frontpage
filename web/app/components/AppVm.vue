@@ -44,7 +44,6 @@
             :key="project.key"
             as="li"
             :class="exampleClass(index)"
-            :description="t(`vm.examples.${project.key}`)"
             target="_blank"
             :to="project.href"
             variant="soft"
@@ -52,6 +51,11 @@
             <template #title>
               {{ project.name }}
               <UIcon aria-hidden="true" class="inline-block size-3 align-top text-dimmed" name="i-lucide-arrow-up-right" />
+            </template>
+
+            <template #description>
+              <span class="block text-default">{{ t(`vm.examples.${project.key}`) }}</span>
+              <span class="block text-muted">{{ t("vm.project_website") }}</span>
             </template>
 
             <template #leading>

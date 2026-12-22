@@ -84,6 +84,7 @@
     "btn_request": "Request the virtual machine",
     "request": "You need to be a member to request the virtual machine.",
     "use": "Example projects",
+    "project_website": "Project website",
     "examples": {
       "immich": "Save photos and videos.",
       "nextcloud": "Files, calendar, and contacts.",
@@ -106,6 +107,7 @@
     "caption": "Services",
     "title": "Services for members",
     "intro": "Besides your own virtual machine, these services are included in the membership.",
+    "our_service": "Our service",
     "btn_request": "Request the account",
     "idp": "You need to be a member to request services.",
     "zipline": "Upload files and share them with a link.",

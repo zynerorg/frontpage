@@ -39,6 +39,7 @@
 
           <template #description>
             <span class="block text-default">{{ t(service.text) }}</span>
+            <span class="block text-muted">{{ t("services.our_service") }}</span>
             <span class="block text-muted">{{ service.host }}</span>
           </template>
         </UPageCard>

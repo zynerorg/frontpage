@@ -84,6 +84,7 @@
     "btn_request": "Begär den virtuella maskinen",
     "request": "Du behöver vara medlem för att begära den virtuella maskinen.",
     "use": "Exempel på projekt",
+    "project_website": "Projektets webbplats",
     "examples": {
       "immich": "Spara bilder och video.",
       "nextcloud": "Filer, kalender och kontakter.",
@@ -106,6 +107,7 @@
     "caption": "Tjänster",
     "title": "Tjänster för medlemmar",
     "intro": "Utöver den egna virtuella maskinen ingår de här tjänsterna i medlemskapet.",
+    "our_service": "Vår tjänst",
     "btn_request": "Begär kontot",
     "idp": "Du behöver vara medlem för att begära tjänster.",
     "zipline": "Ladda upp filer och dela dem med en länk.",
