@@ -4,21 +4,25 @@
       <UPageHeader
         :description="adoption"
         :title="t('statutes.title')"
+        :ui="{
+          container: 'grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center',
+          wrapper: 'contents!',
+          title: 'col-start-1 row-start-1',
+          description: 'col-start-1 row-start-2 mt-0!',
+          links: 'col-start-1 row-start-3 justify-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center',
+        }"
       >
         <template #links>
           <UButton
             icon="i-mdi-file-pdf-box"
             :label="t('statutes.download')"
             :loading="downloading"
-            size="sm"
-            variant="soft"
             @click="downloadPdf"
           />
           <UButton
             :label="t('statutes.propose')"
-            size="sm"
             to="/statutes/edit"
-            variant="ghost"
+            variant="outline"
           />
         </template>
       </UPageHeader>
