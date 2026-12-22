@@ -25,10 +25,14 @@
           :key="service.name"
           as="li"
           target="_blank"
-          :title="service.name"
           :to="service.href"
           variant="soft"
         >
+          <template #title>
+            {{ service.name }}
+            <UIcon aria-hidden="true" class="inline-block size-3 align-top text-dimmed" name="i-lucide-arrow-up-right" />
+          </template>
+
           <template #leading>
             <UIcon class="size-10 shrink-0" :name="service.icon" />
           </template>

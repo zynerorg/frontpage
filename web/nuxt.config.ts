@@ -185,6 +185,7 @@ export default defineNuxtConfig({
         "flag:no-4x3",
         "flag:se-4x3",
         "flag:us-4x3",
+        "lucide:arrow-up-right",
         "selfhst:bookstack",
         "selfhst:forgejo",
         "selfhst:immich",
