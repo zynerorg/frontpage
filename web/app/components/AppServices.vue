@@ -17,10 +17,6 @@
         >
           {{ t("services.btn_request") }}
         </UButton>
-
-        <p class="mt-3 text-sm text-pretty text-toned">
-          {{ t("services.price") }}
-        </p>
       </div>
 
       <ul class="grid gap-4 sm:grid-cols-2 md:col-span-2">

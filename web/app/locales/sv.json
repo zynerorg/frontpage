@@ -82,7 +82,6 @@
     "intro": "En virtuell maskin är en egen dator som körs hos oss. Du loggar in på den och kör det du vill, till exempel en webbplats, lagring eller en annan tjänst.",
     "btn_request": "Begär den virtuella maskinen",
     "request": "Du behöver vara medlem för att begära den virtuella maskinen.",
-    "price": "Medlemskapet kostar 100 kr i månaden.",
     "use": "Exempel på projekt",
     "examples": {
       "immich": "Spara bilder och video.",
@@ -108,7 +107,6 @@
     "intro": "Utöver den egna virtuella maskinen ingår de här tjänsterna i medlemskapet.",
     "btn_request": "Begär kontot",
     "idp": "Du behöver vara medlem för att begära tjänster.",
-    "price": "Medlemskapet kostar 100 kr i månaden.",
     "zipline": "Ladda upp filer och dela dem med en länk.",
     "forgejo": "Lagra och dela Git-repositorier.",
     "mailcow": "Skicka och ta emot e-post.",

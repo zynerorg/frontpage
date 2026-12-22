@@ -17,10 +17,6 @@
         >
           {{ t("vm.btn_request") }}
         </UButton>
-
-        <p class="mt-3 text-sm text-pretty text-toned">
-          {{ t("vm.price") }}
-        </p>
       </div>
 
       <div class="md:col-span-2">

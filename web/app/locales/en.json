@@ -82,7 +82,6 @@
     "intro": "A virtual machine is your own computer running on our servers. You log in and run what you want, such as a website, storage, or another service.",
     "btn_request": "Request the virtual machine",
     "request": "You need to be a member to request the virtual machine.",
-    "price": "Membership costs 100 SEK per month.",
     "use": "Example projects",
     "examples": {
       "immich": "Save photos and videos.",
@@ -108,7 +107,6 @@
     "intro": "Besides your own virtual machine, these services are included in the membership.",
     "btn_request": "Request the account",
     "idp": "You need to be a member to request services.",
-    "price": "Membership costs 100 SEK per month.",
     "zipline": "Upload files and share them with a link.",
     "forgejo": "Store and share Git repositories.",
     "mailcow": "Send and receive email.",
