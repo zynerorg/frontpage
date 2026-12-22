@@ -103,8 +103,6 @@ const specs = computed(() => [
 const examples = [
   { key: "immich", name: "Immich", href: "https://immich.app", icon: "i-selfhst:immich" },
   { key: "nextcloud", name: "Nextcloud", href: "https://nextcloud.com", icon: "i-selfhst:nextcloud" },
-  { key: "vaultwarden", name: "Vaultwarden", href: "https://github.com/dani-garcia/vaultwarden", icon: "i-selfhst:vaultwarden" },
-  { key: "forgejo", name: "Forgejo", href: "https://forgejo.org", icon: "i-selfhst:forgejo" },
   { key: "ghost", name: "Ghost", href: "https://ghost.org", icon: "i-simple-icons:ghost" },
   { key: "bookstack", name: "BookStack", href: "https://www.bookstackapp.com", icon: "i-selfhst:bookstack" },
   { key: "vikunja", name: "Vikunja", href: "https://vikunja.io", icon: "i-selfhst:vikunja" },
@@ -113,6 +111,8 @@ const examples = [
   { key: "mealie", name: "Mealie", href: "https://mealie.io", icon: "i-selfhst:mealie" },
   { key: "miniflux", name: "Miniflux", href: "https://miniflux.app", icon: "i-selfhst:miniflux" },
   { key: "uptimekuma", name: "Uptime Kuma", href: "https://github.com/louislam/uptime-kuma", icon: "i-selfhst:uptime-kuma" },
+  { key: "vaultwarden", name: "Vaultwarden", href: "https://github.com/dani-garcia/vaultwarden", icon: "i-selfhst:vaultwarden" },
+  { key: "forgejo", name: "Forgejo", href: "https://forgejo.org", icon: "i-selfhst:forgejo" },
 ]
 
 const limit = computed(() => isNarrow.value ? 3 : 6)
