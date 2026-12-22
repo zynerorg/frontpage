@@ -1,30 +1,40 @@
 <template>
   <section>
-    <UPageHeader
-      :description="adoption"
-      :title="t('statutes.title')"
-    >
-      <template #links>
-        <UButton
-          icon="i-mdi-file-pdf-box"
-          :label="t('statutes.download')"
-          :loading="downloading"
-          size="sm"
-          variant="soft"
-          @click="downloadPdf"
-        />
-        <UButton
-          :label="t('statutes.propose')"
-          size="sm"
-          to="/statutes/edit"
-          variant="ghost"
-        />
-      </template>
-    </UPageHeader>
+    <div class="grid items-start gap-10 md:grid-cols-[minmax(0,1fr)_18rem]">
+      <UPageHeader
+        class="order-1 md:col-start-1 md:row-start-1"
+        :description="adoption"
+        :title="t('statutes.title')"
+      >
+        <template #links>
+          <UButton
+            icon="i-mdi-file-pdf-box"
+            :label="t('statutes.download')"
+            :loading="downloading"
+            size="sm"
+            variant="soft"
+            @click="downloadPdf"
+          />
+          <UButton
+            :label="t('statutes.propose')"
+            size="sm"
+            to="/statutes/edit"
+            variant="ghost"
+          />
+        </template>
+      </UPageHeader>
 
-    <article ref="article" class="statutes mt-10" lang="sv">
-      <MDCRenderer v-if="document?.body" :body="document.body" />
-    </article>
+      <UContentToc
+        class="order-2 md:col-start-2 md:row-span-2 md:row-start-1"
+        highlight
+        highlight-variant="circuit"
+        :links="links"
+      />
+
+      <article class="order-3 min-w-0 md:col-start-1 md:row-start-2" lang="sv" ref="article">
+        <MDCRenderer v-if="document?.body" :body="document.body" />
+      </article>
+    </div>
   </section>
 </template>
 
@@ -36,6 +46,7 @@ import { downloadStatutesPdf } from "~/stadgar/pdf"
 const { t } = useSiteI18n()
 const article = useTemplateRef("article")
 const downloading = ref(false)
+const nuxtApp = useNuxtApp()
 const { frontmatter, body: markdown } = splitFrontmatter(source)
 const statutesMarkdown = statutesBody(markdown)
 
@@ -47,7 +58,7 @@ const { data: document } = await useAsyncData("statutes-document", async () => {
   const { parseMarkdown } = await import("@nuxtjs/mdc/runtime")
   return parseMarkdown(statutesMarkdown, {
     highlight: false,
-    toc: false,
+    toc: { depth: 2, searchDepth: 2 },
     contentHeading: false,
   })
 }, {
@@ -55,6 +66,19 @@ const { data: document } = await useAsyncData("statutes-document", async () => {
 })
 
 const adoption = computed(() => statutesAdoption(t, frontmatter))
+
+type TocItem = {
+  id: string
+  depth: number
+  text: string
+  children?: TocItem[]
+}
+
+const links = computed(() => (document.value?.toc?.links ?? []) as TocItem[])
+
+onMounted(() => {
+  nuxtApp.hooks.callHook("page:loading:end")
+})
 
 async function downloadPdf() {
   const html = article.value?.innerHTML
@@ -76,14 +100,3 @@ async function downloadPdf() {
   }
 }
 </script>
-
-<style scoped>
-.statutes :deep(h2:not(:first-of-type)) {
-  border-top: 1px solid var(--ui-border);
-  padding-top: 1.5rem;
-}
-
-.statutes :deep(h2:first-of-type) {
-  margin-top: 0;
-}
-</style>

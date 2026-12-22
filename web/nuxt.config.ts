@@ -134,6 +134,7 @@ export default defineNuxtConfig({
   ui: {
     fonts: false,
     mdc: true,
+    content: true,
   },
   mdc: {
     headings: {
