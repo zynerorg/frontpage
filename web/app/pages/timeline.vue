@@ -1,11 +1,19 @@
 <template>
   <section>
     <div class="grid gap-10 md:grid-cols-3 md:items-start">
-      <UPageHeader
-        :description="t('timeline.intro')"
-        :headline="t('timeline.caption')"
-        :title="t('timeline.title')"
-      />
+      <aside class="md:sticky md:top-(--ui-header-height) md:max-h-[calc(100dvh-var(--ui-header-height))] md:overflow-y-auto">
+        <UPageHeader
+          :description="t('timeline.intro')"
+          :headline="t('timeline.caption')"
+          :title="t('timeline.title')"
+        />
+
+        <UPageLinks
+          class="mt-6"
+          :links="yearLinks"
+          :ui="{ list: 'border-s border-default ps-4', link: 'py-1' }"
+        />
+      </aside>
 
       <div class="md:col-span-2">
         <section
@@ -13,7 +21,10 @@
           :key="group.year"
           :class="index > 0 ? 'mt-10' : undefined"
         >
-          <h2 class="mb-4 text-2xl font-bold text-highlighted">
+          <h2
+            :id="`year-${group.year}`"
+            class="mb-4 scroll-mt-[calc(var(--ui-header-height)+1.5rem)] text-2xl font-bold text-highlighted"
+          >
             {{ t("timeline.year", { year: group.year }) }}
           </h2>
 
@@ -141,6 +152,31 @@ const years = computed(() => {
         description: item.seat ? t("timeline.seat", { town: item.seat }) : undefined,
       })),
     }))
+})
+
+const activeYear = ref<number>()
+const yearLinks = computed(() =>
+  years.value.map(group => ({
+    label: t("timeline.year", { year: group.year }),
+    to: `#year-${group.year}`,
+    active: group.year === activeYear.value,
+  })),
+)
+
+onMounted(() => {
+  const mark = () => {
+    const line = window.innerHeight / 2
+    let current = years.value[0]?.year
+    for (const group of years.value) {
+      const section = document.getElementById(`year-${group.year}`)?.parentElement
+      if (section && section.getBoundingClientRect().top <= line) current = group.year
+    }
+    activeYear.value = current
+  }
+
+  mark()
+  window.addEventListener("scroll", mark, { passive: true })
+  onUnmounted(() => window.removeEventListener("scroll", mark))
 })
 
 function formatDate(date: Date) {
