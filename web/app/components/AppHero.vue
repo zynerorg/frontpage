@@ -6,7 +6,7 @@
         class="size-full origin-[62%_center] scale-150 object-cover object-[62%_center]"
         src="https://s3.zyner.org/frontpage/assets/hero.png"
       >
-      <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--hero-surface)_0%,transparent_62%)]" />
+      <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--hero-surface)_0%,transparent_32%)]" />
     </div>
 
     <div class="pointer-events-auto relative flex flex-1 items-start px-4 py-10 sm:px-6 md:w-1/2 md:items-center md:justify-center md:px-8 md:py-16 lg:px-8">
