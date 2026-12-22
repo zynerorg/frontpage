@@ -1,61 +1,80 @@
 <template>
-  <section>
-    <div class="grid items-start gap-10 md:grid-cols-[minmax(0,1fr)_18rem]">
-      <UPageHeader
-        :description="adoption"
-        :title="t('statutes.title')"
-        :ui="{
-          container: 'grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center',
-          wrapper: 'contents!',
-          title: 'col-start-1 row-start-1',
-          description: 'col-start-1 row-start-2 mt-0!',
-          links: 'col-start-1 row-start-3 justify-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center',
-        }"
-      >
-        <template #links>
-          <UButton
-            icon="i-mdi-file-pdf-box"
-            :label="t('statutes.download')"
-            :loading="downloading"
-            @click="downloadPdf"
-          />
-          <UButton
-            :label="t('statutes.propose')"
-            to="/statutes/edit"
-            variant="outline"
-          />
-        </template>
-      </UPageHeader>
+  <UPageHeader
+    :description="adoption"
+    :title="t('statutes.title')"
+    :ui="{
+      container: 'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4',
+      wrapper: 'contents!',
+      title: 'col-start-1 row-start-1 self-center',
+      description: 'col-span-2 row-start-2 mt-0! text-wrap max-lg:text-sm lg:col-span-1 lg:col-start-1',
+      links: 'col-start-2 row-start-1 justify-end self-center lg:row-span-2 lg:row-start-1 lg:justify-center',
+    }"
+  >
+    <template #links>
+      <UButton
+        class="lg:hidden"
+        :aria-label="t('statutes.download')"
+        color="neutral"
+        icon="i-mdi-file-pdf-box"
+        :loading="downloading"
+        square
+        variant="outline"
+        @click="downloadPdf"
+      />
+      <UButton
+        class="max-lg:hidden"
+        icon="i-mdi-file-pdf-box"
+        :label="t('statutes.download')"
+        :loading="downloading"
+        @click="downloadPdf"
+      />
+      <UButton
+        class="lg:hidden"
+        :aria-label="t('statutes.propose')"
+        color="neutral"
+        icon="i-mdi-pencil"
+        square
+        to="/statutes/edit"
+        variant="outline"
+      />
+      <UButton
+        class="max-lg:hidden"
+        :label="t('statutes.propose')"
+        to="/statutes/edit"
+        variant="outline"
+      />
+      <UContentSearchButton class="lg:hidden" variant="outline" />
+    </template>
+  </UPageHeader>
 
+  <UPage>
+    <UPageBody>
+      <article lang="sv" ref="article">
+        <MDCRenderer v-if="document?.body" :body="document.body" />
+      </article>
+    </UPageBody>
+
+    <template #right>
       <UContentToc
-        class="max-md:-mt-10 md:col-start-2 md:row-span-2 md:row-start-1"
         highlight
         highlight-variant="circuit"
         :links="links"
-        :ui="{ root: 'md:m-0! md:p-0!', container: 'md:border-0!' }"
+        :ui="{ top: 'mb-4 max-lg:hidden' }"
       >
         <template #top>
-          <UContentSearchButton
-            :class="['mb-4 w-full', { 'max-md:hidden': scrolled }]"
-            :collapsed="false"
-            size="sm"
-          />
+          <UContentSearchButton block class="max-lg:hidden" :collapsed="false" />
         </template>
       </UContentToc>
+    </template>
+  </UPage>
 
-      <article class="min-w-0 -mt-[4.5rem]" lang="sv" ref="article">
-        <MDCRenderer v-if="document?.body" :body="document.body" />
-      </article>
-    </div>
-
-    <ClientOnly>
+  <ClientOnly>
       <UContentSearch
         :color-mode="false"
         :fuse="{ resultLimit: 40 }"
         :links="searchLinks"
       />
     </ClientOnly>
-  </section>
 </template>
 
 <script setup lang="ts">
@@ -151,20 +170,8 @@ const searchLinks = computed(() => links.value.map(chapter => ({
   })),
 })))
 
-const scrolled = ref(false)
-
-function markScrolled() {
-  scrolled.value = window.scrollY > 0
-}
-
 onMounted(() => {
-  markScrolled()
-  window.addEventListener("scroll", markScrolled, { passive: true })
   nuxtApp.hooks.callHook("page:loading:end")
-})
-
-onBeforeUnmount(() => {
-  window.removeEventListener("scroll", markScrolled)
 })
 
 async function downloadPdf() {
