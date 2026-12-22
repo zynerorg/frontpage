@@ -26,13 +26,15 @@
       </template>
     </UPageHeader>
 
-    <ClientOnly>
-      <div
-        ref="root"
-        class="statutes-editor mt-10 rounded-md border border-default"
-        :class="{ dark: isDark }"
-      />
-    </ClientOnly>
+    <UPageBody>
+      <ClientOnly>
+        <div
+          ref="root"
+          class="statutes-editor rounded-md border border-default"
+          :class="{ dark: isDark }"
+        />
+      </ClientOnly>
+    </UPageBody>
   </section>
 </template>
 

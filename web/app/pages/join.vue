@@ -8,7 +8,7 @@
           :title="t('join.title')"
         />
 
-        <div class="mt-10">
+        <UPageBody>
         <UAlert
           v-if="done"
           color="success"
@@ -337,7 +337,7 @@
             variant="subtle"
           />
         </form>
-        </div>
+        </UPageBody>
       </div>
 
       <aside class="w-full max-w-md">
@@ -347,10 +347,10 @@
           :title="t('join.faq_title')"
         />
 
+        <UPageBody>
         <UPageFeature
           v-for="item in faq"
           :key="item"
-          class="mt-6"
           orientation="vertical"
           :title="t(`join.faq.${item}_q`)"
         >
@@ -363,6 +363,7 @@
             </template>
           </template>
         </UPageFeature>
+        </UPageBody>
       </aside>
     </div>
   </section>
