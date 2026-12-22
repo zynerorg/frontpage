@@ -1,38 +1,33 @@
 <template>
-  <section>
-    <div class="grid gap-10 md:grid-cols-3 md:items-start">
-      <aside class="md:sticky md:top-(--ui-header-height) md:max-h-[calc(100dvh-var(--ui-header-height))] md:overflow-y-auto">
-        <UPageHeader
-          :description="t('timeline.intro')"
-          :headline="t('timeline.caption')"
-          :title="t('timeline.title')"
-        />
+  <UPage>
+    <UPageHeader
+      :description="t('timeline.intro')"
+      :headline="t('timeline.caption')"
+      :title="t('timeline.title')"
+    />
 
-        <UPageLinks
-          class="mt-6"
-          :links="yearLinks"
-          :ui="{ list: 'border-s border-default ps-4', link: 'py-1' }"
-        />
-      </aside>
+    <UPageBody>
 
-      <div class="md:col-span-2 md:pt-8">
-        <section
-          v-for="(group, index) in years"
-          :key="group.year"
-          :class="index > 0 ? 'mt-10' : undefined"
+      <section v-for="group in years" :key="group.year">
+        <h2
+          :id="`year-${group.year}`"
+          class="mb-4 scroll-mt-[calc(var(--ui-header-height)+1.5rem)] text-2xl font-bold text-highlighted"
         >
-          <h2
-            :id="`year-${group.year}`"
-            class="mb-4 scroll-mt-[calc(var(--ui-header-height)+1.5rem)] text-2xl font-bold text-highlighted"
-          >
-            {{ t("timeline.year", { year: group.year }) }}
-          </h2>
+          {{ t("timeline.year", { year: group.year }) }}
+        </h2>
 
-          <UTimeline :items="group.items" />
-        </section>
-      </div>
-    </div>
-  </section>
+        <UTimeline :items="group.items" />
+      </section>
+    </UPageBody>
+
+    <template #right>
+      <UContentToc
+        highlight
+        highlight-variant="circuit"
+        :links="yearLinks"
+      />
+    </template>
+  </UPage>
 </template>
 
 <script setup lang="ts">
@@ -154,29 +149,17 @@ const years = computed(() => {
     }))
 })
 
-const activeYear = ref<number>()
 const yearLinks = computed(() =>
   years.value.map(group => ({
-    label: t("timeline.year", { year: group.year }),
-    to: `#year-${group.year}`,
-    active: group.year === activeYear.value,
+    id: `year-${group.year}`,
+    text: t("timeline.year", { year: group.year }),
   })),
 )
 
-onMounted(() => {
-  const mark = () => {
-    const line = window.innerHeight / 2
-    let current = years.value[0]?.year
-    for (const group of years.value) {
-      const section = document.getElementById(`year-${group.year}`)?.parentElement
-      if (section && section.getBoundingClientRect().top <= line) current = group.year
-    }
-    activeYear.value = current
-  }
+const nuxtApp = useNuxtApp()
 
-  mark()
-  window.addEventListener("scroll", mark, { passive: true })
-  onUnmounted(() => window.removeEventListener("scroll", mark))
+onMounted(() => {
+  nuxtApp.hooks.callHook("page:loading:end")
 })
 
 function formatDate(date: Date) {
