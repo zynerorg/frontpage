@@ -10,16 +10,16 @@
     </div>
 
     <div class="pointer-events-auto relative flex flex-1 items-start px-4 py-10 sm:px-6 md:w-1/2 md:items-center md:justify-center md:px-8 md:py-16 lg:px-8">
-      <div class="w-full max-w-xl">
-        <h1 class="text-3xl font-bold tracking-tight text-pretty text-highlighted sm:text-4xl md:text-5xl xl:text-6xl">
+      <div class="flex w-full max-w-xl flex-col">
+        <h1 class="order-1 text-3xl font-bold tracking-tight text-pretty text-highlighted sm:text-4xl md:text-5xl xl:text-6xl">
           {{ t("hero.title") }}
         </h1>
 
-        <p class="mt-4 text-lg leading-relaxed text-pretty text-toned md:mt-5">
+        <p class="order-2 mt-4 text-lg leading-relaxed text-pretty text-toned md:mt-5">
           {{ t("hero.subtitle") }}
         </p>
 
-        <UPageList as="ul" class="mt-6 gap-4 md:mt-10 md:gap-5">
+        <UPageList as="ul" class="order-5 mt-6 gap-4 md:order-3 md:mt-10 md:gap-5">
           <UPageFeature
             v-for="point in points"
             :key="point.key"
@@ -36,7 +36,7 @@
           </UPageFeature>
         </UPageList>
 
-        <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center md:mt-10">
+        <div class="order-3 mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center md:order-4 md:mt-10">
           <UButton
             class="w-full justify-center sm:w-auto"
             color="primary"
@@ -61,7 +61,7 @@
           </UDropdownMenu>
         </div>
 
-        <p class="mt-3 text-sm text-pretty text-toned md:mt-4">
+        <p class="order-4 mt-3 text-sm text-pretty text-toned md:order-5 md:mt-4">
           {{ t("hero.payment") }}
         </p>
       </div>
