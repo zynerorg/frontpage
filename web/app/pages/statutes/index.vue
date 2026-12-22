@@ -71,6 +71,7 @@
   <ClientOnly>
       <UContentSearch
         :color-mode="false"
+        :content="{ onCloseAutoFocus: (event: Event) => event.preventDefault() }"
         :fuse="{ resultLimit: 40 }"
         :links="searchLinks"
       />
@@ -157,6 +158,27 @@ const textById = computed(() => {
   }
 
   return map
+})
+
+const route = useRoute()
+const { open: searchOpen } = useContentSearch()
+let hashAtOpen = ""
+
+watch([searchOpen, () => route.hash], ([isOpen, hash], previous) => {
+  if (isOpen) {
+    hashAtOpen = hash
+    return
+  }
+
+  if (!hash || hash === hashAtOpen || (previous?.[0] === false && previous[1] === hash)) {
+    return
+  }
+
+  nextTick(() => {
+    requestAnimationFrame(() => {
+      window.document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView()
+    })
+  })
 })
 
 const searchLinks = computed(() => links.value.map(chapter => ({
