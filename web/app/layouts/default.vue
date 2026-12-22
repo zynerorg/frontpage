@@ -7,7 +7,7 @@ const contained = computed(() => route.meta.contained !== false)
   <div class="flex min-h-dvh flex-col">
     <AppHeader />
     <UMain class="min-h-0! flex-1">
-      <UContainer v-if="contained" class="py-16 lg:py-24">
+      <UContainer v-if="contained">
         <slot />
       </UContainer>
       <slot v-else />

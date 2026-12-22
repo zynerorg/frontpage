@@ -2,7 +2,6 @@
   <section>
     <div class="grid items-start gap-10 md:grid-cols-[minmax(0,1fr)_18rem]">
       <UPageHeader
-        class="max-md:-mt-8 max-md:pt-0! max-md:pb-3!"
         :description="adoption"
         :title="t('statutes.title')"
       >
@@ -29,7 +28,7 @@
         highlight
         highlight-variant="circuit"
         :links="links"
-        :ui="{ root: 'md:m-0! md:p-0!', container: 'md:border-0! md:p-0!' }"
+        :ui="{ root: 'md:m-0! md:p-0!', container: 'md:border-0!' }"
       >
         <template #top>
           <UContentSearchButton
@@ -40,7 +39,7 @@
         </template>
       </UContentToc>
 
-      <article class="min-w-0 max-md:-mt-[4.5rem]" lang="sv" ref="article">
+      <article class="min-w-0 -mt-[4.5rem]" lang="sv" ref="article">
         <MDCRenderer v-if="document?.body" :body="document.body" />
       </article>
     </div>

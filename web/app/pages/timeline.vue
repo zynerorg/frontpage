@@ -15,7 +15,7 @@
         />
       </aside>
 
-      <div class="md:col-span-2">
+      <div class="md:col-span-2 md:pt-8">
         <section
           v-for="(group, index) in years"
           :key="group.year"
