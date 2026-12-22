@@ -199,7 +199,7 @@ importers:
         version: 1.2.3
       '@iconify-json/selfhst':
         specifier: ^1.2.42
-        version: 1.2.42
+        version: 1.2.43
       '@iconify-json/simple-icons':
         specifier: ^1.2.107
         version: 1.2.107
@@ -698,8 +698,8 @@ packages:
   '@iconify-json/mdi@1.2.3':
     resolution: {integrity: sha512-O3cLwbDOK7NNDf2ihaQOH5F9JglnulNDFV7WprU2dSoZu3h3cWH//h74uQAB87brHmvFVxIOkuBX2sZSzYhScg==}
 
-  '@iconify-json/selfhst@1.2.42':
-    resolution: {integrity: sha512-0rGz0qK9NQrOWA8su3yqvwGtNQL+wPsdVLrbVCn7Bw5u53LOqSQPilr5eyUZMe4I048qBu1UCxhk9LpxF2Mh6w==}
+  '@iconify-json/selfhst@1.2.43':
+    resolution: {integrity: sha512-aqda8y9RBUEXsL0AmKOy2opJrhiIqwBz14HsCmbx1NRVZAUehRJBWhwpzj2FLuCPD7XzVYCnlec8/fx3pVCSMQ==}
 
   '@iconify-json/simple-icons@1.2.107':
     resolution: {integrity: sha512-rSewGYyWwItIp+wn9sUC6V4ILwwkOxYaVVrw3Tn/oL3R1OuQUEvgyY7Tu9B9sJCBwq2b2yogbyJ7xaxa7EFXFA==}
@@ -5811,7 +5811,7 @@ snapshots:
     dependencies:
       '@iconify/types': 2.0.0
 
-  '@iconify-json/selfhst@1.2.42':
+  '@iconify-json/selfhst@1.2.43':
     dependencies:
       '@iconify/types': 2.0.0
 
