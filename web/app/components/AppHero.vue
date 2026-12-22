@@ -61,8 +61,9 @@
           </UDropdownMenu>
         </div>
 
-        <p class="order-4 mt-3 text-sm text-pretty text-toned md:order-5 md:mt-4">
-          {{ t("hero.payment") }}
+        <p class="order-6 mt-6 text-sm text-pretty text-toned">
+          {{ t("hero.founded") }}
+          <ULink class="text-primary underline" to="/timeline">{{ t("hero.timeline") }}</ULink>
         </p>
       </div>
     </div>
