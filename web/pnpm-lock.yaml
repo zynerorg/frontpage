@@ -205,7 +205,7 @@ importers:
         version: 1.2.107
       '@iconify-json/thesvg-color':
         specifier: ^1.2.40
-        version: 1.2.40
+        version: 1.2.41
       '@milkdown/crepe':
         specifier: ^7.26.0
         version: 7.26.0(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@10.2.2))(prosemirror-model@1.25.13)(prosemirror-state@1.4.4)(prosemirror-view@1.44.4)(supports-color@10.2.2)(typescript@7.1.2)
@@ -704,8 +704,8 @@ packages:
   '@iconify-json/simple-icons@1.2.107':
     resolution: {integrity: sha512-rSewGYyWwItIp+wn9sUC6V4ILwwkOxYaVVrw3Tn/oL3R1OuQUEvgyY7Tu9B9sJCBwq2b2yogbyJ7xaxa7EFXFA==}
 
-  '@iconify-json/thesvg-color@1.2.40':
-    resolution: {integrity: sha512-RzyENhBVUF/avP7bOvIuTqzjNheE7zz5Fi6c7uI8hcmiAU3p0XHh/r+lBS2X7eLpr30qCJl4H6Sg84e7azCHww==}
+  '@iconify-json/thesvg-color@1.2.41':
+    resolution: {integrity: sha512-MeR520EiLIgiBFTx79K5i2ysGbkkrkB/E329h5LIk264S7tYaPjwUYsnike2tHfZrRaRUm3HV0cR2pSR+BibTA==}
 
   '@iconify/collections@1.0.780':
     resolution: {integrity: sha512-6mm7UeQkNwnqosh7iDrhDoFg2RDsvuMMfzsBHD1JA5mAbRglqE/Famaxvwx7u6jpn4gOzi4VJd5J1OsbrRJZNg==}
@@ -5819,7 +5819,7 @@ snapshots:
     dependencies:
       '@iconify/types': 2.0.0
 
-  '@iconify-json/thesvg-color@1.2.40':
+  '@iconify-json/thesvg-color@1.2.41':
     dependencies:
       '@iconify/types': 2.0.0
 
