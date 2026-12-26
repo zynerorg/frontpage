@@ -4,10 +4,7 @@
     title="Zyner"
     toggle-side="left"
     :ui="{
-      container: 'max-w-none justify-start!',
-      left: 'lg:flex-none!',
-      center: 'lg:ms-6',
-      right: 'ms-auto lg:flex-none!',
+      title: 'items-center gap-3',
     }"
   >
     <template #title>
@@ -18,6 +15,7 @@
         width="40"
         src="https://s3.zyner.org/brand/logo.svg"
       >
+      <span class="hidden lg:inline">Zyner</span>
     </template>
 
     <UNavigationMenu :external-icon="false" :items="items" />

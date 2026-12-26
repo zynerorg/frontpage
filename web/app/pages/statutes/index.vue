@@ -49,8 +49,8 @@
 
   <UPage>
     <UPageBody>
-      <article lang="sv-SE" ref="article">
-        <MDCRenderer v-if="document?.body" :body="document.body" />
+      <article lang="sv-SE">
+        <ContentRenderer v-if="document" :value="document" />
       </article>
     </UPageBody>
 
@@ -58,7 +58,7 @@
       <UContentToc
         highlight
         highlight-variant="circuit"
-        :links="links"
+        :links="document?.body?.toc?.links ?? []"
         :ui="{ top: 'mb-4 max-lg:hidden' }"
       >
         <template #top>
@@ -68,99 +68,92 @@
     </template>
   </UPage>
 
+  <div v-if="renderingPdf && document" class="hidden" inert>
+    <UTheme
+      :props="{
+        prose: {
+          h1: { anchor: false },
+          h2: { anchor: false },
+          h3: { anchor: false },
+          h4: { anchor: false },
+        },
+      }"
+    >
+      <Suspense @resolve="writePdf">
+        <ContentRenderer ref="pdfSheet" :value="document" />
+      </Suspense>
+    </UTheme>
+  </div>
+
   <ClientOnly>
       <UContentSearch
         :color-mode="false"
-        :content="{ onCloseAutoFocus: (event: Event) => event.preventDefault() }"
+        :content="{ onCloseAutoFocus: onSearchClose }"
         :fuse="{ resultLimit: 40 }"
-        :links="searchLinks"
+        :groups="groups"
       />
     </ClientOnly>
 </template>
 
 <script setup lang="ts">
-import source from "~/content/stadgar.md?raw"
-import { splitFrontmatter, statutesAdoption, statutesBody } from "~/stadgar/frontmatter"
-import { downloadStatutesPdf } from "~/stadgar/pdf"
+import { downloadStatutesPdf } from "~/utils/statutes-pdf"
 
 const localePath = useLocalePath()
-const article = useTemplateRef("article")
+const pdfSheet = useTemplateRef("pdfSheet")
 const downloading = ref(false)
-const nuxtApp = useNuxtApp()
-const { frontmatter, body: markdown } = splitFrontmatter(source)
-const statutesMarkdown = statutesBody(markdown)
+const renderingPdf = ref(false)
 
-const { data: document } = await useAsyncData("statutes-document", async () => {
-  if (import.meta.client) {
-    return null
+const { data: document } = await useAsyncData("statutes-document", () =>
+  queryCollection("statutes").first(),
+)
+
+const adoption = computed(() => {
+  const adopted = document.value?.adopted
+  const meeting = document.value?.meeting
+  if (!adopted || (meeting !== "ordinary" && meeting !== "extraordinary")) {
+    return ""
   }
 
-  const { parseMarkdown } = await import("@nuxtjs/mdc/runtime")
-  return parseMarkdown(statutesMarkdown, {
-    highlight: false,
-    toc: { depth: 2, searchDepth: 2 },
-    contentHeading: false,
-  })
-}, {
-  getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
+  return $t(`statutes.adopted.${meeting}`, { date: adopted })
 })
 
-const adoption = computed(() => statutesAdoption($t, frontmatter))
+const { data: sections } = await useAsyncData("statutes-search", () =>
+  queryCollectionSearchSections("statutes"),
+)
 
-type TocItem = {
-  id: string
-  depth: number
-  text: string
-  children?: TocItem[]
-}
+const groups = computed(() => [{
+  id: "statutes",
+  items: (sections.value ?? [])
+    .filter(section => section.id.includes("#"))
+    .map(section => {
+      const prefix = section.titles.slice(1).filter(Boolean)
 
-const links = computed(() => (document.value?.toc?.links ?? []) as TocItem[])
-
-type MdNode = {
-  type?: string
-  tag?: string
-  value?: string
-  props?: { id?: string }
-  children?: MdNode[]
-}
-
-function plain(node: MdNode): string {
-  if (node.type === "text") {
-    return node.value ?? ""
-  }
-
-  return (node.children ?? []).map(plain).join(" ")
-}
-
-const textById = computed(() => {
-  const map = new Map<string, string>()
-  const body = document.value?.body as { children?: MdNode[] } | undefined
-  let current = ""
-
-  for (const node of body?.children ?? []) {
-    const id = node.props?.id
-
-    if ((node.tag === "h2" || node.tag === "h3") && id) {
-      current = id
-      map.set(id, "")
-      continue
-    }
-
-    if (!current) {
-      continue
-    }
-
-    const text = plain(node).trim()
-
-    if (text) {
-      map.set(current, `${map.get(current) ?? ""} ${text}`.trim())
-    }
-  }
-
-  return map
-})
+      return {
+        label: section.title,
+        suffix: section.content,
+        prefix: prefix.length ? `${prefix.join(" > ")} >` : undefined,
+        to: section.id.replace(/^\/statutes/, localePath("/statutes")),
+        icon: "i-lucide-hash",
+      }
+    }),
+}])
 
 const route = useRoute()
+
+function onSearchClose(event: Event) {
+  event.preventDefault()
+  const id = decodeURIComponent(route.hash.slice(1))
+  if (!id) {
+    return
+  }
+
+  nextTick(() => {
+    requestAnimationFrame(() => {
+      window.document.getElementById(id)?.scrollIntoView()
+    })
+  })
+}
+
 const title = computed(() => $t("pages.statutes.title"))
 
 useSeoMeta({
@@ -183,49 +176,25 @@ useHead(() => ({
     }),
   ],
 }))
-const { open: searchOpen } = useContentSearch()
-let hashAtOpen = ""
 
-watch([searchOpen, () => route.hash], ([isOpen, hash], previous) => {
-  if (isOpen) {
-    hashAtOpen = hash
-    return
-  }
-
-  if (!hash || hash === hashAtOpen || (previous?.[0] === false && previous[1] === hash)) {
-    return
-  }
-
-  nextTick(() => {
-    requestAnimationFrame(() => {
-      window.document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView()
-    })
-  })
-})
-
-const searchLinks = computed(() => links.value.map(chapter => ({
-  label: chapter.text,
-  description: textById.value.get(chapter.id) || undefined,
-  to: `${localePath("/statutes")}#${chapter.id}`,
-  children: chapter.children?.map(section => ({
-    label: section.text,
-    description: textById.value.get(section.id) || undefined,
-    to: `${localePath("/statutes")}#${section.id}`,
-  })),
-})))
-
-onMounted(() => {
-  nuxtApp.hooks.callHook("page:loading:end")
-})
-
-async function downloadPdf() {
-  const html = article.value?.innerHTML
-  if (!html || downloading.value) {
+function downloadPdf() {
+  if (downloading.value || renderingPdf.value || !document.value) {
     return
   }
 
   downloading.value = true
+  renderingPdf.value = true
+}
+
+async function writePdf() {
   try {
+    await nextTick()
+    const root = pdfSheet.value?.$el
+    const html = root instanceof HTMLElement ? root.innerHTML : ""
+    if (!html) {
+      return
+    }
+
     const org = $t("footer.org", { number: "802551-0390" })
     await downloadStatutesPdf({
       html,
@@ -234,6 +203,7 @@ async function downloadPdf() {
       footer: adoption.value ? `${org} · ${adoption.value}` : org,
     })
   } finally {
+    renderingPdf.value = false
     downloading.value = false
   }
 }

@@ -1,11 +1,16 @@
 <template>
   <section class="hero pointer-events-none relative z-10 flex flex-col md:min-h-[70dvh]">
     <div class="absolute inset-y-0 right-0 hidden w-1/2 overflow-hidden md:block">
-      <img
+      <NuxtImg
         :alt="$t('hero.image_alt')"
         class="size-full origin-[62%_center] scale-150 object-cover object-[62%_center]"
+        format="webp"
+        height="898"
+        loading="eager"
+        sizes="md:75vw xl:1600px"
         src="https://s3.zyner.org/frontpage/assets/hero.png"
-      >
+        width="1600"
+      />
       <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--hero-surface)_0%,transparent_32%)]" />
     </div>
 

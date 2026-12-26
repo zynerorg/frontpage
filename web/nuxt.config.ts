@@ -53,7 +53,7 @@ function inlineScriptHashes(html: string) {
 }
 
 export default defineNuxtConfig({
-  modules: ["@nuxt/ui", "@nuxtjs/i18n", "@nuxtjs/seo"],
+  modules: ["@nuxt/ui", "@nuxt/content", "@nuxt/image", "@nuxtjs/i18n", "@nuxtjs/seo"],
   site: {
     url: "https://zyner.org",
     name: "Zyner",
@@ -70,6 +70,14 @@ export default defineNuxtConfig({
   },
   sitemap: {
     zeroRuntime: true,
+  },
+  content: {
+    experimental: {
+      sqliteConnector: "native",
+    },
+  },
+  image: {
+    domains: ["s3.zyner.org"],
   },
   css: ["~/assets/css/main.css"],
   compatibilityDate: "2026-12-21",
@@ -161,11 +169,6 @@ export default defineNuxtConfig({
     mdc: true,
     content: true,
   },
-  mdc: {
-    headings: {
-      anchorLinks: false,
-    },
-  },
   icon: {
     fallbackToApi: false,
     clientBundle: {
@@ -221,6 +224,7 @@ export default defineNuxtConfig({
         "flag:us-4x3",
         "lucide:arrow-up-right",
         "lucide:file",
+        "lucide:hash",
         "lucide:search",
         "lucide:x",
         "selfhst:bookstack",

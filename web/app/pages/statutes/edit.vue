@@ -42,8 +42,7 @@
 import type { Crepe, CrepeLocale } from "@milkdown/crepe"
 import "@milkdown/crepe/theme/common/style.css"
 import "@milkdown/crepe/theme/frame.css"
-import source from "~/content/stadgar.md?raw"
-import { splitFrontmatter } from "~/stadgar/frontmatter"
+import source from "~~/content/statutes.md?raw"
 
 const swedishLocale = {
   "common.confirm": "Bekräfta",
@@ -55,9 +54,9 @@ const swedishLocale = {
   "format.inlineMath": "Matematik",
   "format.link": "Länk",
   "block.paragraph": "Stycke",
-  "block.heading1": "Kapitel",
-  "block.heading2": "Paragraf",
-  "block.heading3": "Rubrik 3",
+  "block.heading1": "Rubrik 1",
+  "block.heading2": "Kapitel",
+  "block.heading3": "Paragraf",
   "block.heading4": "Rubrik 4",
   "block.heading5": "Rubrik 5",
   "block.heading6": "Rubrik 6",
@@ -105,8 +104,8 @@ const swedishLocale = {
   "table.alignRight": "Högerställ",
 } satisfies Partial<CrepeLocale>
 
-const statutesFile = "web/app/content/stadgar.md"
-const statutesFileUrl = "https://github.com/zynerorg/frontpage/blob/main/web/app/content/stadgar.md"
+const statutesFile = "web/content/statutes.md"
+const statutesFileUrl = "https://github.com/zynerorg/frontpage/blob/main/web/content/statutes.md"
 
 const { locale } = useI18n()
 const localePath = useLocalePath()
@@ -149,9 +148,9 @@ const help = computed(() => {
 })
 const colorMode = useColorMode()
 const isDark = computed(() => colorMode.value === "dark")
-const published = splitFrontmatter(source)
-const frontmatterText = source.slice(0, source.length - published.body.length)
-const publishedBody = published.body
+const fence = source.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/)
+const frontmatterText = fence?.[0] ?? ""
+const publishedBody = source.slice(frontmatterText.length)
 const bodyDraft = ref(publishedBody)
 const copied = ref(false)
 const root = useTemplateRef("root")

@@ -3,22 +3,12 @@
     class="border-t border-default"
     :ui="{
       center: 'hidden',
-      container: 'max-w-none flex flex-row items-center justify-between',
+      container: 'flex flex-row items-center justify-between',
       left: 'order-1 mt-0 justify-start gap-x-3',
       right: 'order-2 mt-0 flex-row items-center justify-end gap-1',
     }"
   >
     <template #left>
-      <NuxtLinkLocale class="hidden shrink-0 lg:block" to="/">
-        <img
-          alt="Zyner logo"
-          class="size-10 rounded-lg"
-          height="40"
-          width="40"
-          src="https://s3.zyner.org/brand/logo.svg"
-        >
-      </NuxtLinkLocale>
-
       <div class="flex flex-col items-start gap-1 text-start text-sm">
         <p>© {{ year }} Zyner</p>
         <p class="hidden text-muted lg:block">
