@@ -61,7 +61,7 @@
     },
     "statutes-edit": {
       "title": "Föreslå ändring",
-      "description": "Ändra texten och kopiera Markdown till en pull request för web/app/content/stadgar.md."
+      "description": "Ändra texten och kopiera Markdown till en pull request för web/content/statutes.md."
     },
     "vms": {
       "title": "Virtuella maskiner",
@@ -77,7 +77,7 @@
     "download": "Ladda ner PDF",
     "propose": "Föreslå ändring",
     "propose_title": "Föreslå ändring",
-    "propose_help": "Ändra texten och kopiera Markdown till en pull request för web/app/content/stadgar.md.",
+    "propose_help": "Ändra texten och kopiera Markdown till en pull request för web/content/statutes.md.",
     "copy": "Kopiera Markdown",
     "copied": "Kopierad",
     "reset": "Återställ publicerad text",

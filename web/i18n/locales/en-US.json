@@ -61,7 +61,7 @@
     },
     "statutes-edit": {
       "title": "Suggest a change",
-      "description": "Edit the text, then copy the Markdown into a pull request for web/app/content/stadgar.md."
+      "description": "Edit the text, then copy the Markdown into a pull request for web/content/statutes.md."
     },
     "vms": {
       "title": "Virtual machines",
@@ -77,7 +77,7 @@
     "download": "Download PDF",
     "propose": "Suggest a change",
     "propose_title": "Suggest a change",
-    "propose_help": "Edit the text, then copy the Markdown into a pull request for web/app/content/stadgar.md.",
+    "propose_help": "Edit the text, then copy the Markdown into a pull request for web/content/statutes.md.",
     "copy": "Copy Markdown",
     "copied": "Copied",
     "reset": "Restore published text",

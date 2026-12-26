@@ -50,7 +50,7 @@
   <UPage>
     <UPageBody>
       <article lang="sv-SE" ref="article">
-        <MDCRenderer v-if="document?.body" :body="document.body" />
+        <ContentRenderer v-if="document" :value="document" />
       </article>
     </UPageBody>
 
@@ -58,7 +58,7 @@
       <UContentToc
         highlight
         highlight-variant="circuit"
-        :links="links"
+        :links="document?.body?.toc?.links ?? []"
         :ui="{ top: 'mb-4 max-lg:hidden' }"
       >
         <template #top>
@@ -71,96 +71,61 @@
   <ClientOnly>
       <UContentSearch
         :color-mode="false"
-        :content="{ onCloseAutoFocus: (event: Event) => event.preventDefault() }"
+        :content="{ onCloseAutoFocus: onSearchClose }"
+        :files="files"
         :fuse="{ resultLimit: 40 }"
-        :links="searchLinks"
+        :navigation="navigation"
       />
     </ClientOnly>
 </template>
 
 <script setup lang="ts">
-import source from "~/content/stadgar.md?raw"
-import { splitFrontmatter, statutesAdoption, statutesBody } from "~/stadgar/frontmatter"
+import { statutesAdoption } from "~/stadgar/frontmatter"
 import { downloadStatutesPdf } from "~/stadgar/pdf"
 
 const localePath = useLocalePath()
 const article = useTemplateRef("article")
 const downloading = ref(false)
-const nuxtApp = useNuxtApp()
-const { frontmatter, body: markdown } = splitFrontmatter(source)
-const statutesMarkdown = statutesBody(markdown)
 
-const { data: document } = await useAsyncData("statutes-document", async () => {
-  if (import.meta.client) {
-    return null
-  }
+const { data: document } = await useAsyncData("statutes-document", () =>
+  queryCollection("statutes").first(),
+)
 
-  const { parseMarkdown } = await import("@nuxtjs/mdc/runtime")
-  return parseMarkdown(statutesMarkdown, {
-    highlight: false,
-    toc: { depth: 2, searchDepth: 2 },
-    contentHeading: false,
-  })
-}, {
-  getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
-})
+const adoption = computed(() => statutesAdoption($t, {
+  adopted: document.value?.adopted ?? "",
+  meeting: document.value?.meeting ?? "",
+}))
 
-const adoption = computed(() => statutesAdoption($t, frontmatter))
+const { data: sections } = await useAsyncData("statutes-search", () =>
+  queryCollectionSearchSections("statutes"),
+)
 
-type TocItem = {
-  id: string
-  depth: number
-  text: string
-  children?: TocItem[]
-}
+const navigation = computed(() => [{
+  title: $t("statutes.title"),
+  path: localePath("/statutes"),
+}])
 
-const links = computed(() => (document.value?.toc?.links ?? []) as TocItem[])
-
-type MdNode = {
-  type?: string
-  tag?: string
-  value?: string
-  props?: { id?: string }
-  children?: MdNode[]
-}
-
-function plain(node: MdNode): string {
-  if (node.type === "text") {
-    return node.value ?? ""
-  }
-
-  return (node.children ?? []).map(plain).join(" ")
-}
-
-const textById = computed(() => {
-  const map = new Map<string, string>()
-  const body = document.value?.body as { children?: MdNode[] } | undefined
-  let current = ""
-
-  for (const node of body?.children ?? []) {
-    const id = node.props?.id
-
-    if ((node.tag === "h2" || node.tag === "h3") && id) {
-      current = id
-      map.set(id, "")
-      continue
-    }
-
-    if (!current) {
-      continue
-    }
-
-    const text = plain(node).trim()
-
-    if (text) {
-      map.set(current, `${map.get(current) ?? ""} ${text}`.trim())
-    }
-  }
-
-  return map
-})
+const files = computed(() => (sections.value ?? []).map(section => ({
+  ...section,
+  id: section.id.replace(/^\/statutes/, localePath("/statutes")),
+})))
 
 const route = useRoute()
+
+function onSearchClose(event: Event) {
+  event.preventDefault()
+  const id = decodeURIComponent(route.hash.slice(1))
+  if (!id) {
+    return
+  }
+
+  nextTick(() => {
+    requestAnimationFrame(() => {
+      window.document.getElementById(id)?.scrollIntoView()
+    })
+  })
+}
+
 const title = computed(() => $t("pages.statutes.title"))
 
 useSeoMeta({
@@ -183,40 +148,6 @@ useHead(() => ({
     }),
   ],
 }))
-const { open: searchOpen } = useContentSearch()
-let hashAtOpen = ""
-
-watch([searchOpen, () => route.hash], ([isOpen, hash], previous) => {
-  if (isOpen) {
-    hashAtOpen = hash
-    return
-  }
-
-  if (!hash || hash === hashAtOpen || (previous?.[0] === false && previous[1] === hash)) {
-    return
-  }
-
-  nextTick(() => {
-    requestAnimationFrame(() => {
-      window.document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView()
-    })
-  })
-})
-
-const searchLinks = computed(() => links.value.map(chapter => ({
-  label: chapter.text,
-  description: textById.value.get(chapter.id) || undefined,
-  to: `${localePath("/statutes")}#${chapter.id}`,
-  children: chapter.children?.map(section => ({
-    label: section.text,
-    description: textById.value.get(section.id) || undefined,
-    to: `${localePath("/statutes")}#${section.id}`,
-  })),
-})))
-
-onMounted(() => {
-  nuxtApp.hooks.callHook("page:loading:end")
-})
 
 async function downloadPdf() {
   const html = article.value?.innerHTML
