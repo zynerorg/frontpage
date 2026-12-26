@@ -2,7 +2,7 @@
   <section class="hero pointer-events-none relative z-10 flex flex-col md:min-h-[70dvh]">
     <div class="absolute inset-y-0 right-0 hidden w-1/2 overflow-hidden md:block">
       <img
-        :alt="t('hero.image_alt')"
+        :alt="$t('hero.image_alt')"
         class="size-full origin-[62%_center] scale-150 object-cover object-[62%_center]"
         src="https://s3.zyner.org/frontpage/assets/hero.png"
       >
@@ -12,11 +12,11 @@
     <div class="pointer-events-auto relative flex flex-1 items-start px-4 py-10 sm:px-6 md:w-1/2 md:items-center md:justify-center md:px-8 md:py-16 lg:px-8">
       <div class="flex w-full max-w-xl flex-col">
         <h1 class="order-1 text-3xl font-bold tracking-tight text-pretty text-highlighted sm:text-4xl md:text-5xl xl:text-6xl">
-          {{ t("hero.title") }}
+          {{ $t("hero.title") }}
         </h1>
 
         <p class="order-2 mt-4 text-lg leading-relaxed text-pretty text-toned md:mt-5">
-          {{ t("hero.subtitle") }}
+          {{ $t("hero.subtitle") }}
         </p>
 
         <UPageList as="ul" class="order-5 mt-6 gap-4 md:order-3 md:mt-10 md:gap-5">
@@ -41,9 +41,9 @@
             class="w-full justify-center sm:w-auto"
             color="primary"
             icon="i-mdi-account-plus"
-            :label="t('hero.btn_join')"
+            :label="$t('hero.btn_join')"
             size="lg"
-            to="/join"
+            :to="localePath('/join')"
           />
 
           <UDropdownMenu
@@ -53,7 +53,7 @@
             <UButton
               class="w-full justify-center sm:w-auto"
               color="neutral"
-              :label="t('hero.btn_community')"
+              :label="$t('hero.btn_community')"
               size="lg"
               trailing-icon="i-mdi-chevron-down"
               variant="outline"
@@ -62,8 +62,8 @@
         </div>
 
         <p class="order-6 mt-6 text-sm text-pretty text-toned">
-          {{ t("hero.founded") }}
-          <ULink class="text-primary underline" to="/timeline">{{ t("hero.timeline") }}</ULink>
+          {{ $t("hero.founded") }}
+          <ULink class="text-primary underline" :to="localePath('/timeline')">{{ $t("hero.timeline") }}</ULink>
         </p>
       </div>
     </div>
@@ -73,24 +73,24 @@
 </template>
 
 <script setup lang="ts">
-const { t } = useSiteI18n()
+const localePath = useLocalePath()
 
 const points = computed(() => [
-  { key: "community", icon: "i-mdi-account-multiple", text: t("hero.points.community") },
-  { key: "infra", icon: "i-mdi-server", text: t("hero.points.infra") },
-  { key: "oss", icon: "i-mdi-open-source-initiative", text: t("hero.points.oss") },
+  { key: "community", icon: "i-mdi-account-multiple", text: $t("hero.points.community") },
+  { key: "infra", icon: "i-mdi-server", text: $t("hero.points.infra") },
+  { key: "oss", icon: "i-mdi-open-source-initiative", text: $t("hero.points.oss") },
 ])
 
 const communities = computed(() => [[
-  { label: t("hero.bridge"), type: "label" as const },
+  { label: $t("hero.bridge"), type: "label" as const },
   {
-    label: t("hero.community.discord"),
+    label: $t("hero.community.discord"),
     icon: "i-fa6-brands:discord",
     to: "https://go.zyner.org/discord",
     target: "_blank",
   },
   {
-    label: t("hero.community.fluxer"),
+    label: $t("hero.community.fluxer"),
     icon: "i-simple-icons:fluxer",
     to: "https://go.zyner.org/fluxer",
     target: "_blank",

@@ -141,7 +141,7 @@ export async function downloadStatutesPdf(options: {
     pageSize: "A4",
     pageMargins: [marginX, 56, marginX, marginBottom],
     info: { title: options.title },
-    language: "sv",
+    language: "sv-SE",
     defaultStyle: {
       font: "Roboto",
       fontSize: 11,

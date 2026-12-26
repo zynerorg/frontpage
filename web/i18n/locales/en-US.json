@@ -14,6 +14,27 @@
   "footer": {
     "org": "Org. no. {number}"
   },
+  "pages": {
+    "index": {
+      "title": "An association for IT enthusiasts",
+      "description": "A non-profit association. Membership is 100 SEK per month and includes your own virtual machine."
+    },
+    "timeline": {
+      "title": "Timeline",
+      "description": "How the association has taken shape since it was founded."
+    },
+    "join": {
+      "title": "Become a member",
+      "description": "The invoice is sent every month and is paid by Swish, bankgiro, or IBAN."
+    },
+    "statutes": {
+      "title": "Statutes"
+    },
+    "statutes-edit": {
+      "title": "Suggest a change",
+      "description": "Edit the text, then copy the Markdown into a pull request for web/app/content/stadgar.md."
+    }
+  },
   "statutes": {
     "title": "Statutes",
     "download": "Download PDF",

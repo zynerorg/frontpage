@@ -1,6 +1,6 @@
 <template>
   <section>
-    <UPageHeader :title="t('statutes.propose_title')">
+    <UPageHeader :title="$t('statutes.propose_title')">
       <template #description>
         {{ help.before }}<a
           class="underline hover:text-default"
@@ -12,13 +12,13 @@
       <template #links>
         <UButton
           icon="i-mdi-content-copy"
-          :label="copied ? t('statutes.copied') : t('statutes.copy')"
+          :label="copied ? $t('statutes.copied') : $t('statutes.copy')"
           size="sm"
           @click="copyMarkdown"
         />
         <UButton
           :disabled="bodyDraft === publishedBody"
-          :label="t('statutes.reset')"
+          :label="$t('statutes.reset')"
           size="sm"
           variant="ghost"
           @click="reset"
@@ -108,9 +108,34 @@ const swedishLocale = {
 const statutesFile = "web/app/content/stadgar.md"
 const statutesFileUrl = "https://github.com/zynerorg/frontpage/blob/main/web/app/content/stadgar.md"
 
-const { locale, t } = useSiteI18n()
+const { locale } = useI18n()
+const localePath = useLocalePath()
+const route = useRoute()
+const title = computed(() => $t("pages.statutes-edit.title"))
+const description = computed(() => $t("pages.statutes-edit.description"))
+
+useSeoMeta({
+  description,
+  ogDescription: description,
+  ogTitle: title,
+  twitterDescription: description,
+})
+
+useHead(() => ({
+  script: [
+    discordPreview({
+      title: title.value,
+      description: description.value,
+      pageUrl: `https://zyner.org${route.path}`,
+      joinLabel: $t("nav.join"),
+      joinUrl: `https://zyner.org${localePath("/join")}`,
+      aboutLabel: $t("nav.about"),
+      aboutUrl: `https://zyner.org${localePath("/statutes")}`,
+    }),
+  ],
+}))
 const help = computed(() => {
-  const text = t("statutes.propose_help")
+  const text = $t("statutes.propose_help")
   const index = text.indexOf(statutesFile)
 
   if (index === -1) {
@@ -184,7 +209,7 @@ async function mount(element: HTMLElement) {
     root: element,
     defaultValue: publishedBody,
     preserveSource: true,
-    ariaLabel: t("statutes.propose_title"),
+    ariaLabel: $t("statutes.propose_title"),
     locale: editorLocale(),
     features: {
       [CrepeEditor.Feature.TopBar]: true,

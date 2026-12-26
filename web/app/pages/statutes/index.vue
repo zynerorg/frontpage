@@ -1,7 +1,7 @@
 <template>
   <UPageHeader
     :description="adoption"
-    :title="t('statutes.title')"
+    :title="$t('statutes.title')"
     :ui="{
       container: 'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4',
       wrapper: 'contents!',
@@ -13,7 +13,7 @@
     <template #links>
       <UButton
         class="lg:hidden"
-        :aria-label="t('statutes.download')"
+        :aria-label="$t('statutes.download')"
         color="neutral"
         icon="i-mdi-file-pdf-box"
         :loading="downloading"
@@ -24,23 +24,23 @@
       <UButton
         class="max-lg:hidden"
         icon="i-mdi-file-pdf-box"
-        :label="t('statutes.download')"
+        :label="$t('statutes.download')"
         :loading="downloading"
         @click="downloadPdf"
       />
       <UButton
         class="lg:hidden"
-        :aria-label="t('statutes.propose')"
+        :aria-label="$t('statutes.propose')"
         color="neutral"
         icon="i-mdi-pencil"
         square
-        to="/statutes/edit"
+        :to="localePath('/statutes/edit')"
         variant="outline"
       />
       <UButton
         class="max-lg:hidden"
-        :label="t('statutes.propose')"
-        to="/statutes/edit"
+        :label="$t('statutes.propose')"
+        :to="localePath('/statutes/edit')"
         variant="outline"
       />
       <UContentSearchButton class="lg:hidden" variant="outline" />
@@ -49,7 +49,7 @@
 
   <UPage>
     <UPageBody>
-      <article lang="sv" ref="article">
+      <article lang="sv-SE" ref="article">
         <MDCRenderer v-if="document?.body" :body="document.body" />
       </article>
     </UPageBody>
@@ -83,7 +83,7 @@ import source from "~/content/stadgar.md?raw"
 import { splitFrontmatter, statutesAdoption, statutesBody } from "~/stadgar/frontmatter"
 import { downloadStatutesPdf } from "~/stadgar/pdf"
 
-const { t } = useSiteI18n()
+const localePath = useLocalePath()
 const article = useTemplateRef("article")
 const downloading = ref(false)
 const nuxtApp = useNuxtApp()
@@ -105,7 +105,7 @@ const { data: document } = await useAsyncData("statutes-document", async () => {
   getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
 })
 
-const adoption = computed(() => statutesAdoption(t, frontmatter))
+const adoption = computed(() => statutesAdoption($t, frontmatter))
 
 type TocItem = {
   id: string
@@ -161,6 +161,28 @@ const textById = computed(() => {
 })
 
 const route = useRoute()
+const title = computed(() => $t("pages.statutes.title"))
+
+useSeoMeta({
+  description: adoption,
+  ogDescription: adoption,
+  ogTitle: title,
+  twitterDescription: adoption,
+})
+
+useHead(() => ({
+  script: [
+    discordPreview({
+      title: title.value,
+      description: adoption.value,
+      pageUrl: `https://zyner.org${route.path}`,
+      joinLabel: $t("nav.join"),
+      joinUrl: `https://zyner.org${localePath("/join")}`,
+      aboutLabel: $t("nav.about"),
+      aboutUrl: `https://zyner.org${localePath("/statutes")}`,
+    }),
+  ],
+}))
 const { open: searchOpen } = useContentSearch()
 let hashAtOpen = ""
 
@@ -184,11 +206,11 @@ watch([searchOpen, () => route.hash], ([isOpen, hash], previous) => {
 const searchLinks = computed(() => links.value.map(chapter => ({
   label: chapter.text,
   description: textById.value.get(chapter.id) || undefined,
-  to: `/statutes#${chapter.id}`,
+  to: `${localePath("/statutes")}#${chapter.id}`,
   children: chapter.children?.map(section => ({
     label: section.text,
     description: textById.value.get(section.id) || undefined,
-    to: `/statutes#${section.id}`,
+    to: `${localePath("/statutes")}#${section.id}`,
   })),
 })))
 
@@ -204,10 +226,10 @@ async function downloadPdf() {
 
   downloading.value = true
   try {
-    const org = t("footer.org", { number: "802551-0390" })
+    const org = $t("footer.org", { number: "802551-0390" })
     await downloadStatutesPdf({
       html,
-      title: t("statutes.title"),
+      title: $t("statutes.title"),
       adoption: adoption.value,
       footer: adoption.value ? `${org} · ${adoption.value}` : org,
     })

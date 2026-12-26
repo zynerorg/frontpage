@@ -1,6 +1,6 @@
 <template>
   <UHeader
-    to="/"
+    :to="localePath('/')"
     title="Zyner"
     toggle-side="left"
     :ui="{
@@ -27,9 +27,9 @@
         <UButton
           class="shrink-0"
           icon="i-mdi-account-plus"
-          :label="t('nav.join')"
+          :label="$t('nav.join')"
           size="sm"
-          to="/join"
+          :to="localePath('/join')"
         />
         <UDropdownMenu
           :content="{ align: 'end' }"
@@ -38,13 +38,13 @@
         >
           <template #default="{ open }">
             <UButton
-              :aria-label="t('nav.settings')"
+              :aria-label="$t('nav.settings')"
               class="group"
               color="neutral"
               icon="i-mdi-cog"
               size="sm"
               square
-              :title="t('nav.settings')"
+              :title="$t('nav.settings')"
               :ui="{ leadingIcon: open ? 'origin-center transition-transform duration-300 ease-out rotate-180' : 'origin-center transition-transform duration-300 ease-out group-hover:rotate-180' }"
               variant="outline"
             />
@@ -80,7 +80,9 @@
 <script setup lang="ts">
 import { en, sv } from "@nuxt/ui/locale"
 
-const { locale, t } = useSiteI18n()
+const route = useRoute()
+const { locale } = useI18n()
+const localePath = useLocalePath()
 const colorMode = useColorMode()
 const uiLocales = [en, sv]
 
@@ -91,7 +93,7 @@ const themes = [
 ] as const
 
 const settingsItems = computed(() => [
-  { type: "label" as const, label: t("nav.language") },
+  { type: "label" as const, label: $t("nav.language") },
   ...uiLocales.map(item => ({
     label: item.name,
     flag: item.code,
@@ -99,13 +101,18 @@ const settingsItems = computed(() => [
     checked: locale.value === item.code,
     onSelect: (event: Event) => event.preventDefault(),
     onUpdateChecked: () => {
-      locale.value = item.code
+      void navigateTo(localePath({
+        name: route.name,
+        params: route.params,
+        query: route.query,
+        hash: route.hash,
+      }, item.code))
     },
   })),
   { type: "separator" as const },
-  { type: "label" as const, label: t("nav.theme") },
+  { type: "label" as const, label: $t("nav.theme") },
   ...themes.map(theme => ({
-    label: t(theme.label),
+    label: $t(theme.label),
     icon: theme.icon,
     type: "checkbox" as const,
     checked: colorMode.preference === theme.value,
@@ -117,13 +124,13 @@ const settingsItems = computed(() => [
 ])
 
 const items = computed(() => [
-  { label: t("nav.home"), icon: "i-mdi-home", to: "/", exact: true },
-  { label: t("nav.timeline"), icon: "i-mdi-format-list-text", to: "/timeline", exact: true },
-  { label: t("nav.about"), icon: "i-mdi-file-document", to: "/statutes", exact: true },
+  { label: $t("nav.home"), icon: "i-mdi-home", to: localePath("/"), exact: true },
+  { label: $t("nav.timeline"), icon: "i-mdi-format-list-text", to: localePath("/timeline"), exact: true },
+  { label: $t("nav.about"), icon: "i-mdi-file-document", to: localePath("/statutes"), exact: true },
 ])
 
 const menuItems = computed(() => [
   ...items.value,
-  { label: t("nav.join"), icon: "i-mdi-account-plus", to: "/join", exact: true },
+  { label: $t("nav.join"), icon: "i-mdi-account-plus", to: localePath("/join"), exact: true },
 ])
 </script>

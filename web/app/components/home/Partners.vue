@@ -7,9 +7,9 @@
       <UPageHeader
         class="border-0 py-0"
         :as="{ title: 'h2' }"
-        :description="t('partners.intro')"
-        :headline="t('partners.caption')"
-        :title="t('partners.title')"
+        :description="$t('partners.intro')"
+        :headline="$t('partners.caption')"
+        :title="$t('partners.title')"
       />
 
       <div class="md:col-span-2">
@@ -39,7 +39,7 @@
           class="mt-4 px-0"
           color="primary"
           variant="link"
-          :label="expanded ? t('partners.show_less') : t('partners.show_all', { count: hiddenCount })"
+          :label="expanded ? $t('partners.show_less') : $t('partners.show_all', { count: hiddenCount })"
           @click="expanded = !expanded"
         />
       </div>
@@ -48,7 +48,6 @@
 </template>
 
 <script setup lang="ts">
-const { t } = useSiteI18n()
 const { config } = useWebConfig()
 const expanded = ref(false)
 const partners = computed(() => config.value.partners)

@@ -53,10 +53,20 @@ function inlineScriptHashes(html: string) {
 }
 
 export default defineNuxtConfig({
-  modules: ["@nuxt/ui", "@nuxtjs/sitemap"],
+  modules: ["@nuxt/ui", "@nuxtjs/i18n", "@nuxtjs/seo"],
   site: {
     url: "https://zyner.org",
     name: "Zyner",
+    defaultLocale: "sv-SE",
+    separator: "-",
+  },
+  seo: {
+    meta: {
+      author: "Zyner",
+      keywords: "Zyner, IT, förening, IT-intresse, kunskap, nätverk",
+      ogImage: "https://s3.zyner.org/frontpage/assets/hero.png",
+      ogImageSecureUrl: "https://s3.zyner.org/frontpage/assets/hero.png",
+    },
   },
   sitemap: {
     zeroRuntime: true,
@@ -120,10 +130,17 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      htmlAttrs: { lang: "sv" },
-      title: "Zyner - Ideell förening för IT-entusiaster",
       link: [{ rel: "icon", href: "https://s3.zyner.org/brand/logo.svg" }],
     },
+  },
+  i18n: {
+    baseUrl: "https://zyner.org",
+    defaultLocale: "sv",
+    locales: [
+      { code: "en", language: "en-US", file: "en-US.json" },
+      { code: "sv", language: "sv-SE", file: "sv-SE.json" },
+    ],
+    strategy: "prefix",
   },
   colorMode: {
     classSuffix: "",

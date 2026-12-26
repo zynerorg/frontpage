@@ -5,17 +5,17 @@
         <UPageHeader
           class="border-0 py-0"
           :as="{ title: 'h2' }"
-          :description="t('services.intro')"
-          :headline="t('services.caption')"
-          :title="t('services.title')"
+          :description="$t('services.intro')"
+          :headline="$t('services.caption')"
+          :title="$t('services.title')"
         />
 
         <UButton
           class="mt-6"
           color="primary"
-          to="/join"
+          :to="localePath('/join')"
         >
-          {{ t("services.btn_request") }}
+          {{ $t("services.btn_request") }}
         </UButton>
       </div>
 
@@ -38,8 +38,8 @@
           </template>
 
           <template #description>
-            <span class="block text-default">{{ t(service.text) }}</span>
-            <span class="block text-muted">{{ t("services.our_service") }}</span>
+            <span class="block text-default">{{ $t(service.text) }}</span>
+            <span class="block text-muted">{{ $t("services.our_service") }}</span>
             <span class="block text-muted">{{ service.host }}</span>
           </template>
         </UPageCard>
@@ -49,7 +49,7 @@
 </template>
 
 <script setup lang="ts">
-const { t } = useSiteI18n()
+const localePath = useLocalePath()
 
 const services = [
   {
