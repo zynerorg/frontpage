@@ -4,7 +4,7 @@
     title="Zyner"
     toggle-side="left"
     :ui="{
-      container: 'max-w-none justify-start!',
+      container: 'justify-start!',
       left: 'lg:flex-none!',
       center: 'lg:ms-6',
       right: 'ms-auto lg:flex-none!',
