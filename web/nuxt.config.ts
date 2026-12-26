@@ -53,7 +53,7 @@ function inlineScriptHashes(html: string) {
 }
 
 export default defineNuxtConfig({
-  modules: ["@nuxt/ui", "@nuxt/content", "@nuxt/image", "@nuxtjs/i18n", "@nuxtjs/seo"],
+  modules: ["@nuxt/ui", "@nuxt/content", "@nuxtjs/i18n", "@nuxtjs/seo"],
   site: {
     url: "https://zyner.org",
     name: "Zyner",
@@ -75,9 +75,6 @@ export default defineNuxtConfig({
     experimental: {
       sqliteConnector: "native",
     },
-  },
-  image: {
-    domains: ["s3.zyner.org"],
   },
   css: ["~/assets/css/main.css"],
   compatibilityDate: "2026-12-21",
