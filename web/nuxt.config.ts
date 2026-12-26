@@ -128,6 +128,14 @@ export default defineNuxtConfig({
       isCustomElement: tag => tag === "altcha-widget",
     },
   },
+  vite: {
+    vue: {
+      features: {
+        // Scope ids must ignore source. Nuxt i18n rewrites <script setup> before one production compile and not the other.
+        componentIdGenerator: "filepath",
+      },
+    },
+  },
   app: {
     head: {
       link: [{ rel: "icon", href: "https://s3.zyner.org/brand/logo.svg" }],
