@@ -3,28 +3,28 @@
     <div class="mx-auto flex w-full max-w-6xl flex-col items-center gap-10 lg:flex-row lg:items-start lg:justify-center lg:gap-16">
       <div class="w-full max-w-xl lg:shrink-0">
         <UPageHeader
-          :description="t('join.invoice')"
-          :headline="t('join.form_caption')"
-          :title="t('join.title')"
+          :description="$t('join.invoice')"
+          :headline="$t('join.form_caption')"
+          :title="$t('join.title')"
         />
 
         <UPageBody>
         <UAlert
           v-if="done"
           color="success"
-          :description="t('join.success')"
+          :description="$t('join.success')"
           variant="subtle"
         />
 
         <form v-else ref="formRef" novalidate @submit.prevent="submit">
           <p v-if="stepName === 'services'" class="mb-4 text-pretty text-muted">
-            {{ t("join.more") }}
+            {{ $t("join.more") }}
           </p>
           <p v-else-if="stepName === 'vm'" class="mb-4 text-pretty text-muted">
-            {{ t("join.vm_step") }}
+            {{ $t("join.vm_step") }}
           </p>
           <p v-else-if="stepName === 'review'" class="mb-4 text-pretty text-muted">
-            {{ t("join.review_step") }}
+            {{ $t("join.review_step") }}
           </p>
 
           <UStepper
@@ -44,13 +44,13 @@
             <UFormField
               :class="{ 'join-error': errors.email }"
               :error="errors.email"
-              :label="t('join.email')"
+              :label="$t('join.email')"
             >
               <UInput
                 v-model="values.email"
                 autocomplete="email"
                 class="w-full"
-                :placeholder="t('join.email_placeholder')"
+                :placeholder="$t('join.email_placeholder')"
                 type="email"
               />
             </UFormField>
@@ -58,20 +58,20 @@
             <UFormField
               :class="{ 'join-error': errors.name }"
               :error="errors.name"
-              :label="t('join.name')"
+              :label="$t('join.name')"
             >
               <UInput
                 v-model="values.name"
                 autocomplete="name"
                 class="w-full"
-                :placeholder="t('join.name_placeholder')"
+                :placeholder="$t('join.name_placeholder')"
               />
             </UFormField>
 
             <UFormField
               :class="{ 'join-error': errors.phone }"
               :error="errors.phone"
-              :label="t('join.phone')"
+              :label="$t('join.phone')"
             >
               <div
                 class="flex items-center rounded-md bg-default ring ring-inset focus-within:ring-2"
@@ -105,13 +105,13 @@
             <UFormField
               :class="{ 'join-error': errors.address }"
               :error="errors.address"
-              :label="t('join.address')"
+              :label="$t('join.address')"
             >
               <UInput
                 v-model="values.address"
                 autocomplete="street-address"
                 class="w-full"
-                :placeholder="t('join.address_placeholder')"
+                :placeholder="$t('join.address_placeholder')"
               />
             </UFormField>
 
@@ -120,7 +120,7 @@
                 class="sm:col-span-5"
                 :class="{ 'join-error': errors.postalCode }"
                 :error="errors.postalCode"
-                :label="t('join.postal')"
+                :label="$t('join.postal')"
               >
                 <UInput
                   v-model="values.postalCode"
@@ -133,7 +133,7 @@
                 class="sm:col-span-7"
                 :class="{ 'join-error': errors.city }"
                 :error="errors.city"
-                :label="t('join.city')"
+                :label="$t('join.city')"
               >
                 <UInput
                   v-model="values.city"
@@ -146,7 +146,7 @@
             <UFormField
               :class="{ 'join-error': errors.country }"
               :error="errors.country"
-              :label="t('join.country')"
+              :label="$t('join.country')"
             >
               <USelect
                 v-model="values.country"
@@ -155,7 +155,7 @@
                 class="w-full"
                 :items="phoneCountries"
                 label-key="name"
-                :placeholder="t('join.country')"
+                :placeholder="$t('join.country')"
                 value-key="code"
               />
             </UFormField>
@@ -190,8 +190,8 @@
             <UFormField
               :class="{ 'join-error': errors.username }"
               :error="errors.username"
-              :help="t('join.username_hint')"
-              :label="t('join.username')"
+              :help="$t('join.username_hint')"
+              :label="$t('join.username')"
             >
               <UInput
                 v-model="values.username"
@@ -203,7 +203,7 @@
             <UFormField
               :class="{ 'join-error': errors.distro }"
               :error="errors.distro"
-              :label="t('join.distro')"
+              :label="$t('join.distro')"
             >
               <USelect
                 v-model="values.distro"
@@ -218,16 +218,16 @@
               v-if="values.distro === 'custom'"
               :class="{ 'join-error': errors.distroCustom }"
               :error="errors.distroCustom"
-              :label="t('join.distro_custom')"
+              :label="$t('join.distro_custom')"
             >
               <UInput v-model="values.distroCustom" class="w-full" />
             </UFormField>
 
-            <UFormField :label="t('join.login')">
+            <UFormField :label="$t('join.login')">
               <UToggleGroup
                 active-color="primary"
                 active-variant="solid"
-                :aria-label="t('join.login')"
+                :aria-label="$t('join.login')"
                 attached
                 class="w-full"
                 color="neutral"
@@ -242,8 +242,8 @@
               v-if="values.login !== 'password'"
               :class="{ 'join-error': errors.sshKey }"
               :error="errors.sshKey"
-              :help="t('join.ssh_hint')"
-              :label="t('join.ssh')"
+              :help="$t('join.ssh_hint')"
+              :label="$t('join.ssh')"
             >
               <UTextarea
                 v-model="values.sshKey"
@@ -255,7 +255,7 @@
             <UAlert
               v-else
               color="neutral"
-              :description="t('join.password_notice')"
+              :description="$t('join.password_notice')"
               variant="subtle"
             />
           </div>
@@ -284,10 +284,10 @@
           </div>
 
           <p class="mt-6 text-sm text-pretty text-muted">
-            {{ t("join.statutes_before") }}<ULink
+            {{ $t("join.statutes_before") }}<ULink
               class="text-primary underline"
-              to="/statutes"
-            >{{ t("join.statutes") }}</ULink>.
+              :to="localePath('/statutes')"
+            >{{ $t("join.statutes") }}</ULink>.
           </p>
 
           <ClientOnly>
@@ -307,7 +307,7 @@
             <UButton
               v-if="step > 0"
               color="neutral"
-              :label="t('join.back')"
+              :label="$t('join.back')"
               type="button"
               variant="outline"
               @click="back"
@@ -316,14 +316,14 @@
             <UButton
               v-if="step < steps.length - 1"
               class="ms-auto"
-              :label="t('join.next')"
+              :label="$t('join.next')"
               type="button"
               @click="next"
             />
             <UButton
               v-else
               class="ms-auto"
-              :label="t('join.submit')"
+              :label="$t('join.submit')"
               :loading="sending"
               type="submit"
             />
@@ -333,7 +333,7 @@
             v-if="failed"
             class="mt-3"
             color="error"
-            :description="captchaFailed ? t('join.captcha_error') : t('join.error')"
+            :description="captchaFailed ? $t('join.captcha_error') : $t('join.error')"
             variant="subtle"
           />
         </form>
@@ -343,8 +343,8 @@
       <aside class="w-full max-w-md">
         <UPageHeader
           :as="{ title: 'h2' }"
-          :headline="t('join.faq_caption')"
-          :title="t('join.faq_title')"
+          :headline="$t('join.faq_caption')"
+          :title="$t('join.faq_title')"
         />
 
         <UPageBody>
@@ -352,14 +352,14 @@
           v-for="item in faq"
           :key="item"
           orientation="vertical"
-          :title="t(`join.faq.${item}_q`)"
+          :title="$t(`join.faq.${item}_q`)"
         >
           <template #description>
             <template v-if="item === 'contact' || item === 'member'">
-              {{ t(`join.faq.${item}_a`) }}<ULink class="text-primary underline" to="mailto:ops@zyner.org">ops@zyner.org</ULink>.
+              {{ $t(`join.faq.${item}_a`) }}<ULink class="text-primary underline" to="mailto:ops@zyner.org">ops@zyner.org</ULink>.
             </template>
             <template v-else>
-              {{ t(`join.faq.${item}_a`) }}
+              {{ $t(`join.faq.${item}_a`) }}
             </template>
           </template>
         </UPageFeature>
@@ -415,7 +415,8 @@ function flagAvatar(code?: string) {
   }
 }
 
-const { locale, t } = useSiteI18n()
+const { locale } = useI18n()
+const localePath = useLocalePath()
 const route = useRoute()
 const formRef = useTemplateRef<HTMLFormElement>("formRef")
 const sending = ref(false)
@@ -456,18 +457,18 @@ const stepName = computed(() => steps.value[step.value])
 
 const stepItems = computed<StepItem[]>(() =>
   steps.value.map((name, index) => ({
-    title: t(`join.${name}`),
+    title: $t(`join.${name}`),
     icon: stepIcons[name],
     index,
   })),
 )
 
 const phoneCountries = computed(() => [
-  { code: "SE", prefix: "+46", name: t("join.phone_se"), avatar: flagAvatar("SE") },
-  { code: "NO", prefix: "+47", name: t("join.phone_no"), avatar: flagAvatar("NO") },
-  { code: "FI", prefix: "+358", name: t("join.phone_fi"), avatar: flagAvatar("FI") },
-  { code: "DK", prefix: "+45", name: t("join.phone_dk"), avatar: flagAvatar("DK") },
-  { code: "US", prefix: "+1", name: t("join.phone_us"), avatar: flagAvatar("US") },
+  { code: "SE", prefix: "+46", name: $t("join.phone_se"), avatar: flagAvatar("SE") },
+  { code: "NO", prefix: "+47", name: $t("join.phone_no"), avatar: flagAvatar("NO") },
+  { code: "FI", prefix: "+358", name: $t("join.phone_fi"), avatar: flagAvatar("FI") },
+  { code: "DK", prefix: "+45", name: $t("join.phone_dk"), avatar: flagAvatar("DK") },
+  { code: "US", prefix: "+1", name: $t("join.phone_us"), avatar: flagAvatar("US") },
 ])
 
 const phoneCountry = computed(() =>
@@ -487,43 +488,43 @@ const phoneItems = computed(() => [phoneCountries.value.map(country => ({
 const distros = computed(() =>
   distroIds.map(id => ({
     value: id,
-    label: t(`join.distros.${id}`),
+    label: $t(`join.distros.${id}`),
   })),
 )
 
 const loginItems = computed(() => [
-  { label: t("join.login_ssh"), value: "ssh", type: "button" },
-  { label: t("join.login_password"), value: "password", type: "button" },
+  { label: $t("join.login_ssh"), value: "ssh", type: "button" },
+  { label: $t("join.login_password"), value: "password", type: "button" },
 ])
 
 const options = computed(() => [
-  { key: "vm" as const, title: t("join.vm"), help: t("join.vm_help") },
-  { key: "mailcow" as const, title: "Mailcow", help: t("join.mailcow_help") },
-  { key: "idp" as const, title: t("join.idp"), help: t("join.idp_help") },
+  { key: "vm" as const, title: $t("join.vm"), help: $t("join.vm_help") },
+  { key: "mailcow" as const, title: "Mailcow", help: $t("join.mailcow_help") },
+  { key: "idp" as const, title: $t("join.idp"), help: $t("join.idp_help") },
 ])
 
 const review = computed(() => {
-  const yes = t("join.yes")
-  const no = t("join.no")
+  const yes = $t("join.yes")
+  const no = $t("join.no")
   const groups = [
     {
-      title: t("join.details"),
+      title: $t("join.details"),
       rows: [
-        { label: t("join.name"), value: values.name.trim(), cols: 6 },
-        { label: t("join.phone"), value: phoneNumber(), cols: 6 },
-        { label: t("join.email"), value: values.email.trim(), cols: 12 },
-        { label: t("join.address"), value: values.address.trim(), cols: 12 },
-        { label: t("join.postal"), value: values.postalCode.trim(), cols: 4 },
-        { label: t("join.city"), value: values.city.trim(), cols: 4 },
-        { label: t("join.country"), value: countryName(), cols: 4 },
+        { label: $t("join.name"), value: values.name.trim(), cols: 6 },
+        { label: $t("join.phone"), value: phoneNumber(), cols: 6 },
+        { label: $t("join.email"), value: values.email.trim(), cols: 12 },
+        { label: $t("join.address"), value: values.address.trim(), cols: 12 },
+        { label: $t("join.postal"), value: values.postalCode.trim(), cols: 4 },
+        { label: $t("join.city"), value: values.city.trim(), cols: 4 },
+        { label: $t("join.country"), value: countryName(), cols: 4 },
       ],
     },
     {
-      title: t("join.services"),
+      title: $t("join.services"),
       rows: [
-        { label: t("join.vm"), value: values.vm ? yes : no, cols: 4 },
+        { label: $t("join.vm"), value: values.vm ? yes : no, cols: 4 },
         { label: "Mailcow", value: values.mailcow ? yes : no, cols: 4 },
-        { label: t("join.idp"), value: values.idp ? yes : no, cols: 4 },
+        { label: $t("join.idp"), value: values.idp ? yes : no, cols: 4 },
       ],
     },
   ]
@@ -534,14 +535,14 @@ const review = computed(() => {
 
   const distro = distros.value.find(item => item.value === values.distro)
   const vm = [
-    { label: t("join.username"), value: values.username.trim(), cols: 6 },
+    { label: $t("join.username"), value: values.username.trim(), cols: 6 },
     {
-      label: t("join.login"),
-      value: values.login === "password" ? t("join.login_password") : t("join.login_ssh"),
+      label: $t("join.login"),
+      value: values.login === "password" ? $t("join.login_password") : $t("join.login_ssh"),
       cols: 6,
     },
     {
-      label: t("join.distro"),
+      label: $t("join.distro"),
       value: values.distro === "custom" ? values.distroCustom.trim() : (distro?.label ?? ""),
       cols: 12,
     },
@@ -549,13 +550,13 @@ const review = computed(() => {
 
   if (values.login !== "password") {
     vm.splice(2, 0, {
-      label: t("join.ssh"),
+      label: $t("join.ssh"),
       value: values.sshKey.trim(),
       cols: 12,
     })
   }
 
-  groups.push({ title: t("join.vm"), rows: vm })
+  groups.push({ title: $t("join.vm"), rows: vm })
   return groups
 })
 
@@ -641,57 +642,57 @@ function countryName() {
 }
 
 function required(value: string) {
-  return value.trim().length > 0 || t("join.required")
+  return value.trim().length > 0 || $t("join.required")
 }
 
 function emailRule(value: string) {
   const email = value.trim()
 
   if (!email) {
-    return t("join.required")
+    return $t("join.required")
   }
 
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || t("join.email_invalid")
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || $t("join.email_invalid")
 }
 
 function phoneRule() {
   if (!values.phonePrefix.trim() || !values.phone.trim()) {
-    return t("join.required")
+    return $t("join.required")
   }
 
-  return /^\+[1-9]\d{7,14}$/.test(phoneNumber()) || t("join.phone_invalid")
+  return /^\+[1-9]\d{7,14}$/.test(phoneNumber()) || $t("join.phone_invalid")
 }
 
 function countryRule(value: string | null) {
-  return phoneCountries.value.some(country => country.code === value) || t("join.required")
+  return phoneCountries.value.some(country => country.code === value) || $t("join.required")
 }
 
 function usernameRule(value: string) {
   const name = value.trim()
 
   if (!name) {
-    return t("join.required")
+    return $t("join.required")
   }
 
-  return /^[a-z][a-z0-9-]{0,31}$/.test(name) || t("join.username_invalid")
+  return /^[a-z][a-z0-9-]{0,31}$/.test(name) || $t("join.username_invalid")
 }
 
 function sshRule(value: string) {
   const key = value.trim()
 
   if (!key) {
-    return t("join.required")
+    return $t("join.required")
   }
 
   if (/private key/i.test(key) || !/^(ssh-|ecdsa-sha2-|sk-)/.test(key)) {
-    return t("join.ssh_invalid")
+    return $t("join.ssh_invalid")
   }
 
   return true
 }
 
 function distroRule(value: string) {
-  return distroIds.includes(value as DistroId) || t("join.required")
+  return distroIds.includes(value as DistroId) || $t("join.required")
 }
 
 function check(field: Field, result: true | string) {

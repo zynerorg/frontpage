@@ -7,9 +7,9 @@
       <UPageHeader
         class="border-0 py-0"
         :as="{ title: 'h2' }"
-        :description="t('team.intro')"
-        :headline="t('team.caption')"
-        :title="t('team.title')"
+        :description="$t('team.intro')"
+        :headline="$t('team.caption')"
+        :title="$t('team.title')"
       />
 
       <UPageGrid as="ul" class="gap-3 sm:grid-cols-1 md:col-span-2 lg:grid-cols-2 2xl:grid-cols-3">
@@ -82,7 +82,6 @@
 <script setup lang="ts">
 import type { User as Member } from "~/composables/web-config"
 
-const { t } = useSiteI18n()
 const { config } = useWebConfig()
 
 const members = computed(() => config.value.users)
@@ -112,10 +111,10 @@ function photoAlt(member: Member) {
   const role = primaryRole(member)
 
   if (role) {
-    return t("team.photo_alt", { name: member.name, role })
+    return $t("team.photo_alt", { name: member.name, role })
   }
 
-  return t("team.photo_alt_name", { name: member.name })
+  return $t("team.photo_alt_name", { name: member.name })
 }
 
 function profileLinks(member: Member) {

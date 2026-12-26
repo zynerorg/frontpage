@@ -12,54 +12,58 @@ const home = {
 }
 
 export function usePageSeo() {
-  const { locale, t } = useSiteI18n()
+  const { locale, t: $t } = useI18n()
+  const localePath = useLocalePath()
   const route = useRoute()
+  const routeBaseName = useRouteBaseName()
   const { frontmatter } = splitFrontmatter(source)
   const canonical = computed(() => `https://zyner.org${route.path}`)
 
   const page = computed(() => {
-    if (route.path === "/timeline") {
-      const title = t("timeline.title")
+    const name = routeBaseName(route)
+
+    if (name === "timeline") {
+      const title = $t("timeline.title")
       return {
         documentTitle: `${title} - Zyner`,
         title,
-        description: t("timeline.intro"),
+        description: $t("timeline.intro"),
       }
     }
 
-    if (route.path === "/join") {
-      const title = t("join.title")
+    if (name === "join") {
+      const title = $t("join.title")
       return {
         documentTitle: `${title} - Zyner`,
         title,
-        description: t("join.invoice"),
+        description: $t("join.invoice"),
       }
     }
 
-    if (route.path === "/statutes") {
-      const title = t("statutes.title")
+    if (name === "statutes") {
+      const title = $t("statutes.title")
       return {
         documentTitle: `${title} - Zyner`,
         title,
-        description: statutesAdoption(t, frontmatter),
+        description: statutesAdoption($t, frontmatter),
       }
     }
 
-    if (route.path === "/statutes/edit") {
-      const title = t("statutes.propose_title")
+    if (name === "statutes-edit") {
+      const title = $t("statutes.propose_title")
       return {
         documentTitle: `${title} - Zyner`,
         title,
-        description: t("statutes.propose_help"),
+        description: $t("statutes.propose_help"),
       }
     }
 
     if (locale.value === "en") {
-      const title = `Zyner - ${t("hero.title")}`
+      const title = `Zyner - ${$t("hero.title")}`
       return {
         documentTitle: title,
         title,
-        description: t("hero.subtitle"),
+        description: $t("hero.subtitle"),
       }
     }
 
@@ -88,8 +92,8 @@ export function usePageSeo() {
         {
           type: 1,
           components: [
-            { type: 2, style: 5, label: t("nav.join"), url: "https://zyner.org/join" },
-            { type: 2, style: 5, label: t("nav.about"), url: "https://zyner.org/statutes" },
+            { type: 2, style: 5, label: $t("nav.join"), url: `https://zyner.org${localePath("/join")}` },
+            { type: 2, style: 5, label: $t("nav.about"), url: `https://zyner.org${localePath("/statutes")}` },
           ],
         },
       ],

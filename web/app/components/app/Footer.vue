@@ -9,7 +9,7 @@
     }"
   >
     <template #left>
-      <NuxtLink class="hidden shrink-0 lg:block" to="/">
+      <NuxtLinkLocale class="hidden shrink-0 lg:block" to="/">
         <img
           alt="Zyner logo"
           class="size-10 rounded-lg"
@@ -17,14 +17,14 @@
           width="40"
           src="https://s3.zyner.org/brand/logo.svg"
         >
-      </NuxtLink>
+      </NuxtLinkLocale>
 
       <div class="flex flex-col items-start gap-1 text-start text-sm">
         <p>© {{ year }} Zyner</p>
         <p class="hidden text-muted lg:block">
-          {{ t("footer.org", { number: "802551-0390" }) }}
+          {{ $t("footer.org", { number: "802551-0390" }) }}
           ·
-          <NuxtLink class="text-muted hover:text-default" to="/statutes">{{ t("nav.about") }}</NuxtLink>
+          <NuxtLinkLocale class="text-muted hover:text-default" to="/statutes">{{ $t("nav.about") }}</NuxtLinkLocale>
         </p>
       </div>
     </template>
@@ -66,7 +66,6 @@
 </template>
 
 <script setup lang="ts">
-const { t } = useSiteI18n()
 const year = new Date().getFullYear()
 
 const socials = [

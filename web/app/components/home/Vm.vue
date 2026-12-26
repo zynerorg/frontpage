@@ -5,17 +5,17 @@
         <UPageHeader
           class="border-0 py-0"
           :as="{ title: 'h2' }"
-          :description="t('vm.intro')"
-          :headline="t('vm.caption')"
-          :title="t('vm.title')"
+          :description="$t('vm.intro')"
+          :headline="$t('vm.caption')"
+          :title="$t('vm.title')"
         />
 
         <UButton
           class="mt-6 max-w-full whitespace-normal"
           color="primary"
-          to="/join?vm=1"
+          :to="localePath({ path: '/join', query: { vm: '1' } })"
         >
-          {{ t("vm.btn_request") }}
+          {{ $t("vm.btn_request") }}
         </UButton>
       </div>
 
@@ -35,7 +35,7 @@
         </ul>
 
         <h3 class="mt-10 text-lg font-semibold text-highlighted">
-          {{ t("vm.use") }}
+          {{ $t("vm.use") }}
         </h3>
 
         <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -54,8 +54,8 @@
             </template>
 
             <template #description>
-              <span class="block text-default">{{ t(`vm.examples.${project.key}`) }}</span>
-              <span class="block text-muted">{{ t("vm.project_website") }}</span>
+              <span class="block text-default">{{ $t(`vm.examples.${project.key}`) }}</span>
+              <span class="block text-muted">{{ $t("vm.project_website") }}</span>
             </template>
 
             <template #leading>
@@ -65,7 +65,7 @@
         </ul>
 
         <p v-if="expanded" class="mt-4 text-sm text-toned">
-          {{ t("vm.more_examples") }}
+          {{ $t("vm.more_examples") }}
           <ULink
             class="text-primary"
             target="_blank"
@@ -81,7 +81,7 @@
           class="mt-4 px-0"
           color="primary"
           variant="link"
-          :label="expanded ? t('vm.show_less') : t('vm.show_all', { count: hiddenCount })"
+          :label="expanded ? $t('vm.show_less') : $t('vm.show_all', { count: hiddenCount })"
           @click="expanded = !expanded"
         />
       </div>
@@ -90,18 +90,18 @@
 </template>
 
 <script setup lang="ts">
-const { t } = useSiteI18n()
+const localePath = useLocalePath()
 const expanded = ref(false)
 const isNarrow = ref(false)
 
 const specs = computed(() => [
-  { value: t("vm.threads.value"), label: t("vm.threads.label") },
-  { value: t("vm.memory.value"), label: t("vm.memory.label") },
-  { value: t("vm.boot.value"), label: t("vm.boot.label") },
-  { value: t("vm.data.value"), label: t("vm.data.label") },
-  { value: t("vm.ipv4.value"), label: t("vm.ipv4.label") },
-  { value: t("vm.ipv6.value"), label: t("vm.ipv6.label") },
-  { value: t("vm.bgp.value"), label: t("vm.bgp.label") },
+  { value: $t("vm.threads.value"), label: $t("vm.threads.label") },
+  { value: $t("vm.memory.value"), label: $t("vm.memory.label") },
+  { value: $t("vm.boot.value"), label: $t("vm.boot.label") },
+  { value: $t("vm.data.value"), label: $t("vm.data.label") },
+  { value: $t("vm.ipv4.value"), label: $t("vm.ipv4.label") },
+  { value: $t("vm.ipv6.value"), label: $t("vm.ipv6.label") },
+  { value: $t("vm.bgp.value"), label: $t("vm.bgp.label") },
 ])
 
 const examples = [
