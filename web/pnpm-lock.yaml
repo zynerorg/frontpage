@@ -229,7 +229,7 @@ importers:
         version: 6.2.1(947d7406fe4f38eb6d44834ad44fe8d7)
       altcha:
         specifier: ^3.9.1
-        version: 3.9.1
+        version: 3.9.2
       html-to-pdfmake:
         specifier: ^3.0.0
         version: 3.0.0
@@ -3372,8 +3372,8 @@ packages:
   alien-signals@3.2.1:
     resolution: {integrity: sha512-I8FjmltrfnDFoZedi5CG8DghVYNhzb/Ijluz7tCSJH0xpd0484Kowhbb1XDYOxfJpU1p5wnM2X54dA+IfGyD1g==}
 
-  altcha@3.9.1:
-    resolution: {integrity: sha512-OyAJ3FXt4kOfzclyLBPL7hch4U/0+CdabKmYbuWjPKme3NF5Kwv7gI0lENOAee/TtB2uX/a8BRVUcxxSNjpyOA==}
+  altcha@3.9.2:
+    resolution: {integrity: sha512-zF6e/qYxk4X8DvMmifFIG8ah6ZFNg/9861K9YGEqKL3/bKQCFSaU4JBwJ4JktIUmN4YUnOW1NvMiKdd8qC0MDA==}
 
   ansi-regex@6.6.0:
     resolution: {integrity: sha512-XZ5apbzreCbXSKwPjJstu8R0zOi247w3XYwWxtwBXgpZrCyc1Ka7p9/xY0A9/diMewmHbEKz+FIraWaEWjlN5g==}
@@ -10262,7 +10262,7 @@ snapshots:
 
   alien-signals@3.2.1: {}
 
-  altcha@3.9.1:
+  altcha@3.9.2:
     dependencies:
       hash-wasm: 4.13.0
 
