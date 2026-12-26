@@ -4,11 +4,7 @@
     title="Zyner"
     toggle-side="left"
     :ui="{
-      container: 'justify-start!',
-      left: 'lg:flex-none!',
       title: 'items-center gap-3',
-      center: 'lg:ms-6',
-      right: 'ms-auto lg:flex-none!',
     }"
   >
     <template #title>
