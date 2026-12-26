@@ -120,6 +120,13 @@ export default defineNuxtConfig({
     },
   },
   vite: {
+    build: {
+      assetsInlineLimit(file) {
+        if (file.endsWith(".woff2") || file.endsWith(".woff")) {
+          return false
+        }
+      },
+    },
     vue: {
       features: {
         // Scope ids must ignore source. Nuxt i18n rewrites <script setup> before one production compile and not the other.

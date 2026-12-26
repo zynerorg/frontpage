@@ -50,7 +50,7 @@ export default defineNitroPlugin(() => {
       "default-src 'self'",
       "base-uri 'self'",
       "object-src 'none'",
-      `script-src 'self' 'nonce-${nonce}'`,
+      `script-src 'self' 'nonce-${nonce}' 'wasm-unsafe-eval'`,
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' https://s3.zyner.org data:",
       "font-src 'self'",
