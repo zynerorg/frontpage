@@ -4,6 +4,7 @@
     "timeline": "Tidslinje",
     "about": "Stadgar",
     "join": "Bli medlem",
+    "vms": "Virtuella maskiner",
     "language": "Byt språk",
     "theme": "Tema",
     "theme_dark": "Mörkt",
@@ -13,6 +14,34 @@
   },
   "footer": {
     "org": "Org.nr {number}"
+  },
+  "vms": {
+    "intro": "Starta, stoppa och öppna konsolen för varje maskin.",
+    "running": "Igång",
+    "stopped": "Stoppad",
+    "cpu": "Processor",
+    "cpu_value": "{count} trådar",
+    "memory": "Minne",
+    "memory_value": "{count} GB",
+    "disk": "Disk",
+    "disk_value": "{count} GB",
+    "details": "Detaljer",
+    "network": "Nätverk",
+    "storage": "Lagring",
+    "usage": "Användning",
+    "iso": "ISO",
+    "iso_none": "Ingen ISO monterad",
+    "eject": "Mata ut",
+    "back": "Alla virtuella maskiner",
+    "start": "Starta",
+    "stop": "Stoppa",
+    "restart": "Starta om",
+    "console": "Konsol",
+    "open": "Öppna {name}",
+    "summary": "Starta eller stoppa den här maskinen, öppna konsolen och montera en ISO.",
+    "console_placeholder": "Platshållare för konsolen",
+    "console_stopped": "Starta den virtuella maskinen för att använda konsolen.",
+    "missing": "Den virtuella maskinen finns inte."
   },
   "pages": {
     "index": {
@@ -33,6 +62,14 @@
     "statutes-edit": {
       "title": "Föreslå ändring",
       "description": "Ändra texten och kopiera Markdown till en pull request för web/app/content/stadgar.md."
+    },
+    "vms": {
+      "title": "Virtuella maskiner",
+      "description": "Starta, stoppa och hantera dina virtuella maskiner."
+    },
+    "vms-id": {
+      "title": "Virtuell maskin",
+      "description": "Konsol, ISO och ström för den virtuella maskinen."
     }
   },
   "statutes": {
