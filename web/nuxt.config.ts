@@ -71,6 +71,42 @@ export default defineNuxtConfig({
   sitemap: {
     zeroRuntime: true,
   },
+  schemaOrg: {
+    identity: {
+      type: "Organization",
+      name: "Zyner",
+      legalName: "ZYNER",
+      foundingDate: "2025-02-08",
+      foundingLocation: {
+        "@type": "Place",
+        name: "Eslöv",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Torpstigen 2A lgh 1206",
+          postalCode: "241 32",
+          addressLocality: "Eslöv",
+          addressRegion: "Skåne",
+          addressCountry: "SE",
+        },
+      },
+      url: "https://zyner.org",
+      logo: "https://s3.zyner.org/brand/logo.svg",
+      email: "support@zyner.org",
+      telephone: "+46-10-808-63-53",
+      address: {
+        streetAddress: "Telefonistgatan 11 lgh 1408",
+        postalCode: "224 81",
+        addressLocality: "Lund",
+        addressRegion: "Skåne",
+        addressCountry: "SE",
+      },
+      sameAs: [
+        "https://github.com/zynerorg",
+        "https://hub.docker.com/u/zyner",
+        "https://instagram.com/zynerofficial",
+      ],
+    },
+  },
   content: {
     experimental: {
       sqliteConnector: "native",
