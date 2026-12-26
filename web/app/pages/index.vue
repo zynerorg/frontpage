@@ -5,12 +5,12 @@ definePageMeta({
 </script>
 
 <template>
-  <AppHero />
+  <HomeHero />
   <UContainer>
-    <AppVm />
-    <AppServices />
-    <AppGoals />
-    <AppPartners />
-    <AppTeam />
+    <HomeVm />
+    <HomeServices />
+    <HomeGoals />
+    <HomePartners />
+    <HomeTeam />
   </UContainer>
 </template>
