@@ -4,6 +4,7 @@
     "timeline": "Timeline",
     "about": "Statutes",
     "join": "Become a member",
+    "vms": "Virtual machines",
     "language": "Change language",
     "theme": "Theme",
     "theme_dark": "Dark",
@@ -13,6 +14,34 @@
   },
   "footer": {
     "org": "Org. no. {number}"
+  },
+  "vms": {
+    "intro": "Start, stop, and open the console for each machine.",
+    "running": "Running",
+    "stopped": "Stopped",
+    "cpu": "Processor",
+    "cpu_value": "{count} threads",
+    "memory": "Memory",
+    "memory_value": "{count} GB",
+    "disk": "Disk",
+    "disk_value": "{count} GB",
+    "details": "Details",
+    "network": "Network",
+    "storage": "Storage",
+    "usage": "Usage",
+    "iso": "ISO",
+    "iso_none": "No ISO mounted",
+    "eject": "Eject",
+    "back": "All virtual machines",
+    "start": "Start",
+    "stop": "Stop",
+    "restart": "Restart",
+    "console": "Console",
+    "open": "Open {name}",
+    "summary": "Start or stop this machine, open the console, and mount an ISO.",
+    "console_placeholder": "Console placeholder",
+    "console_stopped": "Start the virtual machine to use the console.",
+    "missing": "That virtual machine does not exist."
   },
   "pages": {
     "index": {
@@ -33,6 +62,14 @@
     "statutes-edit": {
       "title": "Suggest a change",
       "description": "Edit the text, then copy the Markdown into a pull request for web/app/content/stadgar.md."
+    },
+    "vms": {
+      "title": "Virtual machines",
+      "description": "Start, stop, and manage your virtual machines."
+    },
+    "vms-id": {
+      "title": "Virtual machine",
+      "description": "Console, ISO, and power for the virtual machine."
     }
   },
   "statutes": {
