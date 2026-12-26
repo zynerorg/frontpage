@@ -82,7 +82,7 @@
 <script setup lang="ts">
 import type { User as Member } from "~/composables/web-config"
 
-const { config } = useWebConfig()
+const { config } = await useWebConfig()
 
 const members = computed(() => config.value.users)
 const roles = computed(() => config.value.roles)

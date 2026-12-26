@@ -48,7 +48,7 @@
 </template>
 
 <script setup lang="ts">
-const { config } = useWebConfig()
+const { config } = await useWebConfig()
 const expanded = ref(false)
 const partners = computed(() => config.value.partners)
 const hasPopular = computed(() => partners.value.some(partner => partner.popular))

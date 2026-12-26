@@ -37,29 +37,23 @@ const emptyConfig: WebConfig = {
   users: [],
 }
 
-let pending: Promise<void> | undefined
+export async function useWebConfig() {
+  const { data } = await useAsyncData("web-config", async () => {
+    try {
+      const loaded = await $fetch<Partial<WebConfig>>("/config.json")
 
-export function useWebConfig() {
-  const config = useState<WebConfig>("web-config", () => emptyConfig)
-
-  onMounted(() => {
-    pending ??= loadConfig(config)
+      return {
+        partners: loaded.partners ?? [],
+        roles: loaded.roles ?? [],
+        users: loaded.users ?? [],
+      }
+    }
+    catch {
+      return emptyConfig
+    }
+  }, {
+    default: () => emptyConfig,
   })
 
-  return { config }
-}
-
-async function loadConfig(config: Ref<WebConfig>) {
-  try {
-    const data = await $fetch<Partial<WebConfig>>("/config.json")
-
-    config.value = {
-      partners: data.partners ?? [],
-      roles: data.roles ?? [],
-      users: data.users ?? [],
-    }
-  }
-  catch {
-    config.value = emptyConfig
-  }
+  return { config: computed(() => data.value ?? emptyConfig) }
 }
