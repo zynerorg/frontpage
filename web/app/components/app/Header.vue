@@ -6,6 +6,7 @@
     :ui="{
       container: 'justify-start!',
       left: 'lg:flex-none!',
+      title: 'items-center gap-3',
       center: 'lg:ms-6',
       right: 'ms-auto lg:flex-none!',
     }"
@@ -18,6 +19,7 @@
         width="40"
         src="https://s3.zyner.org/brand/logo.svg"
       >
+      <span class="hidden lg:inline">Zyner</span>
     </template>
 
     <UNavigationMenu :external-icon="false" :items="items" />
