@@ -49,7 +49,7 @@
 
   <UPage>
     <UPageBody>
-      <article lang="sv-SE" ref="article">
+      <article lang="sv-SE">
         <ContentRenderer v-if="document" :value="document" />
       </article>
     </UPageBody>
@@ -68,6 +68,23 @@
     </template>
   </UPage>
 
+  <div v-if="renderingPdf && document" class="hidden" inert>
+    <UTheme
+      :props="{
+        prose: {
+          h1: { anchor: false },
+          h2: { anchor: false },
+          h3: { anchor: false },
+          h4: { anchor: false },
+        },
+      }"
+    >
+      <Suspense @resolve="writePdf">
+        <ContentRenderer ref="pdfSheet" :value="document" />
+      </Suspense>
+    </UTheme>
+  </div>
+
   <ClientOnly>
       <UContentSearch
         :color-mode="false"
@@ -80,11 +97,12 @@
 
 <script setup lang="ts">
 import { statutesAdoption } from "~/stadgar/frontmatter"
-import { downloadStatutesPdf } from "~/stadgar/pdf"
+import { downloadStatutesPdf } from "~/utils/statutes-pdf"
 
 const localePath = useLocalePath()
-const article = useTemplateRef("article")
+const pdfSheet = useTemplateRef("pdfSheet")
 const downloading = ref(false)
+const renderingPdf = ref(false)
 
 const { data: document } = await useAsyncData("statutes-document", () =>
   queryCollection("statutes").first(),
@@ -155,14 +173,24 @@ useHead(() => ({
   ],
 }))
 
-async function downloadPdf() {
-  const html = article.value?.innerHTML
-  if (!html || downloading.value) {
+function downloadPdf() {
+  if (downloading.value || renderingPdf.value || !document.value) {
     return
   }
 
   downloading.value = true
+  renderingPdf.value = true
+}
+
+async function writePdf() {
   try {
+    await nextTick()
+    const root = pdfSheet.value?.$el
+    const html = root instanceof HTMLElement ? root.innerHTML : ""
+    if (!html) {
+      return
+    }
+
     const org = $t("footer.org", { number: "802551-0390" })
     await downloadStatutesPdf({
       html,
@@ -171,6 +199,7 @@ async function downloadPdf() {
       footer: adoption.value ? `${org} · ${adoption.value}` : org,
     })
   } finally {
+    renderingPdf.value = false
     downloading.value = false
   }
 }
