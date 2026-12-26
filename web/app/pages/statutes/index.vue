@@ -96,7 +96,6 @@
 </template>
 
 <script setup lang="ts">
-import { statutesAdoption } from "~/stadgar/frontmatter"
 import { downloadStatutesPdf } from "~/utils/statutes-pdf"
 
 const localePath = useLocalePath()
@@ -108,10 +107,15 @@ const { data: document } = await useAsyncData("statutes-document", () =>
   queryCollection("statutes").first(),
 )
 
-const adoption = computed(() => statutesAdoption($t, {
-  adopted: document.value?.adopted ?? "",
-  meeting: document.value?.meeting ?? "",
-}))
+const adoption = computed(() => {
+  const adopted = document.value?.adopted
+  const meeting = document.value?.meeting
+  if (!adopted || (meeting !== "ordinary" && meeting !== "extraordinary")) {
+    return ""
+  }
+
+  return $t(`statutes.adopted.${meeting}`, { date: adopted })
+})
 
 const { data: sections } = await useAsyncData("statutes-search", () =>
   queryCollectionSearchSections("statutes"),

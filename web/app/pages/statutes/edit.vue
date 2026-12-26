@@ -43,7 +43,6 @@ import type { Crepe, CrepeLocale } from "@milkdown/crepe"
 import "@milkdown/crepe/theme/common/style.css"
 import "@milkdown/crepe/theme/frame.css"
 import source from "~~/content/statutes.md?raw"
-import { splitFrontmatter } from "~/stadgar/frontmatter"
 
 const swedishLocale = {
   "common.confirm": "Bekräfta",
@@ -149,9 +148,9 @@ const help = computed(() => {
 })
 const colorMode = useColorMode()
 const isDark = computed(() => colorMode.value === "dark")
-const published = splitFrontmatter(source)
-const frontmatterText = source.slice(0, source.length - published.body.length)
-const publishedBody = published.body
+const fence = source.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/)
+const frontmatterText = fence?.[0] ?? ""
+const publishedBody = source.slice(frontmatterText.length)
 const bodyDraft = ref(publishedBody)
 const copied = ref(false)
 const root = useTemplateRef("root")
