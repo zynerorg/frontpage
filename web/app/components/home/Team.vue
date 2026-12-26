@@ -126,4 +126,22 @@ function profileLinks(member: Member) {
 function linkIcon(type: string) {
   return linkIcons[type] || "i-mdi-link"
 }
+
+const people = computed(() => members.value.map((member) => {
+  const role = primaryRole(member)
+  const sameAs = profileLinks(member)
+  const email = (member.links ?? []).find(link => link.type === "email")?.link.replace(/^mailto:/, "")
+
+  return definePerson({
+    "@id": `https://zyner.org/#person-${member.id}`,
+    name: member.name,
+    jobTitle: role || undefined,
+    image: member.avatar || undefined,
+    email: email || undefined,
+    sameAs: sameAs.length ? sameAs : undefined,
+    worksFor: { "@id": "https://zyner.org/#identity" },
+  })
+}))
+
+useSchemaOrg(people)
 </script>

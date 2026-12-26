@@ -163,6 +163,14 @@ useSeoMeta({
   twitterDescription: adoption,
 })
 
+useSchemaOrg([
+  defineArticle({
+    headline: title.value,
+    inLanguage: "sv-SE",
+    datePublished: document.value?.adopted,
+  }),
+])
+
 useHead(() => ({
   script: [
     discordPreview({

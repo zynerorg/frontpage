@@ -72,6 +72,7 @@ export default defineNuxtConfig({
     zeroRuntime: true,
   },
   schemaOrg: {
+    reactive: true,
     identity: {
       type: "Organization",
       name: "Zyner",

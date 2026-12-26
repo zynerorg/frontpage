@@ -428,6 +428,16 @@ useSeoMeta({
   twitterDescription: description,
 })
 
+useSchemaOrg(computed(() => [
+  defineWebPage({ "@type": "FAQPage" }),
+  ...faq.map(item => defineQuestion({
+    name: $t(`join.faq.${item}_q`),
+    acceptedAnswer: item === "contact" || item === "member"
+      ? `${$t(`join.faq.${item}_a`)}ops@zyner.org.`
+      : $t(`join.faq.${item}_a`),
+  })),
+]))
+
 useHead(() => ({
   script: [
     discordPreview({
