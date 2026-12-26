@@ -22,7 +22,7 @@
     "@nuxt/ui": "^4.13.3",
     "@nuxtjs/i18n": "^10.8.0",
     "@nuxtjs/mdc": "^0.23.7",
-    "@nuxtjs/sitemap": "^9.4.1",
+    "@nuxtjs/seo": "^6.2.1",
     "altcha": "^3.9.1",
     "html-to-pdfmake": "^3.0.0",
     "nuxt": "^4.7.1",

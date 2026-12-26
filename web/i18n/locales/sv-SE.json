@@ -14,6 +14,27 @@
   "footer": {
     "org": "Org.nr {number}"
   },
+  "pages": {
+    "index": {
+      "title": "En förening för IT-entusiaster",
+      "description": "Ideell förening. Medlemskapet kostar 100 kr i månaden och inkluderar en egen virtuell maskin."
+    },
+    "timeline": {
+      "title": "Tidslinje",
+      "description": "Hur föreningen har tagit form sedan den grundades."
+    },
+    "join": {
+      "title": "Bli medlem",
+      "description": "Fakturan skickas varje månad och betalas med Swish, bankgiro eller IBAN."
+    },
+    "statutes": {
+      "title": "Stadgar"
+    },
+    "statutes-edit": {
+      "title": "Föreslå ändring",
+      "description": "Ändra texten och kopiera Markdown till en pull request för web/app/content/stadgar.md."
+    }
+  },
   "statutes": {
     "title": "Stadgar",
     "download": "Ladda ner PDF",

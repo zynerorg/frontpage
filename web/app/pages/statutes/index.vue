@@ -161,6 +161,28 @@ const textById = computed(() => {
 })
 
 const route = useRoute()
+const title = computed(() => $t("pages.statutes.title"))
+
+useSeoMeta({
+  description: adoption,
+  ogDescription: adoption,
+  ogTitle: title,
+  twitterDescription: adoption,
+})
+
+useHead(() => ({
+  script: [
+    discordPreview({
+      title: title.value,
+      description: adoption.value,
+      pageUrl: `https://zyner.org${route.path}`,
+      joinLabel: $t("nav.join"),
+      joinUrl: `https://zyner.org${localePath("/join")}`,
+      aboutLabel: $t("nav.about"),
+      aboutUrl: `https://zyner.org${localePath("/statutes")}`,
+    }),
+  ],
+}))
 const { open: searchOpen } = useContentSearch()
 let hashAtOpen = ""
 
