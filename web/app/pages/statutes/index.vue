@@ -72,9 +72,8 @@
       <UContentSearch
         :color-mode="false"
         :content="{ onCloseAutoFocus: onSearchClose }"
-        :files="files"
         :fuse="{ resultLimit: 40 }"
-        :navigation="navigation"
+        :groups="groups"
       />
     </ClientOnly>
 </template>
@@ -100,15 +99,22 @@ const { data: sections } = await useAsyncData("statutes-search", () =>
   queryCollectionSearchSections("statutes"),
 )
 
-const navigation = computed(() => [{
-  title: $t("statutes.title"),
-  path: localePath("/statutes"),
-}])
+const groups = computed(() => [{
+  id: "statutes",
+  items: (sections.value ?? [])
+    .filter(section => section.id.includes("#"))
+    .map(section => {
+      const prefix = section.titles.slice(1).filter(Boolean)
 
-const files = computed(() => (sections.value ?? []).map(section => ({
-  ...section,
-  id: section.id.replace(/^\/statutes/, localePath("/statutes")),
-})))
+      return {
+        label: section.title,
+        suffix: section.content,
+        prefix: prefix.length ? `${prefix.join(" > ")} >` : undefined,
+        to: section.id.replace(/^\/statutes/, localePath("/statutes")),
+        icon: "i-lucide-hash",
+      }
+    }),
+}])
 
 const route = useRoute()
 
