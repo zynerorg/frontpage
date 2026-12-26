@@ -135,12 +135,12 @@ export default defineNuxtConfig({
   },
   i18n: {
     baseUrl: "https://zyner.org",
-    defaultLocale: "sv",
+    defaultLocale: "en",
     locales: [
       { code: "en", language: "en-US", file: "en-US.json" },
       { code: "sv", language: "sv-SE", file: "sv-SE.json" },
     ],
-    strategy: "prefix",
+    strategy: "prefix_and_default",
   },
   colorMode: {
     classSuffix: "",
