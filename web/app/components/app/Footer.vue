@@ -9,16 +9,6 @@
     }"
   >
     <template #left>
-      <NuxtLinkLocale class="hidden shrink-0 lg:block" to="/">
-        <img
-          alt="Zyner logo"
-          class="size-10 rounded-lg"
-          height="40"
-          width="40"
-          src="https://s3.zyner.org/brand/logo.svg"
-        >
-      </NuxtLinkLocale>
-
       <div class="flex flex-col items-start gap-1 text-start text-sm">
         <p>© {{ year }} Zyner</p>
         <p class="hidden text-muted lg:block">
