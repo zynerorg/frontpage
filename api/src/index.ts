@@ -105,6 +105,7 @@ const application = z.object({
     .nullable(),
   mailcow: z.boolean("mailcow is required"),
   idp: z.boolean("idp is required"),
+  yubikeys: z.union([z.literal(0), z.literal(1), z.literal(2)], "yubikeys is invalid"),
   statutes: z.literal(true, "statutes must be accepted"),
   captcha: z
     .string()
@@ -291,6 +292,7 @@ createServer(async (request, response) => {
     "",
     `E-postkonto: ${body.mailcow ? "ja" : "nej"}`,
     `IdP-konto: ${body.idp ? "ja" : "nej"}`,
+    `YubiKey 5C NFC: ${body.yubikeys === 0 ? "nej" : `${body.yubikeys} (om lager finns)`}`,
     "",
     "Stadgarna godkändes genom att ansökan skickades.",
   );
