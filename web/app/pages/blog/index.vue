@@ -6,11 +6,11 @@
       <div id="posts" ref="list" class="scroll-mt-[calc(var(--ui-header-height)+1.5rem)]" tabindex="-1">
         <BlogFilter class="mb-8 lg:mb-10" :tag="tag" :topics="topics" :total="posts?.length ?? 0" />
 
-        <ol v-if="visible.length" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <UPageGrid v-if="visible.length" as="ol" class="gap-6">
           <li v-for="(post, index) in visible" :key="post.slug">
             <BlogCard :post="post" />
           </li>
-        </ol>
+        </UPageGrid>
         <p v-else class="type-body text-toned">
           {{ $t("blog.empty") }}
         </p>

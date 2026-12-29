@@ -1,10 +1,10 @@
 <template>
   <HomeSection v-if="posts.length" id="posts" :title="$t('blog.latest')">
-    <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <UPageGrid as="ol" class="gap-6">
       <li v-for="post in posts" :key="post.slug" class="md:max-lg:last:hidden">
         <BlogCard heading="h3" :post="post" />
       </li>
-    </ol>
+    </UPageGrid>
     <template #actions>
       <ULink
         class="type-body inline-flex min-h-11 items-center font-medium text-link"
