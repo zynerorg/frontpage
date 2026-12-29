@@ -75,6 +75,7 @@
             aria-labelledby="join-step"
             :options="options"
             :values="values"
+            :yubikeys="yubikeys"
           />
           <JoinVm
             v-else-if="stepName === 'vm'"
@@ -161,7 +162,7 @@
 
 <script setup lang="ts">
 import type { ComponentPublicInstance } from "vue"
-import type { ChoiceOption, DistroId, Field, JoinErrors, JoinValues, Login, ServiceOption, StepItem, StepName } from "~/components/join/types"
+import type { ChoiceOption, DistroId, Field, JoinErrors, JoinValues, Login, ServiceOption, StepItem, StepName, YubiKeyCount } from "~/components/join/types"
 
 type AltchaWidget = HTMLElement & { verify?: () => Promise<unknown> }
 
@@ -249,6 +250,7 @@ const values = useState<JoinValues>("join", () => ({
   distroCustom: "",
   mailcow: false,
   idp: false,
+  yubikeys: 0,
 })).value
 
 if (route.query.vm === "1" && step.value === 0) {
@@ -327,6 +329,15 @@ const options = computed<ServiceOption[]>(() => [
   { key: "idp", icon: "i-ph-key", title: $t("join.idp_name"), help: $t("join.idp_help") },
 ])
 
+const yubikeyIds = [0, 1, 2] as const
+
+const yubikeys = computed<ChoiceOption<YubiKeyCount>[]>(() =>
+  yubikeyIds.map(id => ({
+    value: id,
+    label: $t(`join.yubikeys.${id}`),
+  })),
+)
+
 const review = computed(() => {
   const yes = $t("join.yes")
   const no = $t("join.no")
@@ -345,7 +356,15 @@ const review = computed(() => {
     },
     {
       title: $t("join.services"),
-      rows: options.value.map(option => ({ label: option.title, value: values[option.key] ? yes : no })),
+      rows: [
+        ...options.value.map(option => ({ label: option.title, value: values[option.key] ? yes : no })),
+        {
+          label: $t("join.yubikey"),
+          value: values.yubikeys === 0
+            ? $t("join.yubikeys.0")
+            : `${$t(`join.yubikeys.${values.yubikeys}`)}. ${$t("join.yubikey_help")}`,
+        },
+      ],
     },
   ]
 
@@ -679,6 +698,7 @@ async function submit() {
           : null,
         mailcow: values.mailcow,
         idp: values.idp,
+        yubikeys: values.yubikeys,
         statutes: true,
         captcha: payload,
       }),

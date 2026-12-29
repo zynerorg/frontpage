@@ -297,6 +297,13 @@
     "vm_step": "It has 4 threads, 16 GB of memory and 160 GB of storage. Choose an operating system and how you want to log in.",
     "mailcow_help": "Send and receive email.",
     "idp_help": "File sharing, code and passwords.",
+    "yubikey": "YubiKey 5C NFC",
+    "yubikey_help": "We only send them if we have them in stock, so we cannot promise anything.",
+    "yubikeys": {
+      "0": "None",
+      "1": "One",
+      "2": "Two"
+    },
     "distro": "Operating system",
     "distro_custom": "Which operating system?",
     "distros": {
@@ -367,6 +374,7 @@
       "membership": "Membership",
       "payment": "Fees and payment",
       "resources": "Servers and services",
+      "mirror": "Mirror",
       "association": "The association"
     },
     "menu": "Help questions",

@@ -41,11 +41,11 @@
     </UContainer>
 
     <HomeSection v-if="related.length" id="more-posts" :title="$t('blog.more')">
-      <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <UPageGrid as="ol" class="gap-6">
         <li v-for="item in related" :key="item.slug" class="md:max-lg:last:hidden">
           <BlogCard heading="h3" :post="item" />
         </li>
-      </ol>
+      </UPageGrid>
 
       <template #actions>
         <ULink class="type-body inline-flex min-h-11 items-center font-medium text-link" raw :to="localePath('/blog')">

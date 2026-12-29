@@ -25,6 +25,10 @@ Skapa ett nyckelpar och visa sedan den publika nyckeln som ovan:
 ssh-keygen -t ed25519
 ```
 
+## Om du har en YubiKey
+
+[Så skapar du nyckeln på en YubiKey.](/sv/help/yubikey) Klistra in den publika raden i ansökan.
+
 ## Om du hellre vill ha lösenord
 
 Välj lösenord i [ansökan](/sv/join). Då skapar vi ett lösenord åt dig.
