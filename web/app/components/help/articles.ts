@@ -1,4 +1,4 @@
-export const helpTopics = ["membership", "payment", "resources", "association"] as const
+export const helpTopics = ["membership", "payment", "resources", "mirror", "association"] as const
 
 export async function useHelpArticles() {
   const { locale, t, defaultLocale } = useI18n()

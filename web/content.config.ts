@@ -29,7 +29,7 @@ export default defineContentConfig({
       schema: z.object({
         locale: z.string(),
         slug: z.string(),
-        category: z.enum(["membership", "payment", "resources", "association"]),
+        category: z.enum(["membership", "payment", "resources", "mirror", "association"]),
         order: z.number(),
         sitemap: defineSitemapSchema({
           z,
