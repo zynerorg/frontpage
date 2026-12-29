@@ -1,6 +1,5 @@
 export type ServiceKey = "vm" | "mailcow" | "idp"
 export type Login = "ssh" | "password"
-export type YubiKeyCount = 0 | 1 | 2
 export type DistroId = "debian13" | "custom"
 export type Field =
   | "email"
@@ -39,7 +38,6 @@ export type JoinValues = {
   distroCustom: string
   mailcow: boolean
   idp: boolean
-  yubikeys: YubiKeyCount
 }
 
 export type JoinErrors = Partial<Record<Field, string>>
@@ -85,10 +83,10 @@ export type PhoneItem = {
   onSelect: () => void
 }
 
-export type ChoiceOption<T extends string | number> = {
+export type ChoiceOption<T extends string> = {
   value: T
   label: string
-  description?: string
+  description: string
 }
 
 export type FaqItem = {

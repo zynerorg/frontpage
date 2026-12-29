@@ -4,7 +4,7 @@ description: Choose them in the application. If you are already a member, email 
 locale: en
 slug: services
 category: resources
-order: 12
+order: 9
 ---
 
 ## Services for members
