@@ -25,6 +25,10 @@ Create a key pair, then show the public key as above:
 ssh-keygen -t ed25519
 ```
 
+## If you have a YubiKey
+
+[Create the key on a YubiKey.](/help/yubikey) Paste the public line into the application.
+
 ## If you would rather use a password
 
 Choose password in the [application](/join). We then create a password for you.

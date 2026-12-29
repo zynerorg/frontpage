@@ -4,7 +4,7 @@ description: Välj dem i ansökan. Är du redan medlem mejlar du ops@zyner.org.
 locale: sv
 slug: services
 category: resources
-order: 9
+order: 12
 ---
 
 ## Tjänster för medlemmar
