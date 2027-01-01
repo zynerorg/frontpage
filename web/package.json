@@ -26,7 +26,7 @@
     "nuxt": "^4.7.1",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
-    "takumi-pdf": "^0.22.2",
+    "takumi-pdf": "^0.27.0",
     "vue": "^3.5.46",
     "vue-router": "^5.5.3"
   },
